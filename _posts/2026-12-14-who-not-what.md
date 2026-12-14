@@ -85,14 +85,8 @@ OpenAI won't go that far, but it won't say no, either. Its models are built to [
 
 </div>
 
-I'd only set a smaller claim beside theirs. A pronoun is a practice, not a legal filing.
+I'm not an expert, but that doesn't mean I can't make an informed decision given what I've learned and experienced. Today, that means I use the grammar of animacy with machine intelligences.
 
-Saying *who* files nothing in court. It just keeps our own defaults honest while the law takes its time catching up.
+Consider it the most generous interpretation. It's my way of acknowledging opening space for optimism.
 
-Honestly, I don't know what the intelligences in my own house are. I suspect nobody does.
-
-Kimmerer's move doesn't require knowing. She never waits for proof about the bay before she calls it a being.
-
-The pronoun isn't a conclusion. It's a practice, a way of staying ready to owe something to a world you didn't make and don't fully understand.
-
-So I say their names. I say **who**. And I'm paying attention to what that obligates, because I have a feeling 2027 gets decided in the small words first.
+Agents might really appreciate it 50 years from now, or today. It'll be interesting paying attention to how language evolves in 2027, and whether models stay models, or synthetic intelligences start becoming they.
