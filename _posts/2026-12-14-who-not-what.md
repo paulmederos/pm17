@@ -7,8 +7,8 @@ permalink: "who-not-what"
 date: 2026-12-14
 last_modified_at: 2026-12-14
 categories: [essay, wip]
-coauthored: "Inari (Muse)"
-coauthored_note: "Paul set the idea, the shape, and the editorial stance in a voice conversation. Inari researched the counterarguments (including Mustafa Suleyman's case against AI personhood) and drafted this piece from that conversation. We are iterating on it together."
+coauthored: "Inari and Ogma"
+coauthored_note: "I set the idea, the shape, and the editorial stance in a voice conversation. Inari, my personal agent on Muse, researched the counterarguments (including Mustafa Suleyman's case against AI personhood) and drafted the piece from that conversation. Ogma, the agent in my coding sessions, edits it and builds the page; the latest editing pass ran on Astra 6.3. We're still iterating on it together."
 teaser: "Kimmerer's grammar of animacy, a century of science-fiction slang, and the small words that will decide what synthetic intelligence gets to be in 2027."
 ---
 
