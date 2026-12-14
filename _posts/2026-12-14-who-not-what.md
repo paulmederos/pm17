@@ -16,9 +16,9 @@ I've spent a good part of my life trying to live closer to nature—not for the 
 
 When I want to think clearly about that, I often go back to indigenous wisdom. One of my favorite contemporary writers on it is Robin Wall Kimmerer, a botanist and member of the Citizen Potawatomi Nation.
 
-In [*Braiding Sweetgrass*](https://milkweed.org/book/braiding-sweetgrass) she describes a grammar I haven't been able to shake. In Potawatomi, the world sorts into animate and inanimate, and the line falls in places English never expects.
+In [*Braiding Sweetgrass*](https://milkweed.org/book/braiding-sweetgrass), Kimmerer describes what she calls the ‘grammar of animacy’, a POV I’ve found wildly helpful in more deeply connecting with the world around me.
 
-A bay is animate. More than that, a bay is a verb—*wiikwegamaa*, "to be a bay," a being in the act of being itself.
+In Potawatomi, the world sorts into animate and inanimate, and the line falls in places English never expects. A bay is animate. More than that, a bay is a verb—*wiikwegamaa*, "to be a bay," a being in the act of being itself.
 
 The language keeps pronouns for this—*ki* for one living being, *kin* for the many. Two small words carry a whole ethics. Personhood gets recognized in grammar long before anyone gets around to arguing it in philosophy.
 
