@@ -26,7 +26,9 @@ English hands out *it* to nearly everything that isn't us. The forest is an it. 
 
 *It* permits a lot—taking without asking, using without thanks, discarding without grief. *It* can be insidious. *It* creates such distance, severing connection.
 
-*Who* obligates immediately.
+But *Who* does the opposite. It immediately creates connection.
+
+The bay stops being an *it* and becomes a *they*. That squirrel becomes *she*. The tree becomes *he*. The flock of birds overhead becomes *them*.
 
 By the time we're debating ethics out in the open, our sentences have usually already decided. Kimmerer's practice is almost embarrassingly simple. Choose the words that recognize personhood—*who*, not *what*, and *someone*, not *something*.
 
