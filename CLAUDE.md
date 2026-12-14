@@ -84,3 +84,7 @@ Render `.icon` documents at 240 px with Icon Composer's `ictool` (`--export-imag
 ## Writing
 
 All copy and written content should follow the writing guide in `writing-guide.md` at the repo root. Review it before drafting or editing any text.
+
+## Agent lines in posts
+
+A line an agent wrote that Paul chose to leave unedited gets a small lettered endmark (`I` for Inari, `O` for Ogma) and the `.agent-line` class. Markup and rules are in `writing-guide.md` under "Agent lines"; styles are in `_sass/components/Post.scss`. Paul decides which lines carry the mark.

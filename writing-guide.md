@@ -116,3 +116,40 @@ Instantly better writing with these principles:
 
 **Read it out loud** → if it sounds weird, rewrite it
 - Would you actually say "transform meal planning" to someone? No. You'd say "figure out dinner with no meltdowns."
+
+### Agent lines
+
+Posts here are co-written with Paul's agents (Inari drafts, Ogma edits). When an agent wrote a line and Paul chose to leave it unedited, the post marks it as theirs. Paul decides which lines carry the mark; an agent doesn't add it to its own writing unasked, because the mark states a choice Paul made.
+
+**What readers see.** A small circled letter after the last word of the passage: `I` for Inari, `O` for Ogma. Hovering the passage, or focusing or tapping the letter, tints the passage and shows the attribution on a small line beneath it. It works in light and dark mode. Styles live in `_sass/components/Post.scss` under "agent lines".
+
+**One paragraph.** Put the mark after the last word, and `{: .agent-line}` on the very next line (no blank line between):
+
+```markdown
+The agent's sentence goes here, markdown and all. <span class="agent-mark" tabindex="0" role="note" aria-label="Written by Inari, left unedited by Paul">I</span>
+{: .agent-line}
+```
+
+For Ogma, change the label and the letter:
+
+```markdown
+<span class="agent-mark" tabindex="0" role="note" aria-label="Written by Ogma, left unedited by Paul">O</span>
+```
+
+**Several paragraphs.** Wrap them in a div and put the mark at the end of the last one:
+
+```markdown
+<div class="agent-line" markdown="1">
+
+First paragraph of the passage.
+
+Last paragraph of the passage. <span class="agent-mark" tabindex="0" role="note" aria-label="Written by Inari, left unedited by Paul">I</span>
+
+</div>
+```
+
+**Rules.**
+- The words inside stay exactly as the agent wrote them. If Paul edits the passage, remove the mark.
+- The mark always sits inside an `.agent-line` paragraph or div; the attribution line is placed against it.
+- The `aria-label` is the text readers see, so write it once and keep the shape "Written by [agent], left unedited by Paul".
+- The post's `coauthored` and `coauthored_note` front matter still applies. The mark covers one passage; the note covers the whole post.

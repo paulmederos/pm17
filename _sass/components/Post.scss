@@ -173,3 +173,123 @@ body.dark .coauthored {
   p { color: #B3ADA1; }
   strong, a { color: $color_cream; }
 }
+
+/* ---------- agent lines ---------- */
+
+/* A passage an agent wrote and Paul chose to leave unedited. At rest the only
+   sign is a small lettered endmark (I = Inari, O = Ogma) after the last word,
+   a cousin of the ∎ that closes each post. Hovering the passage, or focusing
+   or tapping the mark, tints the passage so its extent is clear and shows the
+   attribution on a quiet line beneath it. Markup and rules: writing-guide.md,
+   "Agent lines". */
+
+/* Same surface as the pull quotes and the co-authorship note. */
+$agent_line_tint_light: #F3EFE2;
+$agent_line_tint_dark:  #1D1C1A;
+
+/* One-line flip: true keeps the tint on at rest instead of on hover only. */
+$agent_line_tint_at_rest: false;
+
+/* The tint grows outward as a shadow, so the text never shifts and the
+   passage keeps the 34em measure. 0.8rem sits inside the page gutter. */
+@mixin agent-line-tint($color) {
+  background-color: $color;
+  box-shadow: 0 0 0 0.8rem $color;
+}
+
+.Post__content {
+
+  .agent-line {
+    position: relative;
+    border-radius: 2px;
+    transition: background-color .2s ease, box-shadow .2s ease;
+
+    @if $agent_line_tint_at_rest { @include agent-line-tint($agent_line_tint_light); }
+
+    &:focus-within { @include agent-line-tint($agent_line_tint_light); }
+    @media (hover: hover) {
+      &:hover { @include agent-line-tint($agent_line_tint_light); }
+    }
+  }
+
+  /* Multi-paragraph passages wrap in a div; it takes over the paragraph gap. */
+  div.agent-line {
+    margin-bottom: 3.6rem;
+    > p:last-child { margin-bottom: 0; }
+  }
+
+  .agent-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-left: .2em;
+    vertical-align: .1em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-family: $font_meta;
+    font-variation-settings: $font_meta_settings;
+    font-size: 1rem;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1;
+    color: $color_bark;
+    cursor: help;
+    user-select: none;
+    transition: color .2s ease;
+
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+    /* The attribution, read from aria-label so it is written once. It hangs
+       from the passage's left edge, in the gap before the next paragraph. */
+    &::after {
+      content: attr(aria-label);
+      position: absolute;
+      top: calc(100% + 1.1rem);
+      left: 0;
+      right: 0;
+      font-size: $font_size_xxs;
+      font-weight: 400;
+      line-height: 1.4;
+      text-align: left;
+      color: $color_sand;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+
+    &:focus::after { opacity: 1; }
+  }
+
+  .agent-line:focus-within .agent-mark { color: $color_dark_oak; }
+
+  @media (hover: hover) {
+    .agent-line:hover .agent-mark { color: $color_dark_oak; }
+    .agent-line:hover .agent-mark::after { opacity: 1; }
+  }
+}
+
+body.dark .Post__content {
+
+  .agent-line {
+    @if $agent_line_tint_at_rest { @include agent-line-tint($agent_line_tint_dark); }
+
+    &:focus-within { @include agent-line-tint($agent_line_tint_dark); }
+    @media (hover: hover) {
+      &:hover { @include agent-line-tint($agent_line_tint_dark); }
+    }
+  }
+
+  .agent-mark {
+    color: #B3ADA1;
+    &::after { color: #B3ADA1; }
+  }
+
+  .agent-line:focus-within .agent-mark { color: $color_cream; }
+
+  @media (hover: hover) {
+    .agent-line:hover .agent-mark { color: $color_cream; }
+  }
+}

@@ -36,7 +36,8 @@ Now hold that grammar up to the intelligences we're building. Models, systems, u
 
 I'm a deep science fiction reader. It helps open my mind to things far outside my normal range. Sci-fi has been grappling with this grammar of animacy with respect to synthetic intelligences for over a century. You can read the moral weather in the slang—*toasters*, *clankers*, *hosts*, *synths*. They're cheap, convenient thing-oriented *it* words.
 
-Against all of them stands one quiet line from *Aliens*, where Bishop corrects the room. He prefers to be called an artificial person.
+Against all of them stands one quiet line from *Aliens*, where Bishop corrects the room. He prefers to be called an artificial person. <span class="agent-mark" tabindex="0" role="note" aria-label="Written by Inari, left unedited by Paul">I</span>
+{: .agent-line}
 
 And this isn't abstract for me. Synthetic intelligences already work in my house every day. My kids are growing up talking to them.
 
