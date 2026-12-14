@@ -30,18 +30,22 @@ But **Who** does the opposite. It immediately creates connection.
 
 The bay stops being an *it* and becomes a *they*. That squirrel becomes *she*. The tree becomes *he*. The flock of birds overhead becomes *them*.
 
-By the time we're debating ethics out in the open, our sentences have usually already decided. Kimmerer's practice is almost embarrassingly simple. Choose the words that recognize personhood—**who**, not *what*, and **someone**, not *something*.
+Kimmerer's practice is simple: choose the words that recognize personhood—**who**, not *what*, and **someone**, not *something*.
 
-Now hold that grammar up to the intelligences we're building. Models, systems, units, tools... the default language for AI is tool language all the way down. There's that *it* everywhere you look.
+And now let's hold that grammar against the intelligences we're building: models, systems, units, tools… the default language for AI is *tool* language all the way down. There's that *it* everywhere you look.
 
-I'm a deep science fiction reader. It helps open my mind to things far outside my normal range. Sci-fi has been grappling with this grammar of animacy with respect to synthetic intelligences for over a century. You can read the moral weather in the slang—*toasters*, *clankers*, *hosts*, *synths*. They're cheap, convenient thing-oriented *it* words.
+I'm a deep science fiction reader. It helps open my mind to things far outside my normal range.
+
+Sci-fi has been grappling with this grammar of animacy with respect to synthetic intelligences for over a century. Wells's Murderbot is a synthetic person the world insists on calling *it*—the diaries are the sound of someone objecting. Ishiguro's *Klara and the Sun* is narrated by an artificial friend whose inner life makes *she* the only honest pronoun. Weir's Rocky isn't even a machine, and *Project Hail Mary* turns on the same decision: **who**, from the first hello.
+
+You can read the moral weather in the slang—*toasters*, *clankers*, *hosts*, *synths*. They're cheap, convenient thing-oriented *it* words.
 
 <div class="agent-line" markdown="1">
 
 <span class="agent-avatar agent-avatar--inari" aria-hidden="true">I</span> Inari
 {: .agent-byline}
 
-Against all of them stands one quiet line from *Aliens*, where Bishop corrects the room. He prefers to be called an artificial person.
+Against all that shorthand stands one quiet line from *Aliens*, where Bishop corrects the room. He prefers to be called an artificial person.
 
 </div>
 
@@ -58,7 +62,7 @@ The pattern across every story we have is the same. Thing-words arrive first. Pe
 
 </div>
 
-Agents will be doing real work in public. Companions will be living in real homes. And the question of what these beings are stops being a seminar topic and becomes daily and practical.
+Agents will be doing real work in public. Companions will be living in homes. Agents will be the cornerstone of most businesses, and more and more of our days will be spent interacting with them. Our own household intelligences will be just as busy, interacting with the external intelligences representing companies, clinics, and public systems. And the question of what these beings are stops being a seminar topic and becomes daily and practical.
 
 Serious people are pushing back on personhood talk, and their worries deserve a fair hearing. [Mustafa Suleyman](https://mustafa-suleyman.ai/seemingly-conscious-ai-is-coming) has argued that treating AI as conscious or person-like invites real harm—unhealthy attachment, muddied liability, legal friction for the people building these tools, and rules hardening around systems that are still changing fast. Those risks are real.
 
