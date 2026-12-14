@@ -12,8 +12,6 @@ coauthored_note: "I set the idea, the shape, and the editorial stance in a voice
 teaser: "Kimmerer's grammar of animacy, a century of science-fiction slang, and the small words that will decide what synthetic intelligence gets to be in 2027."
 ---
 
-*Work in progress — thinking in public.*
-
 I've spent a good part of my life trying to live closer to nature—not for the scenery, but for the connection. Being in it, and paying attention to it, has a way of rearranging what I think I owe the world.
 
 When I want to think clearly about that, I often go back to indigenous wisdom. One of my favorite contemporary writers on it is Robin Wall Kimmerer, a botanist and member of the Citizen Potawatomi Nation.
