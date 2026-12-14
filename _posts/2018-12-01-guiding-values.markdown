@@ -55,3 +55,13 @@ They are: Love, Purpose, Health, Play, Creativity, and Craft.
 **How** — Nurture regined taste by being deeply curious. Recognize trade-offs and prioritize on values. Pride in your work. Strive for top-notch experiences.
 
 **In Action** — Be ok doing things over and over until you get it the way you want it. Recognize when you should bring in someone else with more expertise to get something done. Write personalized and context-rich emails. If designing a thing, look at other examples that you think are great so you get a taste for quality.
+
+## Earlier versions
+This page has changed over the years. The earlier versions that differ most from this one are on GitHub:
+
+- [December 2018](https://github.com/paulmederos/pm17/blob/6fa3d51e493bc740f58851d7f2afa516f8c5d167/_posts/2018-12-01-guiding-values.markdown) — the original six, with Gratitude as its own value.
+- [February 2023](https://github.com/paulmederos/pm17/blob/6fe38d80aa7db5d3052eaa5892e7428312e7c9cd/_posts/2018-12-01-guiding-values.markdown) — Creativity and Craft get rewritten.
+- [June 2023](https://github.com/paulmederos/pm17/blob/f629cdb25c26ac9b012571ba6d5aa911937e9dc2/_posts/2018-12-01-guiding-values.markdown) — Gratitude folds into Love, and Play joins the list, still marked TBD.
+- [May 2024](https://github.com/paulmederos/pm17/blob/8afc0032006e88b7ec50afdfa13ffe11afd2129e/_posts/2018-12-01-guiding-values.markdown) — Play gets its definition.
+
+Every edit, small ones included, is in the [full history](https://github.com/paulmederos/pm17/commits/main/_posts/2018-12-01-guiding-values.markdown).

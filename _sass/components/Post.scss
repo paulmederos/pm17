@@ -95,12 +95,6 @@
   p { font-size: $font_size_xs; margin: 0; }
 }
 
-/* Designed essays (the context-essay layout) lay out their own figures
-   against the full column. */
-.Post__content--wide {
-  @include media-sm-up { max-width: none; }
-}
-
 /* ---------- pull quotes / file specimens ---------- */
 
 .Post__content {
