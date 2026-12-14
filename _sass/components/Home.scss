@@ -10,13 +10,55 @@
   }
 }
 
+/* The home page's reading column. Same width as a post's (34em of its 1.8rem
+   body = 61.2rem), from the tablet breakpoint up; phones keep the full column.
+   Two things sit wider on purpose: the Work grid, so two columns have room for
+   their taglines, and the Case Studies rail, which runs to the screen's edge. */
+$home-measure: 61.2rem;
+$home-work-width: 72rem;
+
+.Home__measure {
+  @include media-sm-up { max-width: $home-measure; }
+}
+
 .essay time {
   position: relative;
   top: 1px;
 }
 
+/* Writing list: date beside the title on desktop, stacked on phones. */
+.essay-row {
+  @include media-md-up {
+    display: flex;
+  }
+}
+
+.essay-meta {
+  @include media-md-up {
+    flex: 0 0 10rem;
+    margin-right: 2.4rem;
+  }
+}
+
+.essay-body {
+  @include media-md-up {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
 .Home__Apps {
   margin-bottom: 8.4rem;
+
+  @include media-sm-up {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3.2rem;
+    row-gap: 4.4rem;
+    max-width: $home-work-width;
+
+    .app-row { margin-bottom: 0; }
+  }
 }
 
 /* Each product is a row: icon on the left, name + tagline on the right.
@@ -59,6 +101,83 @@
 .app-tagline {
   margin-bottom: 0;
   max-width: 46rem;
+}
+
+/* Case Studies: a row of small cards that starts on the page's left edge and
+   runs off the right side of the screen, scrolling sideways. The negative right
+   margin cancels the container's padding (2.4rem on phones, 4.8rem above) so the
+   row reaches the viewport edge; the matching padding lets the last card come
+   to rest with the same margin the page has. */
+.case-rail {
+  display: flex;
+  margin: 0 -2.4rem 6.4rem 0;
+  padding: 0 2.4rem 1.6rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+
+  @include media-sm-up {
+    margin-right: -4.8rem;
+    padding-right: 4.8rem;
+  }
+}
+
+.case-card {
+  position: relative;
+  flex: 0 0 26rem;
+  box-sizing: border-box;
+  margin: 0 1.6rem 0 0;
+  padding: 2rem;
+  border: 1px solid #E9E4D6;
+  border-radius: 16px;
+  background-color: #fff;
+  scroll-snap-align: start;
+
+  @include transition($type: border-color, $duration: .22s);
+
+  &:last-child { margin-right: 0; }
+  &:hover { border-color: #C9C3B4; }
+
+  @include media-sm-up { flex-basis: 28rem; }
+}
+
+.case-card__icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1.6rem;
+  border-radius: 9px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+}
+
+.case-card__date {
+  display: block;
+  margin-bottom: .8rem;
+}
+
+.case-card__title {
+  margin-bottom: .8rem;
+  font-size: 1.7rem;
+  line-height: 1.36;
+
+  a { margin-bottom: 0; }
+
+  /* The whole card is the link. */
+  a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 16px;
+  }
+}
+
+.case-card__teaser {
+  margin-bottom: 0;
+  font-size: 1.5rem;
+  line-height: 1.5;
 }
 
 .case-study-tag {

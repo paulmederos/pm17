@@ -77,6 +77,13 @@ Each app row on the home page shows its icon family, and hovering the row flips 
 - **Coplay Club** (5): `coplay-icon-1..5.png`, the five expressions.
 - **Lodestone** (7): `lodestone-icon-1..7.png` = the Settled Ring in C♯, D, E, F, A, B, Ink, from `lodestone-ios` `Lodestone/AppIcons/*.icon`.
 
+Two rows have a single icon and no hover cycle (plain `app-icon-link` + `app-icon`, no `--rotating` classes):
+
+- **Enchant**: `enchant-icon-1.png` = the 2022 orb, from `enchant-v8` `assets/site-img/enchant-icon-2022.png`.
+- **Color Cafe**: `colorcafe-icon-1.png` = the app icon, from `ColorCafe` `Assets.xcassets/AppIcon.appiconset/ColorCafe.png`.
+
+The Work rows sit in a two-column grid from the tablet breakpoint up (`.Home__Apps`). The Case Studies section is a sideways-scrolling row of cards (`_includes/case_card.html`, `.case-rail`); a card shows a small square logo when the post's front matter has `icon: /images/...`, and none otherwise.
+
 Render `.icon` documents at 240 px with Icon Composer's `ictool` (`--export-image --platform iOS --rendition Default --width 240 --height 240 --scale 1`; the tool lives in `Icon Composer.app/Contents/Executables/`). To add or resize a family, save the numbered PNGs, loop over them in `index.html`, and add one `@include icon-family(name, count);`.
 
 **Sass runs twice, differently.** Local `bundle exec jekyll serve` compiles with Dart Sass (Jekyll 4.4), but the GitHub Pages deploy uses the `github-pages` gem (Jekyll 3.10, Ruby Sass 3.7). Stick to syntax Ruby Sass knows: no `@use` / `sass:math`, plain `/` division. A clean local build doesn't prove the deploy; check the Actions run after pushing.

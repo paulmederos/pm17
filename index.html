@@ -12,8 +12,8 @@ layout: default
       <div class="col-xs-12 col-md-2">
         {% include side_navigation.html %}
       </div>
-      <div class="col-xs-12 col-md-7">
-        <figure class="mb-6">
+      <div class="col-xs-12 col-md-10">
+        <figure class="Home__measure mb-6">
           <img src="/images/meditate-04.jpg" />
           <figcaption class="font-meta font-xs">
             <em>
@@ -28,25 +28,28 @@ layout: default
 
   <div class="container-fluid">
     <div class="row">
-      <div class="col-xs-12 col-md-7 col-md-offset-2">
-        <h2 class="underlined">Paul Mederos</h2>
-        <p class="line-lg">
-          Hi, I'm Paul! 👋 I'm into longevity, design, entrepreneurship,
-          engineering, gaming, coffee, chocolate, being a dad, and good vibes 🌈
-        </p>
-        <p class="line-lg">
-          Currently, I'm nurturing <a href="https://www.enchant.co" target="_blank">Enchant</a>, 
-          a family health product studio making it easier for families to thrive in both health and play. 
-          I also angel invest through <a href="https://www.adventure.fund" target="_blank">Adventure Fund</a>, supporting 
-          purpose-driven founders at the earliest stages. Most importantly, I’m raising two wild, incredible, 
-          kind, and loving kids at home 🌱💕
-        </p>
-        <p class="line-lg">
-          Previously, I helped reduce auto accidents by incentivizing safe driving 
-          at <a href="https://www.quanata.com" target="_blank">Quanata</a>, I brought personalized nutrition to life
-          at <a href="https://www.territoryfoods.com" target="_blank">Territory Foods</a>, and I kicked-off the global
-          parkour & freerunning movement at <a href="http://www.americanparkour.com" target="_blank">American Parkour</a> ☀️🚙🥗🤸‍♀️
-        </p>
+      <div class="col-xs-12 col-md-10 col-md-offset-2">
+        <div class="Home__measure">
+          <h2 class="underlined">Paul Mederos</h2>
+          <p class="line-lg">
+            Hi, I'm Paul! 👋 I'm into longevity, design, entrepreneurship,
+            engineering, gaming, coffee, chocolate, being a dad, and good vibes 🌈
+          </p>
+          <p class="line-lg">
+            Currently, I'm nurturing <a href="https://www.enchant.co" target="_blank">Enchant</a>,
+            a family health product studio making it easier for families to thrive in both health and play.
+            I also angel invest through <a href="https://www.adventure.fund" target="_blank">Adventure Fund</a>, supporting
+            purpose-driven founders at the earliest stages. Most importantly, my partner
+            <a href="https://brittanymederos.com" target="_blank">Brittany</a> and I are raising two wild, incredible,
+            kind, and loving kids at home 🌱💕
+          </p>
+          <p class="line-lg">
+            Previously, I helped reduce auto accidents by incentivizing safe driving
+            at <a href="https://www.quanata.com" target="_blank">State Farm</a>, I brought personalized nutrition to life
+            at <a href="https://www.territoryfoods.com" target="_blank">Territory Foods</a>, and I kicked-off the global
+            parkour & freerunning movement at <a href="http://www.americanparkour.com" target="_blank">American Parkour</a> ☀️🚙🥗🤸‍♀️
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -55,50 +58,68 @@ layout: default
 <section class="Home__Essays Home__Work">
   <div class="container-fluid">
     <div class="row">
-      <div class="col-xs-12 col-md-8 col-md-offset-2">
-        <h2 class="underlined mb-6">Work</h2>
-      </div>
-    </div>
+      <div class="col-xs-12 col-md-10 col-md-offset-2">
+        <h2 class="underlined mb-6 Home__measure">Work</h2>
 
-    <div class="row Home__Apps">
-      <div class="col-xs-12 col-md-8 col-md-offset-2">
+        <div class="Home__Apps">
 
-        <div class="app-row app-row--rotating app-row--kasane">
-          <a href="https://kasanelife.com" target="_blank" rel="noopener" class="app-icon-link app-icon-link--rotating">
-            {%- for n in (1..4) %}
-            <img class="app-icon app-icon-frame app-icon-frame--{{ n }}" src="/images/apps/kasane-icon-{{ n }}.png" {% if n == 1 %}alt="Kasane app icon"{% else %}alt="" aria-hidden="true"{% endif %} width="72" height="72" loading="lazy" />
-            {%- endfor %}
-          </a>
-          <div class="app-body">
-            <p class="mb-1"><a href="https://kasanelife.com" target="_blank" rel="noopener" class="font-md font-500">Kasane</a></p>
-            <p class="font-md app-tagline">The health journal for your family. Keep everything in one place, write it together with the people who help, and find what makes you feel better.</p>
+          <div class="app-row app-row--rotating app-row--kasane">
+            <a href="https://kasanelife.com" target="_blank" rel="noopener" class="app-icon-link app-icon-link--rotating">
+              {%- for n in (1..4) %}
+              <img class="app-icon app-icon-frame app-icon-frame--{{ n }}" src="/images/apps/kasane-icon-{{ n }}.png" {% if n == 1 %}alt="Kasane app icon"{% else %}alt="" aria-hidden="true"{% endif %} width="72" height="72" loading="lazy" />
+              {%- endfor %}
+            </a>
+            <div class="app-body">
+              <p class="mb-1"><a href="https://kasanelife.com" target="_blank" rel="noopener" class="font-md font-500">Kasane</a></p>
+              <p class="font-md app-tagline">The health journal for your family. Keep everything in one place, write it together with the people who help, and find what makes you feel better.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="app-row app-row--rotating app-row--coplay">
-          <a href="https://coplayclub.com" target="_blank" rel="noopener" class="app-icon-link app-icon-link--rotating">
-            {%- for n in (1..5) %}
-            <img class="app-icon app-icon-frame app-icon-frame--{{ n }}" src="/images/apps/coplay-icon-{{ n }}.png" {% if n == 1 %}alt="Coplay Club app icon"{% else %}alt="" aria-hidden="true"{% endif %} width="72" height="72" loading="lazy" />
-            {%- endfor %}
-          </a>
-          <div class="app-body">
-            <p class="mb-1"><a href="https://coplayclub.com" target="_blank" rel="noopener" class="font-md font-500">Coplay Club</a></p>
-            <p class="font-md app-tagline">Turn video games into a force for good in your kids' lives — with scripts, a curated game library, and community.</p>
+          <div class="app-row app-row--rotating app-row--coplay">
+            <a href="https://coplayclub.com" target="_blank" rel="noopener" class="app-icon-link app-icon-link--rotating">
+              {%- for n in (1..5) %}
+              <img class="app-icon app-icon-frame app-icon-frame--{{ n }}" src="/images/apps/coplay-icon-{{ n }}.png" {% if n == 1 %}alt="Coplay Club app icon"{% else %}alt="" aria-hidden="true"{% endif %} width="72" height="72" loading="lazy" />
+              {%- endfor %}
+            </a>
+            <div class="app-body">
+              <p class="mb-1"><a href="https://coplayclub.com" target="_blank" rel="noopener" class="font-md font-500">Coplay Club</a></p>
+              <p class="font-md app-tagline">Turn video games into a force for good in your kids' lives — with scripts, a curated game library, and community.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="app-row app-row--rotating app-row--lodestone">
-          <a href="https://lodestone.paulmederos.com" target="_blank" rel="noopener" class="app-icon-link app-icon-link--rotating">
-            {%- for n in (1..7) %}
-            <img class="app-icon app-icon-frame app-icon-frame--{{ n }}" src="/images/apps/lodestone-icon-{{ n }}.png" {% if n == 1 %}alt="Lodestone app icon"{% else %}alt="" aria-hidden="true"{% endif %} width="72" height="72" loading="lazy" />
-            {%- endfor %}
-          </a>
-          <div class="app-body">
-            <p class="mb-1"><a href="https://lodestone.paulmederos.com" target="_blank" rel="noopener" class="font-md font-500">Lodestone</a></p>
-            <p class="font-md app-tagline">A beautiful, no-menu tuner for guitar, ukulele, bass, and anything with strings.</p>
+          <div class="app-row app-row--rotating app-row--lodestone">
+            <a href="https://lodestone.paulmederos.com" target="_blank" rel="noopener" class="app-icon-link app-icon-link--rotating">
+              {%- for n in (1..7) %}
+              <img class="app-icon app-icon-frame app-icon-frame--{{ n }}" src="/images/apps/lodestone-icon-{{ n }}.png" {% if n == 1 %}alt="Lodestone app icon"{% else %}alt="" aria-hidden="true"{% endif %} width="72" height="72" loading="lazy" />
+              {%- endfor %}
+            </a>
+            <div class="app-body">
+              <p class="mb-1"><a href="https://lodestone.paulmederos.com" target="_blank" rel="noopener" class="font-md font-500">Lodestone</a></p>
+              <p class="font-md app-tagline">A beautiful, no-menu tuner for guitar, ukulele, bass, and anything with strings.</p>
+            </div>
           </div>
-        </div>
 
+          <div class="app-row app-row--enchant">
+            <a href="https://www.enchant.co" target="_blank" rel="noopener" class="app-icon-link">
+              <img class="app-icon" src="/images/apps/enchant-icon-1.png" alt="Enchant icon" width="72" height="72" loading="lazy" />
+            </a>
+            <div class="app-body">
+              <p class="mb-1"><a href="https://www.enchant.co" target="_blank" rel="noopener" class="font-md font-500">Enchant</a></p>
+              <p class="font-md app-tagline">A two-person product studio for consumer health brands. We find the moment your customers already live, then build the product that belongs in it.</p>
+            </div>
+          </div>
+
+          <div class="app-row app-row--colorcafe">
+            <a href="https://colorcafe.coplayclub.com" target="_blank" rel="noopener" class="app-icon-link">
+              <img class="app-icon" src="/images/apps/colorcafe-icon-1.png" alt="Color Cafe app icon" width="72" height="72" loading="lazy" />
+            </a>
+            <div class="app-body">
+              <p class="mb-1"><a href="https://colorcafe.coplayclub.com" target="_blank" rel="noopener" class="font-md font-500">Color Cafe</a></p>
+              <p class="font-md app-tagline">A color by number app for kids that turns photos into pixel art. Ad-free, offline, and designed with my kids.</p>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   </div>
@@ -107,47 +128,42 @@ layout: default
 <section class="Home__Essays Home__CaseStudies">
   <div class="container-fluid">
     <div class="row">
-      <div class="col-xs-12 col-md-8 col-md-offset-2">
-        <h2 class="underlined mb-6">Case Studies</h2>
+      <div class="col-xs-12 col-md-10 col-md-offset-2">
+        <h2 class="underlined mb-6 Home__measure">Case Studies</h2>
+
+        {% comment %}
+          A card can carry a small square logo: pass icon= for the Florens card,
+          or set `icon:` in a case-study post's front matter.
+        {% endcomment %}
+        <ul class="case-rail">
+          {% include case_card.html url="https://artifacts.enchant.co/florens-case-study/" external="true" date="Jul 2023" title="Florens: from bathhouse dream to at-home sauna" teaser="A four-year arc of building a wellness company through a pandemic, a full product pivot, and the honest decision to wind it down." %}
+          {% for post in site.posts %}
+            {% if post.categories contains 'case_study' %}
+              {% assign card_url = post.url | prepend: site.baseurl %}
+              {% assign card_date = post.date | date: '%b %Y' %}
+              {% include case_card.html url=card_url date=card_date title=post.title teaser=post.teaser icon=post.icon %}
+            {% endif %}
+          {% endfor %}
+        </ul>
       </div>
     </div>
-
-    <ul class="omg-so-many-posts">
-      <li class="essay mb-6">
-        <div class="row">
-          <div class="col-xs-12 col-md-offset-2 col-md-2">
-            <time class="font-meta font-sm font-300 color-sand">Jul 2023</time>
-            <span class="font-meta font-sm font-300 color-sand d-block case-study-tag">Case Study</span>
-          </div>
-          <div class="col-xs-12 col-md-6">
-            <p><a href="https://artifacts.enchant.co/florens-case-study/" target="_blank" rel="noopener" class="font-md font-500">Florens: from bathhouse dream to at-home sauna</a></p>
-            <p class="font-md">A four-year arc of building a wellness company through a pandemic, a full product pivot, and the honest decision to wind it down.</p>
-          </div>
-        </div>
-      </li>
-      {% for post in site.posts %}
-        {% if post.categories contains 'case_study' %}
-          {% include post_item.html post=post %}
-        {% endif %}
-      {% endfor %}
-    </ul>
   </div>
 </section>
 
 <section class="Home__Essays Home__Writing">
   <div class="container-fluid">
     <div class="row">
-      <div class="col-xs-12 col-md-8 col-md-offset-2">
-        <h2 class="underlined mb-6">Writing</h2>
+      <div class="col-xs-12 col-md-10 col-md-offset-2">
+        <h2 class="underlined mb-6 Home__measure">Writing</h2>
+
+        <ul class="omg-so-many-posts Home__measure">
+          {% for post in site.posts %}
+            {% if post.categories contains 'journal' or post.categories contains 'essay' %}
+              {% include post_item.html post=post %}
+            {% endif %}
+          {% endfor %}
+        </ul>
       </div>
     </div>
-
-    <ul class="omg-so-many-posts">
-      {% for post in site.posts %}
-        {% if post.categories contains 'journal' or post.categories contains 'essay' %}
-          {% include post_item.html post=post %}
-        {% endif %}
-      {% endfor %}
-    </ul>
   </div>
 </section>
