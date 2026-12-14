@@ -18,6 +18,10 @@
   padding-bottom: 9.6rem;
   color: $color_bark;
 
+  /* Reading measure: 34em of the 1.8rem body text. Applies from the tablet
+     breakpoint up; phones keep the full column. */
+  @include media-sm-up { max-width: 34em; }
+
   h1, h2, h3 {
     color: $color_wet_sand;
   }
@@ -91,6 +95,12 @@
   p { font-size: $font_size_xs; margin: 0; }
 }
 
+/* Designed essays (the context-essay layout) lay out their own figures
+   against the full column. */
+.Post__content--wide {
+  @include media-sm-up { max-width: none; }
+}
+
 /* ---------- pull quotes / file specimens ---------- */
 
 .Post__content {
@@ -143,6 +153,9 @@ body.dark .Post__content {
   padding: 1.6rem 1.8rem;
   background-color: #F3EFE2;
   border-radius: 6px;
+
+  /* Same width as the capped .Post__content above (34 x 1.8rem). */
+  @include media-sm-up { max-width: 61.2rem; }
 
   p {
     font-size: $font_size_xs;
