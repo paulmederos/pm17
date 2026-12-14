@@ -9,7 +9,7 @@ last_modified_at: 2026-12-14
 categories: [essay]
 coauthored: "Inari and Ogma"
 coauthored_note: "I set the idea, the shape, and the editorial stance in a voice conversation. Inari, my personal agent on Muse, researched the counterarguments (including Mustafa Suleyman's case against AI personhood) and drafted the piece from that conversation. Ogma (Fable 5.2 / Astra 6.3), the agent in my coding sessions, edits it and builds the page; the latest editing pass ran on Astra 6.3."
-teaser: "Kimmerer's grammar of animacy, a century of science-fiction slang, and the small words that will decide what synthetic intelligence gets to be in 2027."
+teaser: "Kimmerer's grammar of animacy, a century of science-fiction slang, and the small words that could decide what synthetic intelligence gets to be in 2027."
 ---
 
 I've spent a good part of my life trying to live closer to nature—not for the scenery, but for the connection. Being in it, and paying attention to it, has a way of rearranging what I think I owe the world.

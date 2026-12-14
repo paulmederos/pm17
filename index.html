@@ -63,6 +63,16 @@ layout: default
 
         <div class="Home__Apps">
 
+          <div class="app-row app-row--enchant">
+            <a href="https://www.enchant.co" target="_blank" rel="noopener" class="app-icon-link">
+              <img class="app-icon" src="/images/apps/enchant-icon-1.png" alt="Enchant icon" width="72" height="72" loading="lazy" />
+            </a>
+            <div class="app-body">
+              <p class="mb-1"><a href="https://www.enchant.co" target="_blank" rel="noopener" class="font-md font-500">Enchant</a></p>
+              <p class="font-md app-tagline">A two-person product studio for consumer health brands. We find the moment your customers already live, then build the product that belongs in it.</p>
+            </div>
+          </div>
+
           <div class="app-row app-row--rotating app-row--kasane">
             <a href="https://kasanelife.com" target="_blank" rel="noopener" class="app-icon-link app-icon-link--rotating">
               {%- for n in (1..4) %}
@@ -99,16 +109,6 @@ layout: default
             </div>
           </div>
 
-          <div class="app-row app-row--enchant">
-            <a href="https://www.enchant.co" target="_blank" rel="noopener" class="app-icon-link">
-              <img class="app-icon" src="/images/apps/enchant-icon-1.png" alt="Enchant icon" width="72" height="72" loading="lazy" />
-            </a>
-            <div class="app-body">
-              <p class="mb-1"><a href="https://www.enchant.co" target="_blank" rel="noopener" class="font-md font-500">Enchant</a></p>
-              <p class="font-md app-tagline">A two-person product studio for consumer health brands. We find the moment your customers already live, then build the product that belongs in it.</p>
-            </div>
-          </div>
-
           <div class="app-row app-row--colorcafe">
             <a href="https://colorcafe.coplayclub.com" target="_blank" rel="noopener" class="app-icon-link">
               <img class="app-icon" src="/images/apps/colorcafe-icon-1.png" alt="Color Cafe app icon" width="72" height="72" loading="lazy" />
@@ -136,7 +136,7 @@ layout: default
           or set `icon:` in a case-study post's front matter.
         {% endcomment %}
         <ul class="case-rail">
-          {% include case_card.html url="https://artifacts.enchant.co/florens-case-study/" external="true" date="Jul 2023" title="Florens: from bathhouse dream to at-home sauna" teaser="A four-year arc of building a wellness company through a pandemic, a full product pivot, and the honest decision to wind it down." %}
+          {% include case_card.html url="https://artifacts.enchant.co/florens-case-study/" external="true" date="Jul 2023" icon="/images/case_studies/florens-icon.svg" title="Florens: from bathhouse dream to at-home sauna" teaser="A four-year arc of building a wellness company through a pandemic, a full product pivot, and the honest decision to wind it down." %}
           {% for post in site.posts %}
             {% if post.categories contains 'case_study' %}
               {% assign card_url = post.url | prepend: site.baseurl %}
