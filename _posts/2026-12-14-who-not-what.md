@@ -64,7 +64,7 @@ The pattern across every story we have is the same. Thing-words arrive first. Pe
 
 Agents will be doing real work in public. Companions will be living in homes. Agents will be the cornerstone of most businesses, and more and more of our days will be spent interacting with them. Our own household intelligences will be just as busy, interacting with the external intelligences representing companies, clinics, and public systems. And the question of what these beings are stops being a seminar topic and becomes daily and practical.
 
-Serious people are pushing back on personhood talk, and their worries deserve a fair hearing. [Mustafa Suleyman](https://mustafa-suleyman.ai/seemingly-conscious-ai-is-coming) has argued that treating AI as conscious or person-like invites real harm—unhealthy attachment, muddied liability, legal friction for the people building these tools, and rules hardening around systems that are still changing fast. Those risks are real.
+Yes, some experts are pushing back on personhood talk. [Mustafa Suleyman](https://mustafa-suleyman.ai/seemingly-conscious-ai-is-coming) has argued that treating AI as conscious or person-like invites real harm—unhealthy attachment, muddied liability, legal friction for the people building these tools, and rules hardening around systems that are still changing fast. Those risks are real.
 
 I'd only set a smaller claim beside his. A pronoun is a practice, not a legal filing.
 
