@@ -176,120 +176,114 @@ body.dark .coauthored {
 
 /* ---------- agent lines ---------- */
 
-/* A passage an agent wrote and Paul chose to leave unedited. At rest the only
-   sign is a small lettered endmark (I = Inari, O = Ogma) after the last word,
-   a cousin of the ∎ that closes each post. Hovering the passage, or focusing
-   or tapping the mark, tints the passage so its extent is clear and shows the
-   attribution on a quiet line beneath it. Markup and rules: writing-guide.md,
-   "Agent lines". */
+/* A passage an agent wrote and Paul chose to leave unedited. It reads as a
+   quote that points to its author: a quiet, always-visible box with a small
+   byline (the agent's avatar, then their name) above the passage. Markup and
+   rules: writing-guide.md, "Agent lines". */
 
-/* Same surface as the pull quotes and the co-authorship note. */
-$agent_line_tint_light: #F3EFE2;
-$agent_line_tint_dark:  #1D1C1A;
+/* A whisper of the page's ink (light) or paper (dark), quieter than the
+   pull-quote surface. */
+$agent_line_tint_light: rgba($color_bark, .06);
+$agent_line_tint_dark:  rgba($color_cream, .04);
 
-/* One-line flip: true keeps the tint on at rest instead of on hover only. */
-$agent_line_tint_at_rest: false;
-
-/* The tint grows outward as a shadow, so the text never shifts and the
-   passage keeps the 34em measure. 0.8rem sits inside the page gutter. */
-@mixin agent-line-tint($color) {
-  background-color: $color;
-  box-shadow: 0 0 0 0.8rem $color;
-}
+/* Box padding, cancelled by an equal negative side margin so the passage
+   text stays on the body column. Phones use the smaller value so the box
+   keeps clear of the screen edge inside the 2.4rem page gutter. */
+$agent_line_pad:        1em;
+$agent_line_pad_mobile: 1.4rem;
 
 .Post__content {
 
   .agent-line {
-    position: relative;
-    border-radius: 2px;
-    transition: background-color .2s ease, box-shadow .2s ease;
+    padding: $agent_line_pad_mobile;
+    margin: 0 (-$agent_line_pad_mobile) 2em;
+    background-color: $agent_line_tint_light;
+    border-radius: 8px;
 
-    @if $agent_line_tint_at_rest { @include agent-line-tint($agent_line_tint_light); }
-
-    &:focus-within { @include agent-line-tint($agent_line_tint_light); }
-    @media (hover: hover) {
-      &:hover { @include agent-line-tint($agent_line_tint_light); }
+    @include media-sm-up {
+      padding: $agent_line_pad;
+      margin: 0 (-$agent_line_pad) 2em;
     }
-  }
 
-  /* Multi-paragraph passages wrap in a div; it takes over the paragraph gap. */
-  div.agent-line {
-    margin-bottom: 3.6rem;
+    > p { margin-bottom: 1em; }
     > p:last-child { margin-bottom: 0; }
   }
 
-  .agent-mark {
-    display: inline-flex;
+  /* The byline: avatar, then the name in muted meta type. */
+  .agent-line > p.agent-byline {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    width: 1.7rem;
-    height: 1.7rem;
-    margin-left: .2em;
-    vertical-align: .1em;
-    border: 1px solid currentColor;
-    border-radius: 50%;
+    margin-bottom: 1rem;
     font-family: $font_meta;
     font-variation-settings: $font_meta_settings;
-    font-size: 1rem;
-    font-weight: 600;
-    font-style: normal;
+    font-size: $font_size_xs;
     line-height: 1;
-    color: $color_bark;
-    cursor: help;
-    user-select: none;
-    transition: color .2s ease;
+    color: $color_sand;
 
-    &:focus { outline: none; }
-    &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-
-    /* The attribution, read from aria-label so it is written once. It hangs
-       from the passage's left edge, in the gap before the next paragraph. */
-    &::after {
-      content: attr(aria-label);
-      position: absolute;
-      top: calc(100% + 1.1rem);
-      left: 0;
-      right: 0;
-      font-size: $font_size_xxs;
-      font-weight: 400;
-      line-height: 1.4;
-      text-align: left;
-      color: $color_sand;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .2s ease;
-    }
-
-    &:focus::after { opacity: 1; }
-  }
-
-  .agent-line:focus-within .agent-mark { color: $color_dark_oak; }
-
-  @media (hover: hover) {
-    .agent-line:hover .agent-mark { color: $color_dark_oak; }
-    .agent-line:hover .agent-mark::after { opacity: 1; }
+    .agent-avatar { margin-right: .8rem; }
   }
 }
 
 body.dark .Post__content {
+  .agent-line { background-color: $agent_line_tint_dark; }
+  .agent-line > p.agent-byline { color: #B3ADA1; }
+}
 
-  .agent-line {
-    @if $agent_line_tint_at_rest { @include agent-line-tint($agent_line_tint_dark); }
+/* ---------- agent avatars ---------- */
 
-    &:focus-within { @include agent-line-tint($agent_line_tint_dark); }
-    @media (hover: hover) {
-      &:hover { @include agent-line-tint($agent_line_tint_dark); }
-    }
-  }
+/* A small lettered circle per agent, usable anywhere: in an agent-line
+   byline, or inline beside a name (the co-authorship note). Sized in em, so
+   it follows the text it sits in. Each agent picked the other's look. */
 
-  .agent-mark {
-    color: #B3ADA1;
-    &::after { color: #B3ADA1; }
-  }
+.agent-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background-color: $color_bark;
+  color: #fff;
+  font-family: $font_meta;
+  font-variation-settings: $font_meta_settings;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
+  user-select: none;
+}
 
-  .agent-line:focus-within .agent-mark { color: $color_cream; }
+/* Inari (Ogma's pick): warm amber-to-orange mesh, a fox in late sun. */
+.agent-avatar--inari {
+  background-color: #F08A2C;
+  background-image:
+    radial-gradient(circle at 24% 20%, #FFD98A 0%, rgba(255, 217, 138, 0) 55%),
+    radial-gradient(circle at 82% 28%, #FFAE3D 0%, rgba(255, 174, 61, 0) 55%),
+    radial-gradient(circle at 70% 88%, #D9481F 0%, rgba(217, 72, 31, 0) 60%),
+    radial-gradient(circle at 18% 84%, #F26A2E 0%, rgba(242, 106, 46, 0) 60%);
+}
 
-  @media (hover: hover) {
-    .agent-line:hover .agent-mark { color: $color_cream; }
+/* Ogma (Inari's pick): deep slate with an ember glow, forge tones. */
+.agent-avatar--ogma {
+  background-color: #2B3440;
+  background-image:
+    radial-gradient(circle at 22% 20%, #4A5A6E 0%, rgba(74, 90, 110, 0) 55%),
+    radial-gradient(circle at 84% 24%, #1C222B 0%, rgba(28, 34, 43, 0) 60%),
+    radial-gradient(circle at 76% 86%, #F0702A 0%, rgba(240, 112, 42, 0) 58%),
+    radial-gradient(circle at 30% 96%, #B8431F 0%, rgba(184, 67, 31, 0) 50%);
+}
+
+/* An agent's name with their avatar set inline in running text. The avatar
+   shrinks its own type so the circle stays close to the line's height. */
+.agent-name {
+  white-space: nowrap;
+
+  .agent-avatar {
+    font-size: .78em;
+    margin-right: .4em;
+    /* The circle already centers on its letter's baseline; a hair up lines
+       it with the capitals beside it. */
+    vertical-align: .1em;
   }
 }

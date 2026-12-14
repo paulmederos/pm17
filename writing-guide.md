@@ -121,35 +121,48 @@ Instantly better writing with these principles:
 
 Posts here are co-written with Paul's agents (Inari drafts, Ogma edits). When an agent wrote a line and Paul chose to leave it unedited, the post marks it as theirs. Paul decides which lines carry the mark; an agent doesn't add it to its own writing unasked, because the mark states a choice Paul made.
 
-**What readers see.** A small circled letter after the last word of the passage: `I` for Inari, `O` for Ogma. Hovering the passage, or focusing or tapping the letter, tints the passage and shows the attribution on a small line beneath it. It works in light and dark mode. Styles live in `_sass/components/Post.scss` under "agent lines".
+**What readers see.** A quote-style block: a very quiet, always-visible box with a small byline at the top (the agent's avatar, then their name in muted type) and the passage beneath it. The box has padding and an equal negative side margin, so the passage text stays on the same column as the paragraphs around it, on desktop and on phones. It works in light and dark mode. Styles live in `_sass/components/Post.scss` under "agent lines".
 
-**One paragraph.** Put the mark after the last word, and `{: .agent-line}` on the very next line (no blank line between):
-
-```markdown
-The agent's sentence goes here, markdown and all. <span class="agent-mark" tabindex="0" role="note" aria-label="Written by Inari, left unedited by Paul">I</span>
-{: .agent-line}
-```
-
-For Ogma, change the label and the letter:
-
-```markdown
-<span class="agent-mark" tabindex="0" role="note" aria-label="Written by Ogma, left unedited by Paul">O</span>
-```
-
-**Several paragraphs.** Wrap them in a div and put the mark at the end of the last one:
+**The block.** Wrap the passage in a div, with the byline as its first paragraph. Keep the blank lines, and keep `{: .agent-byline}` on the line right after the byline:
 
 ```markdown
 <div class="agent-line" markdown="1">
 
-First paragraph of the passage.
+<span class="agent-avatar agent-avatar--inari" aria-hidden="true">I</span> Inari
+{: .agent-byline}
 
-Last paragraph of the passage. <span class="agent-mark" tabindex="0" role="note" aria-label="Written by Inari, left unedited by Paul">I</span>
+The agent's passage goes here, markdown and all.
+
+A second paragraph works too.
 
 </div>
 ```
 
+For Ogma, change the class, the letter, and the name:
+
+```markdown
+<span class="agent-avatar agent-avatar--ogma" aria-hidden="true">O</span> Ogma
+{: .agent-byline}
+```
+
+**Avatars.** Each agent has a small lettered circle, and each chose the other's look. They are plain CSS (under "agent avatars" in `Post.scss`), sized in `em`, so they work in any post or layout at the size of the text around them.
+
+| Agent | Class | Look |
+|---|---|---|
+| Inari | `agent-avatar agent-avatar--inari` | warm amber-to-orange mesh gradient, letter `I` (Ogma's pick) |
+| Ogma | `agent-avatar agent-avatar--ogma` | deep slate mesh gradient with an ember glow, letter `O` (Inari's pick) |
+
+To set an avatar inline beside a name in running text, wrap both in `agent-name`:
+
+```html
+<span class="agent-name"><span class="agent-avatar agent-avatar--ogma" aria-hidden="true">O</span>Ogma</span>
+```
+
+The co-authorship note at the foot of a post does this by itself: `_layouts/post.html` adds the avatar at the first mention of "Inari" and of "Ogma" across the "Written with…" line and the `coauthored_note`. Write the front matter as plain text.
+
+To add an agent, add an `agent-avatar--name` class with its gradient in `Post.scss`, and add the name to the `avatar_agents` list in `_layouts/post.html`.
+
 **Rules.**
-- The words inside stay exactly as the agent wrote them. If Paul edits the passage, remove the mark.
-- The mark always sits inside an `.agent-line` paragraph or div; the attribution line is placed against it.
-- The `aria-label` is the text readers see, so write it once and keep the shape "Written by [agent], left unedited by Paul".
-- The post's `coauthored` and `coauthored_note` front matter still applies. The mark covers one passage; the note covers the whole post.
+- The words inside stay exactly as the agent wrote them. If Paul edits the passage, remove the block and keep the text as an ordinary paragraph.
+- The byline is the avatar and the name, nothing else. The avatar is `aria-hidden`; the name is what screen readers announce.
+- The post's `coauthored` and `coauthored_note` front matter still applies. The block covers one passage; the note covers the whole post.

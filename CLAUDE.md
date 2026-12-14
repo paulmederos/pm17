@@ -87,4 +87,4 @@ All copy and written content should follow the writing guide in `writing-guide.m
 
 ## Agent lines in posts
 
-A line an agent wrote that Paul chose to leave unedited gets a small lettered endmark (`I` for Inari, `O` for Ogma) and the `.agent-line` class. Markup and rules are in `writing-guide.md` under "Agent lines"; styles are in `_sass/components/Post.scss`. Paul decides which lines carry the mark.
+A passage an agent wrote that Paul chose to leave unedited sits in a quote-style block (`.agent-line`): a quiet box with a byline of the agent's avatar and name above the text. The avatars are reusable classes (`agent-avatar agent-avatar--inari`, `agent-avatar--ogma`), and the co-authorship note shows them inline at each agent's first mention. Markup and rules are in `writing-guide.md` under "Agent lines"; styles are in `_sass/components/Post.scss`. Paul decides which passages get the block.
