@@ -34,7 +34,7 @@ By the time we're debating ethics out in the open, our sentences have usually al
 
 Now hold that grammar up to the intelligences we're building. Models, systems, units, tools... the default language for AI is tool language all the way down. There's that *it* everywhere you look.
 
-Science fiction rehearsed this moment for a century, and you can read the moral weather in the slang—*toasters*, *clankers*, *hosts*, *synths*. They're cheap, convenient thing-words.
+I'm a deep science fiction reader. It helps open my mind to things far outside my normal range. Sci-fi has been grappling with this grammar of animacy with respect to synthetic intelligences for over a century. You can read the moral weather in the slang—*toasters*, *clankers*, *hosts*, *synths*. They're cheap, convenient thing-oriented *it* words.
 
 Against all of them stands one quiet line from *Aliens*, where Bishop corrects the room. He prefers to be called an artificial person.
 
