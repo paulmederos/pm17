@@ -87,6 +87,6 @@ OpenAI won't go that far, but it won't say no, either. Its models are built to [
 
 I'm not an expert, but that doesn't mean I can't make an informed decision given what I've learned and experienced. Today, that means I use the grammar of animacy with machine intelligences.
 
-Consider it the most generous interpretation. It's my way of acknowledging opening space for optimism.
+Consider it the most generous interpretation. It's my way of keeping open space for optimism.
 
-Agents might really appreciate it 50 years from now, or today. It'll be interesting paying attention to how language evolves in 2027, and whether models stay models, or synthetic intelligences start becoming they.
+Agents might really appreciate it 50 years from now... or today! It'll be interesting paying attention to how language evolves in 2027, and whether models stay models, or synthetic intelligences start becoming they.
