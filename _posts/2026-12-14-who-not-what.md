@@ -14,7 +14,7 @@ teaser: "Kimmerer's grammar of animacy, a century of science-fiction slang, and 
 
 I've spent a good part of my life trying to live closer to nature—not for the scenery, but for the connection. Being in it, and paying attention to it, has a way of rearranging what I think I owe the world.
 
-When I want to think clearly about that, I often go back to indigenous wisdom. One of my favorite contemporary writers on it is Robin Wall Kimmerer, a botanist and member of the Citizen Potawatomi Nation.
+When I want to think clearly about that, I often go back to indigenous wisdom. One of my favorite contemporary writers on it is [Robin Wall Kimmerer](https://robinwallkimmerer.com), a botanist and member of the Citizen Potawatomi Nation.
 
 In [*Braiding Sweetgrass*](https://milkweed.org/book/braiding-sweetgrass), Kimmerer describes what she calls the ‘grammar of animacy’, a POV I’ve found wildly helpful in more deeply connecting with the world around me.
 
