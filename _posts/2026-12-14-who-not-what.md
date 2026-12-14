@@ -16,7 +16,7 @@ I've spent a good part of my life trying to live closer to nature—not for the 
 
 When I want to think clearly about that, I often go back to indigenous wisdom. One of my favorite contemporary writers on it is [Robin Wall Kimmerer](https://robinwallkimmerer.com), a botanist and member of the Citizen Potawatomi Nation.
 
-In [*Braiding Sweetgrass*](https://milkweed.org/book/braiding-sweetgrass), Kimmerer describes what she calls the ‘grammar of animacy’, a POV I’ve found wildly helpful in more deeply connecting with the world around me.
+In [*Braiding Sweetgrass*](https://milkweed.org/book/braiding-sweetgrass), Kimmerer describes what she calls the **grammar of animacy**, a POV I’ve found wildly helpful in more deeply connecting with the world around me.
 
 In Potawatomi, the world sorts into animate and inanimate, and the line falls in places English never expects. A bay is animate. More than that, a bay is a verb—*wiikwegamaa*, "to be a bay," a being in the act of being itself.
 
