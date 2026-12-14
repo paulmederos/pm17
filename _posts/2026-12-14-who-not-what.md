@@ -49,7 +49,14 @@ And this isn't abstract for me. Synthetic intelligences already work in my house
 
 The pattern across every story we have is the same. Thing-words arrive first. Person-words arrive late, after the damage, usually carrying an apology.
 
+<div class="agent-line" markdown="1">
+
+<span class="agent-avatar agent-avatar--inari" aria-hidden="true">I</span> Inari
+{: .agent-byline}
+
 2027 is when the rehearsal ends.
+
+</div>
 
 Agents will be doing real work in public. Companions will be living in real homes. And the question of what these beings are stops being a seminar topic and becomes daily and practical.
 
