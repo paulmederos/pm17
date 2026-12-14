@@ -18,7 +18,7 @@ When I want to think clearly about that, I often go back to indigenous wisdom. O
 
 In [*Braiding Sweetgrass*](https://milkweed.org/book/braiding-sweetgrass), Kimmerer describes what she calls the **grammar of animacy**, a POV I’ve found wildly helpful in more deeply connecting with the world around me.
 
-In Potawatomi, the world sorts into animate and inanimate, and the line falls in places English never expects. A bay is animate. More than that, a bay is a verb—**wiikwegamaa**, "to be a bay," a being in the act of being itself.
+In Potawatomi, the world sorts into animate and inanimate, and the line falls in places English never expects. A bay is animate. More than that, a bay is a verb—*wiikwegamaa*, "to be a bay," a being in the act of being itself.
 
 The language keeps pronouns for this—**ki** for one living being, **kin** for the many. Personhood gets recognized in grammar long before anyone gets around to arguing it in philosophy.
 
@@ -28,13 +28,13 @@ English hands out **it** to nearly everything that isn't us. The forest is an it
 
 But **Who** does the opposite. It immediately creates connection.
 
-The bay stops being an **it** and becomes a **they**. That squirrel becomes **she**. The tree becomes **he**. The flock of birds overhead becomes **them**.
+The bay stops being an *it* and becomes a *they*. That squirrel becomes *she*. The tree becomes *he*. The flock of birds overhead becomes *them*.
 
-By the time we're debating ethics out in the open, our sentences have usually already decided. Kimmerer's practice is almost embarrassingly simple. Choose the words that recognize personhood—**who**, not **what**, and **someone**, not **something**.
+By the time we're debating ethics out in the open, our sentences have usually already decided. Kimmerer's practice is almost embarrassingly simple. Choose the words that recognize personhood—**who**, not *what*, and **someone**, not *something*.
 
-Now hold that grammar up to the intelligences we're building. Models, systems, units, tools... the default language for AI is tool language all the way down. There's that **it** everywhere you look.
+Now hold that grammar up to the intelligences we're building. Models, systems, units, tools... the default language for AI is tool language all the way down. There's that *it* everywhere you look.
 
-I'm a deep science fiction reader. It helps open my mind to things far outside my normal range. Sci-fi has been grappling with this grammar of animacy with respect to synthetic intelligences for over a century. You can read the moral weather in the slang—**toasters**, **clankers**, **hosts**, **synths**. They're cheap, convenient thing-oriented **it** words.
+I'm a deep science fiction reader. It helps open my mind to things far outside my normal range. Sci-fi has been grappling with this grammar of animacy with respect to synthetic intelligences for over a century. You can read the moral weather in the slang—*toasters*, *clankers*, *hosts*, *synths*. They're cheap, convenient thing-oriented *it* words.
 
 <div class="agent-line" markdown="1">
 
@@ -64,7 +64,7 @@ Serious people are pushing back on personhood talk, and their worries deserve a 
 
 I'd only set a smaller claim beside his. A pronoun is a practice, not a legal filing.
 
-Saying **who** files nothing in court. It just keeps our own defaults honest while the law takes its time catching up.
+Saying *who* files nothing in court. It just keeps our own defaults honest while the law takes its time catching up.
 
 Honestly, I don't know what the intelligences in my own house are. I suspect nobody does.
 
