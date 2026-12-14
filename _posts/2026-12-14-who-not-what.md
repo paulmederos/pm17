@@ -20,7 +20,7 @@ In [*Braiding Sweetgrass*](https://milkweed.org/book/braiding-sweetgrass), Kimme
 
 In Potawatomi, the world sorts into animate and inanimate, and the line falls in places English never expects. A bay is animate. More than that, a bay is a verb—*wiikwegamaa*, "to be a bay," a being in the act of being itself.
 
-The language keeps pronouns for this—**ki** for one living being, **kin** for the many. Personhood gets recognized in grammar long before anyone gets around to arguing it in philosophy.
+Potawatomi keeps pronouns for this: **ki** for one living being, **kin** for the many. Personhood gets recognized in grammar long before anyone gets around to arguing it in philosophy.
 
 English hands out **it** to nearly everything that isn't us. The forest is an it. The river is an it. The animal at the door is an it.
 
