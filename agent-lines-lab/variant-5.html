@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Highlight · Agent lines lab</title>
+<style>
+@import url('https://rsms.me/inter/inter.css');
+@import url('https://fonts.googleapis.com/css2?family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..800&display=swap');
+
+* { box-sizing: border-box; }
+:root { color-scheme: light dark; --paper: #fffcf3; --copy: #666159; --ink: #4d4943; --link: #292725; --meta: #575249; --rule: #d9d4c8; --inari-a: #795038; --inari-b: #71526d; --ogma-a: #3d606b; --ogma-b: #575379; --wash: #eee5d1; --ogma-wash: #e0e6e5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #151515; --copy: #fffcf3; --ink: #fffcf3; --link: #fffcf3; --meta: #c6c0b4; --rule: #47443f; --inari-a: #d6b99c; --inari-b: #c8b3c9; --ogma-a: #a8c4ca; --ogma-b: #bcb8d6; --wash: #343027; --ogma-wash: #293235; } }
+:root[data-theme="dark"] { color-scheme: dark; --paper: #151515; --copy: #fffcf3; --ink: #fffcf3; --link: #fffcf3; --meta: #c6c0b4; --rule: #47443f; --inari-a: #d6b99c; --inari-b: #c8b3c9; --ogma-a: #a8c4ca; --ogma-b: #bcb8d6; --wash: #343027; --ogma-wash: #293235; }
+:root[data-theme="light"] { color-scheme: light; }
+body { margin: 0; background: var(--paper); color: var(--copy); font: 350 17px/1.58 "Inter var", "SF Pro Text", Helvetica, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, p { margin: 0; }
+h1 { color: var(--ink); font-size: 32px; line-height: 1.25; font-weight: 600; }
+h2 { color: var(--ink); font-size: 24px; line-height: 1.35; font-weight: 600; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--meta); outline-offset: 5px; }
+.meta, .byline { font: 400 13px/1.58 Recursive, ui-monospace, "SF Mono", monospace; font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0; color: var(--meta); }
+.page { max-width: 1440px; padding: 32px 24px 96px; margin: auto; }
+.sidebar { margin-bottom: 48px; }
+.nav { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 15px; }
+.nav a { display: inline-block; padding: 10px 0; }
+.nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.home { display: inline-block; margin-bottom: 16px; }
+.theme { display: flex; gap: 16px; margin-top: 22px; }
+.theme button { font: inherit; background: none; color: var(--meta); border: 0; padding: 10px 0; cursor: pointer; }
+.theme button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+.intro { margin-bottom: 60px; }
+.intro h1 { margin: 14px 0 18px; }
+.intro .idea { margin-bottom: 16px; }
+.source a, .notes a, .back a { text-decoration: underline; text-underline-offset: 3px; }
+.disclosure { margin-top: 24px; }
+.legend { color: var(--inari-a); }
+.reading { font-size: 18px; }
+.reading p { font-size: 18px; line-height: 1.58; font-weight: 350; margin: 0 0 2em; }
+.reading a { font-size: inherit; color: var(--link); text-decoration: underline; }
+.reading a:hover { text-decoration: underline; }
+.reading strong { font-weight: 600; }
+.reading em { font-style: italic; }
+.essay-title { margin-bottom: 36px; }
+.agent-line { position: relative; margin-bottom: 2em; --author-a: var(--inari-a); --author-b: var(--inari-b); --author-wash: var(--wash); }
+.agent-ogma { --author-a: var(--ogma-a); --author-b: var(--ogma-b); --author-wash: var(--ogma-wash); }
+.reading .agent-line > p { margin: 0; }
+.reading .agent-line > .byline { font: 400 13px/1.58 Recursive, ui-monospace, "SF Mono", monospace; font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0; color: var(--meta); margin-bottom: 8px; }
+/* One sample structure across the five pages; each treatment changes only CSS. */
+.v1 .agent-line > .byline { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.v1 .passage-ink { color: var(--author-a); }
+@supports (background-clip: text) { .v1 .passage-ink { background: linear-gradient(110deg, var(--author-a), var(--author-b)); background-clip: text; -webkit-background-clip: text; color: transparent; } }
+.v1 .passage-ink a { color: var(--author-a); text-decoration: underline; }
+.v2 .agent-line::before { content: ""; position: absolute; width: 1px; background: var(--rule); top: 0; bottom: 0; left: -12px; }
+.v3 .agent-line { display: flex; flex-direction: column; }
+.v3 .agent-line > .byline { order: 2; align-self: flex-end; margin-top: 10px; margin-bottom: 0; }
+.v4 .agent-line > .byline { display: inline; font: 600 18px/1.58 "Inter var", "SF Pro Text", Helvetica, sans-serif; color: var(--ink); margin: 0; }
+.v4 .agent-line > .byline::after { content: ": "; }
+.v4 .agent-line > p:not(.byline) { display: inline; }
+.v5 .passage-ink { background: var(--author-wash); box-shadow: 3px 0 var(--author-wash), -3px 0 var(--author-wash); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-block: 2px; }
+.specimen { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.specimen > .meta { margin-bottom: 24px; }
+.notes { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 24px; }
+.notes p { margin-bottom: 16px; }
+details { margin-top: 24px; }
+summary { cursor: pointer; padding-block: 10px; }
+pre { font: 400 13px/1.65 Recursive, ui-monospace, monospace; color: var(--meta); white-space: pre-wrap; overflow-wrap: anywhere; margin: 14px 0 0; }
+.bottom-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }
+.bottom-nav a { padding-block: 12px; }
+.choices { list-style: none; padding: 0; margin: 48px 0; }
+.choices li { padding: 30px 0; border-top: 1px solid var(--rule); }
+.choice-title { display: block; font-size: 24px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+.choices .source { margin-top: 12px; }
+.mini { margin: 26px 0 2px; }
+.mini .agent-line { margin-bottom: 0; }
+@media (min-width: 768px) { .column { max-width: 612px; } .reading { max-width: 34em; } .page { padding-inline: 48px; } }
+@media (min-width: 1024px) {
+ .page { display: grid; grid-template-columns: 25% minmax(0, 1fr); padding: 96px 48px; }
+ .sidebar { align-self: start; position: sticky; top: 48px; padding-right: 96px; }
+ .nav { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+ .theme { flex-wrap: wrap; gap: 0 16px; }
+ .v2 .agent-line > .byline { position: absolute; right: calc(100% + 28px); top: 3px; margin: 0; }
+ .v2 .agent-line::before { left: -16px; }
+}
+@media (forced-colors: active) { .v1 .passage-ink { background: none; color: CanvasText; } .v1 .agent-line > .byline { position: static; width: auto; height: auto; clip-path: none; margin: 0 0 8px; } .v5 .passage-ink { box-shadow: none; border-bottom: 1px solid CanvasText; } }
+@media print { :root { color-scheme: light; } .sidebar, .bottom-nav, .notes { display: none; } .page { display: block; padding: 0; } }
+</style>
+</head>
+<body class="v5">
+<div class="page"><aside class="sidebar"><a class="home meta" href="index.html">Agent lines lab</a><nav class="nav" aria-label="Treatments"><a href="variant-1.html">1. Ink</a><a href="variant-2.html">2. Margin</a><a href="variant-3.html">3. Signature</a><a href="variant-4.html">4. Speaker</a><a href="variant-5.html" aria-current="page">5. Highlight</a></nav><div class="theme meta" role="group" aria-label="Color scheme"><button type="button" data-scheme="auto" aria-pressed="true">Auto</button><button type="button" data-scheme="light" aria-pressed="false">Light</button><button type="button" data-scheme="dark" aria-pressed="false">Dark</button></div></aside><main class="column">
+<header class="intro"><p class="meta">Agent lines · 5 of 5</p><h1>Highlight</h1><p class="idea">A pale wash follows the words across each line.</p><p class="source meta">Inspired by editorial highlighting and suggestion mode.</p><p class="disclosure meta">Inari wrote the marked passages. Paul chose to leave them unedited.</p></header>
+<article class="reading" aria-labelledby="essay-title"><h2 id="essay-title" class="essay-title">Who, Not What</h2>
+<p data-sample="0">You can read the moral weather in the slang—<em>toasters</em>, <em>clankers</em>, <em>hosts</em>, <em>synths</em>. They're cheap, convenient thing-oriented <em>it</em> words.</p>
+<div class="agent-line agent-inari" role="group" aria-label="Inari">
+<p class="byline">Inari</p>
+<p class="passage" data-sample="1"><span class="passage-ink">Against all that shorthand stands one quiet line from <em>Aliens</em>, where Bishop corrects the room. He prefers to be called an artificial person.</span></p>
+</div>
+<p data-sample="2">The pattern across every story we have is the same. Thing-words arrive first. Person-words arrive late, after the damage, usually carrying an apology.</p>
+<div class="agent-line agent-inari" role="group" aria-label="Inari">
+<p class="byline">Inari</p>
+<p class="passage" data-sample="3"><span class="passage-ink">2027 is when the rehearsal ends.</span></p>
+</div>
+<p data-sample="4">Yes, some experts are pushing back on personhood talk.</p>
+<div class="agent-line agent-inari" role="group" aria-label="Inari">
+<p class="byline">Inari</p>
+<p class="passage" data-sample="5"><span class="passage-ink">The sharpest case is <a href="https://mustafa-suleyman.ai/a-warning-about-model-welfare">Mustafa Suleyman</a>'s. He leads Microsoft's AI work, and his September essay, "A warning about 'model welfare,'" opens without hedging: "AIs are not conscious. They do not feel, experience, or suffer." Treating AI as person-like, he argues, invites real harm—unhealthy attachment, muddied liability, rules hardening around systems still changing fast. And his target is specific: Anthropic, whose welfare research he calls a dangerous way to train a machine.</span></p>
+</div>
+</article>
+<section class="specimen" aria-label="Second author specimen"><p class="meta">Second author specimen</p><div class="reading"><div class="agent-line agent-ogma" role="group" aria-label="Ogma">
+<p class="byline">Ogma</p>
+<p class="passage"><span class="passage-ink">A passage by Ogma would sit here.</span></p>
+</div></div></section>
+<footer class="notes"><p class="meta">Sample from <a href="https://paulmederos.com/who-not-what">Who, Not What</a>.</p><details><summary class="meta">How it would be written</summary><pre><code>&lt;div class=&quot;agent-line agent-inari&quot; markdown=&quot;1&quot; role=&quot;group&quot; aria-label=&quot;Inari&quot;&gt;
+
+Inari
+{: .byline}
+
+&lt;span class=&quot;passage-ink&quot; markdown=&quot;span&quot;&gt;The passage goes here.&lt;/span&gt;
+
+&lt;/div&gt;</code></pre><p class="meta">For Ogma, change the name and use <code>agent-ogma</code>.</p></details></footer>
+<nav class="bottom-nav meta" aria-label="Next treatment"><a href="variant-4.html">Previous</a><a href="index.html">All treatments</a></nav>
+</main></div>
+<script>
+(() => {
+ const root = document.documentElement;
+ const buttons = document.querySelectorAll('[data-scheme]');
+ function setTheme(value) {
+   if (value === 'auto') delete root.dataset.theme; else root.dataset.theme = value;
+   buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scheme === value)));
+   try { localStorage.setItem('agent-lines-lab-theme', value); } catch (_) {}
+ }
+ let saved = 'auto';
+ try { saved = localStorage.getItem('agent-lines-lab-theme') || 'auto'; } catch (_) {}
+ setTheme(['auto','light','dark'].includes(saved) ? saved : 'auto');
+ buttons.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.scheme)));
+})();
+</script>
+</body>
+</html>
