@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Projects History · The Graveyard &amp; Garden · Paul Mederos</title>
+  <style>
+  @import url('https://rsms.me/inter/inter.css');
+  @import url('https://fonts.googleapis.com/css2?family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..800&display=swap');
+
+  * { box-sizing: border-box; }
+  body {
+    color-scheme: light dark;
+    --paper: light-dark(#fffcf3, #151515);
+    --ink: light-dark(#292725, #fffcf3);
+    --copy: light-dark(#666159, #d9d4c8);
+    --meta: light-dark(#4d4943, #d9d4c8);
+    --rule: light-dark(#d9d4c8, #4d4943);
+    --soft: light-dark(#f3efe2, #292725);
+    --moss: #7a8b5c;
+    --gutter: 1.5rem;
+    margin: 0;
+    background: var(--paper);
+    color: var(--copy);
+    font: 350 1.0625rem/1.58 "Inter var", Inter, "SF Pro Text", Helvetica, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-wrap: anywhere;
+  }
+  body.light { color-scheme: light; }
+  body.dark { color-scheme: dark; }
+  .page {
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 1rem var(--gutter) 6rem;
+  }
+  h1, h2, h3, p, ol, dl, dd { margin: 0; }
+  h1, h2, h3 { color: var(--ink); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.3125rem; }
+  a { color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: #837e73; }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+  .meta, .started, .credit, .links {
+    font: 400 .875rem/1.55 Recursive, ui-monospace, "SF Mono", Menlo, monospace;
+    font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0;
+    color: var(--meta);
+  }
+  .layouts {
+    display: grid;
+    grid-template-columns: 6rem 4.5rem 4rem;
+    justify-content: space-between;
+    align-content: start;
+    gap: 0 .5rem;
+    font-size: .9375rem;
+    font-weight: 400;
+    margin-bottom: 2.25rem;
+  }
+  .layouts a { position: relative; padding-block: .65rem; }
+  .layouts [aria-current] { text-decoration: none; font-weight: 550; }
+  .layouts [aria-current]::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - .22rem);
+    left: -.85rem;
+    width: .44rem;
+    height: .44rem;
+    border-radius: 100%;
+    background: var(--moss);
+  }
+  .intro { max-width: 38.25rem; margin-bottom: 3.5rem; }
+  .intro p { margin-top: 1.25rem; text-wrap: pretty; }
+  .intro .credit { margin-top: 1rem; }
+  .links { display: flex; gap: .4rem 1.1rem; flex-wrap: wrap; margin-top: .85rem; }
+  .figure { display: block; margin-top: .35rem; }
+  .project { break-inside: avoid; }
+  .project-name { color: var(--ink); font-weight: 500; }
+  .pitch { text-wrap: pretty; }
+  .layouts:last-child { margin: 4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  @media (min-width: 42em) {
+    .layouts { display: flex; gap: 1.5rem; }
+  }
+  @media (min-width: 48em) {
+    body { --gutter: 3rem; }
+    .page { padding-top: 2rem; }
+    .intro { font-size: 1.125rem; }
+  }
+  @media (min-width: 64em) {
+    .page { display: grid; grid-template-columns: 1fr minmax(0, 5fr); padding-top: 6.25rem; }
+    .layouts {
+      flex-direction: column;
+      align-items: start;
+      align-self: start;
+      position: sticky;
+      top: 2rem;
+      gap: .6rem;
+    }
+    .layouts:last-child { display: none; }
+    .layouts a:first-child { margin-bottom: .8rem; }
+  }
+  @media print {
+    body { color-scheme: light !important; }
+    .layouts { display: none; }
+    .page { display: block; padding: 0; }
+  }
+
+  .intro h1 { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.03em; text-wrap: balance; }
+  .beds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 7vw, 7rem); max-width: 64rem; }
+  .bed + .bed { margin-top: 4rem; }
+  .bed { scroll-margin-top: 1.25rem; }
+  .bed h2 {
+    display: flex;
+    align-items: baseline;
+    gap: .9rem;
+    padding-bottom: .85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .bed h2 .meta { margin-left: auto; }
+  .project { margin-top: 2.25rem; }
+  .project header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .project-name { font-size: 1.125rem; letter-spacing: -.012em; }
+  .started { flex: none; }
+  .pitch { margin: .4rem 0 .6rem; }
+  .links { margin-top: .55rem; }
+  .jump { display: none; }
+
+  /* A shoot and a fallen leaf share the same leaf shape. */
+  .shoot, .leaf { width: 1.55rem; height: 1.25rem; position: relative; flex: none; }
+  .shoot::before, .shoot::after, .leaf::before {
+    content: "";
+    position: absolute;
+    width: .9rem;
+    height: .6rem;
+    border-radius: 0 95% 0 95%;
+    background: var(--moss);
+  }
+  .shoot::before { bottom: .16rem; left: -.06rem; transform: rotate(9deg); }
+  .shoot::after { bottom: .46rem; left: .61rem; transform: scaleX(-1) rotate(20deg); }
+  .shoot { background: linear-gradient(var(--moss), var(--moss)) 50% 100% / 2px 56% no-repeat; }
+  .leaf::before { bottom: .08rem; width: 1.35rem; height: .8rem; transform: rotate(-15deg); background: #837e73; }
+  .leaf::after {
+    content: "";
+    position: absolute;
+    bottom: .22rem;
+    right: -.1rem;
+    height: .38rem;
+    width: 1.25rem;
+    border-bottom: 1px solid var(--paper);
+    border-radius: 50%;
+    transform: rotate(12deg);
+  }
+  @media (max-width: 47.99em) {
+    .beds { grid-template-columns: 1fr; gap: 4rem; }
+    .jump { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: -1rem 0 2.25rem; }
+  }
+  </style>
+</head>
+<body>
+<script>
+  // Respect the site's explicit choice. Otherwise CSS follows the device.
+  const theme = document.cookie.match(/(?:^|;\s*)pm17_dark_mode=(true|false)(?:;|$)/);
+  if (theme) document.body.classList.add(theme[1] === "true" ? "dark" : "light");
+</script>
+<div class="page">
+  <nav class="layouts" aria-label="Project layouts">
+    <a href="index.html">All layouts</a>
+    <a href="style-1.html">Ledger</a>
+    <a href="style-2.html">Timeline</a>
+    <a href="style-3.html">Scorecard</a>
+    <a href="style-4.html">Index</a>
+    <a href="style-5.html" aria-current="page">Garden</a>
+  </nav>
+  <main>
+    <header class="intro">
+      <h1>The garden &amp; the graveyard</h1>
+      <p>I've started a lot of things since 2006. Most didn't work out, a few did, and some are still growing. I count success a few different ways, so the outcome only tells part of each story.</p>
+      <p class="credit"><a href="https://docs.google.com/spreadsheets/d/1ro4QYK1raqu3pNFMAjP9vSOft-WndIS6nn5q4JU8TPc/edit#gid=0">Inspired by Josh Pigford's list</a></p>
+    </header>
+    <nav class="jump meta" aria-label="Project groups">
+      <a href="#active">Still growing</a>
+      <a href="#done">Laid to rest</a>
+    </nav>
+    <div class="beds">
+      <div>
+        <section class="bed" id="active">
+          <h2><span class="shoot" aria-hidden="true"></span>Still growing <span class="meta">11</span></h2>
+          <article class="project">
+            <header><h3 class="project-name">Color Cafe</h3><span class="started">2026</span></header>
+            <p class="pitch">Color by number app for kids that turns photos into pixel art</p>
+            <p class="result meta"><span class="outcome">Active</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Kasane</h3><span class="started">2026</span></header>
+            <p class="pitch">The health journal for your family</p>
+            <p class="result meta"><span class="outcome">Active</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Coplay Club</h3><span class="started">2025</span></header>
+            <p class="pitch">Turn video games into a force for good in your kids' lives</p>
+            <p class="result meta"><span class="outcome">Active</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Fitt Insider Platform</h3><span class="started">2021</span></header>
+            <p class="pitch">Business of fitness and wellness</p>
+            <p class="result meta"><span class="outcome">Active</span></p><div class="links"><a href="/redesigning-fitt-insider">Case study</a></div>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Victory Camp</h3><span class="started">2018</span></header>
+            <p class="pitch">Inclusive community for competitive gamers</p>
+            <p class="result meta"><span class="outcome">Active</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Enchant Studio</h3><span class="started">2018</span></header>
+            <p class="pitch">Product studio for health + wellness biz</p>
+            <p class="result meta"><span class="outcome">Active</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Seishin</h3><span class="started">2017</span></header>
+            <p class="pitch">Spend a moment for yourself each day.</p>
+            <p class="result meta"><span class="outcome">Active</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Crafting UX Portfolio</h3><span class="started">2015</span></header>
+            <p class="pitch">eBook - UX portfolio + interview/hiring guide</p>
+            <p class="result meta"><span class="outcome">Active</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Chef Club</h3><span class="started">2013</span></header>
+            <p class="pitch">Weekly Paleo recipes for community cooking</p>
+            <p class="result meta"><span class="outcome">Passive</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Territory Foods</h3><span class="started">2013</span></header>
+            <p class="pitch">Healthy, fully-prepared meal delivery</p>
+            <p class="result meta"><span class="outcome">Active</span><span class="figure">$36mm ARR when I left</span></p><div class="links"><a href="/territory-brand-launch">Case study</a></div>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">American Parkour</h3><span class="started">2006</span></header>
+            <p class="pitch">Advancing the discipline of parkour</p>
+            <p class="result meta"><span class="outcome">Active</span></p>
+          </article>
+        </section>
+
+        <section class="bed" id="paused">
+          <h2>Dormant <span class="meta">2</span></h2>
+          <article class="project">
+            <header><h3 class="project-name">Florens Sauna</h3><span class="started">2020</span></header>
+            <p class="pitch">At-home space to recharge body, mind, spirit.</p>
+            <p class="result meta"><span class="outcome">On Hold</span></p><div class="links"><a href="https://artifacts.enchant.co/business/florens-case-study/">Case study</a></div>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Florens Bathhouse</h3><span class="started">2019</span></header>
+            <p class="pitch">Space to unwind + recover.</p>
+            <p class="result meta"><span class="outcome">Backburner</span></p><div class="links"><a href="https://artifacts.enchant.co/business/florens-case-study/">Case study</a></div>
+          </article>
+        </section>
+
+        <section class="bed" id="evolved">
+          <h2>Changed form <span class="meta">4</span></h2>
+          <article class="project">
+            <header><h3 class="project-name">Habica</h3><span class="started">2026</span></header>
+            <p class="pitch">Daily-habits prototype</p>
+            <p class="result meta"><span class="outcome">Became Kasane</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Biomarkers</h3><span class="started">2024</span></header>
+            <p class="pitch">Track your lab results and biomarkers over time</p>
+            <p class="result meta"><span class="outcome">Became Hematica</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">WeElevateOthers</h3><span class="started">2018</span></header>
+            <p class="pitch">Job board for health + wellness companies</p>
+            <p class="result meta"><span class="outcome">Folded into Fitt as Fitt Jobs (2021)</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Power Supply</h3><span class="started">2013</span></header>
+            <p class="pitch">Healthy prepared meal delivery, starting in DC</p>
+            <p class="result meta"><span class="outcome">Rebranded as Territory Foods (2017)</span></p><div class="links"><a href="/power-supply-menu">Case study: menu</a> <a href="/power-supply-national-expansion">Case study: expansion</a></div>
+          </article>
+        </section>
+
+        <section class="bed" id="exited">
+          <h2>With new owners <span class="meta">2</span></h2>
+          <article class="project">
+            <header><h3 class="project-name">CleanTask</h3><span class="started">2011</span></header>
+            <p class="pitch">Facilities management tool for commercial janitorial companies</p>
+            <p class="result meta"><span class="outcome">Acquired</span><span class="figure">~$5K/mo for about two years</span></p>
+          </article>
+          <article class="project">
+            <header><h3 class="project-name">Prime Enterprise</h3><span class="started">2010</span></header>
+            <p class="pitch">IT consulting, server → cloud migrations</p>
+            <p class="result meta"><span class="outcome">“Sold”</span></p>
+          </article>
+        </section>
+
+        <section class="bed" id="unknown">
+          <h2>Outcome pending</h2>
+          <article class="project">
+            <header><h3 class="project-name">Flow</h3><span class="started">TBD</span></header>
+            <p class="pitch">Women's period tracker</p>
+            <p class="result meta"><span class="outcome">TBD</span></p>
+          </article>
+        </section>
+      </div>
+      <section class="bed" id="done">
+        <h2><span class="leaf" aria-hidden="true"></span>Laid to rest <span class="meta">22</span></h2>
+        <article class="project">
+          <header><h3 class="project-name">Apothékary</h3><span class="started">2020</span></header>
+          <p class="pitch">Product quiz for a plant-based farmacy</p>
+          <p class="result meta"><span class="outcome">Shipped (client work)</span></p><div class="links"><a href="/apothekary-quiz">Case study</a></div>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Circle of Mana</h3><span class="started">2018</span></header>
+          <p class="pitch">Good for you chocolates</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Violet Stack</h3><span class="started">2018</span></header>
+          <p class="pitch">Full service digital product agency</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Koso</h3><span class="started">2018</span></header>
+          <p class="pitch">Food/Feels Journaling; Done-for-you programs; Nutrition challenge platform</p>
+          <p class="result meta"><span class="outcome">Done</span></p><div class="links"><a href="/koso-retro">Retrospective</a></div>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Harness</h3><span class="started">2018</span></header>
+          <p class="pitch">Help teams kickstart their principles/values</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Intention Bands</h3><span class="started">2018</span></header>
+          <p class="pitch">TOMS for inspirational bracelets</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Pinchy</h3><span class="started">2018</span></header>
+          <p class="pitch">Your spice rack delivered. Subscription single-use spice packs.</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Spirit Springs</h3><span class="started">2017</span></header>
+          <p class="pitch">The soulcycle of bathhouses</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Make an app (Figma/React)</h3><span class="started">2017</span></header>
+          <p class="pitch">eBook - design, build, and market an app super fast w/ modern tools</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Service Depot</h3><span class="started">2017</span></header>
+          <p class="pitch">Home warranty subscription</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Mina</h3><span class="started">2016</span></header>
+          <p class="pitch">Schedule times to play video games w/ friends</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Hiring UX Designers</h3><span class="started">2015</span></header>
+          <p class="pitch">eBook - How to hire UX designers</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Culture Camp DC</h3><span class="started">2015</span></header>
+          <p class="pitch">Unconference about great org culture</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Designers Hearth</h3><span class="started">2015</span></header>
+          <p class="pitch">Local design meetup group</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">PhotObama</h3><span class="started">2012</span></header>
+          <p class="pitch">Take photos with Obama stickers for 2012 election awareness</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Kale</h3><span class="started">2012</span></header>
+          <p class="pitch">Group food journaling for CrossFit communities</p>
+          <p class="result meta"><span class="outcome">Shut down</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Darker Side Chocolates</h3><span class="started">2011</span></header>
+          <p class="pitch">Healthy dark chocolate truffles for CrossFitters</p>
+          <p class="result meta"><span class="outcome">Shut down</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">iFreerun</h3><span class="started">2011</span></header>
+          <p class="pitch">Hotspots map SaaS for parkour athletes</p>
+          <p class="result meta"><span class="outcome">Shut down</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Cor</h3><span class="started">2011</span></header>
+          <p class="pitch">Corporate movement challenges</p>
+          <p class="result meta"><span class="outcome">Shut down</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Blacklist</h3><span class="started">2010</span></header>
+          <p class="pitch">Identify bad actors in service businesses with reputation management</p>
+          <p class="result meta"><span class="outcome">Shut down</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">COA Healthcare Services</h3><span class="started">2010</span></header>
+          <p class="pitch">Janitorial for medical office buildings</p>
+          <p class="result meta"><span class="outcome">Shut down</span></p>
+        </article>
+        <article class="project">
+          <header><h3 class="project-name">Leetzone</h3><span class="started">2008</span></header>
+          <p class="pitch">IT repair for college students</p>
+          <p class="result meta"><span class="outcome">Done</span></p>
+        </article>
+      </section>
+    </div>
+  </main>
+  <nav class="layouts" aria-label="Project layouts">
+    <a href="index.html">All layouts</a>
+    <a href="style-1.html">Ledger</a>
+    <a href="style-2.html">Timeline</a>
+    <a href="style-3.html">Scorecard</a>
+    <a href="style-4.html">Index</a>
+    <a href="style-5.html" aria-current="page">Garden</a>
+  </nav>
+</div>
+</body>
+</html>

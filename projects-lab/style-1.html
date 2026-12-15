@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Projects History · The Ledger · Paul Mederos</title>
+  <style>
+  @import url('https://rsms.me/inter/inter.css');
+  @import url('https://fonts.googleapis.com/css2?family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..800&display=swap');
+
+  * { box-sizing: border-box; }
+  body {
+    color-scheme: light dark;
+    --paper: light-dark(#fffcf3, #151515);
+    --ink: light-dark(#292725, #fffcf3);
+    --copy: light-dark(#666159, #d9d4c8);
+    --meta: light-dark(#4d4943, #d9d4c8);
+    --rule: light-dark(#d9d4c8, #4d4943);
+    --soft: light-dark(#f3efe2, #292725);
+    --moss: #7a8b5c;
+    --gutter: 1.5rem;
+    margin: 0;
+    background: var(--paper);
+    color: var(--copy);
+    font: 350 1.0625rem/1.58 "Inter var", Inter, "SF Pro Text", Helvetica, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-wrap: anywhere;
+  }
+  body.light { color-scheme: light; }
+  body.dark { color-scheme: dark; }
+  .page {
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 1rem var(--gutter) 6rem;
+  }
+  h1, h2, h3, p, ol, dl, dd { margin: 0; }
+  h1, h2, h3 { color: var(--ink); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.3125rem; }
+  a { color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: #837e73; }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+  .meta, .started, .credit, .links {
+    font: 400 .875rem/1.55 Recursive, ui-monospace, "SF Mono", Menlo, monospace;
+    font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0;
+    color: var(--meta);
+  }
+  .layouts {
+    display: grid;
+    grid-template-columns: 6rem 4.5rem 4rem;
+    justify-content: space-between;
+    align-content: start;
+    gap: 0 .5rem;
+    font-size: .9375rem;
+    font-weight: 400;
+    margin-bottom: 2.25rem;
+  }
+  .layouts a { position: relative; padding-block: .65rem; }
+  .layouts [aria-current] { text-decoration: none; font-weight: 550; }
+  .layouts [aria-current]::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - .22rem);
+    left: -.85rem;
+    width: .44rem;
+    height: .44rem;
+    border-radius: 100%;
+    background: var(--moss);
+  }
+  .intro { max-width: 38.25rem; margin-bottom: 3.5rem; }
+  .intro p { margin-top: 1.25rem; text-wrap: pretty; }
+  .intro .credit { margin-top: 1rem; }
+  .links { display: flex; gap: .4rem 1.1rem; flex-wrap: wrap; margin-top: .85rem; }
+  .figure { display: block; margin-top: .35rem; }
+  .project { break-inside: avoid; }
+  .project-name { color: var(--ink); font-weight: 500; }
+  .pitch { text-wrap: pretty; }
+  .layouts:last-child { margin: 4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  @media (min-width: 42em) {
+    .layouts { display: flex; gap: 1.5rem; }
+  }
+  @media (min-width: 48em) {
+    body { --gutter: 3rem; }
+    .page { padding-top: 2rem; }
+    .intro { font-size: 1.125rem; }
+  }
+  @media (min-width: 64em) {
+    .page { display: grid; grid-template-columns: 1fr minmax(0, 5fr); padding-top: 6.25rem; }
+    .layouts {
+      flex-direction: column;
+      align-items: start;
+      align-self: start;
+      position: sticky;
+      top: 2rem;
+      gap: .6rem;
+    }
+    .layouts:last-child { display: none; }
+    .layouts a:first-child { margin-bottom: .8rem; }
+  }
+  @media print {
+    body { color-scheme: light !important; }
+    .layouts { display: none; }
+    .page { display: block; padding: 0; }
+  }
+
+  table { width: 100%; border-spacing: 0; text-align: left; font-size: 1rem; line-height: 1.48; }
+  th, td { padding: 1.25rem 1rem 1.25rem 0; vertical-align: top; font-weight: inherit; }
+  th:last-child, td:last-child { padding-right: 0; }
+  thead { position: sticky; top: 0; background: var(--paper); }
+  thead th { padding-block: .8rem; border-bottom: 1px solid var(--meta); }
+  thead button {
+    font: inherit;
+    color: inherit;
+    padding: .5rem 0;
+    margin: -.5rem 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  thead button::after { content: "↕"; font-family: "Inter var", Inter, sans-serif; margin-left: .3em; opacity: .75; }
+  [aria-sort="ascending"] button::after { content: "↑"; opacity: 1; }
+  [aria-sort="descending"] button::after { content: "↓"; opacity: 1; }
+  button:hover { text-decoration: underline; text-underline-offset: .25em; }
+  tbody tr > * { border-bottom: 1px solid var(--rule); }
+  tbody tr:hover { background: color-mix(in srgb, var(--soft) 55%, transparent); }
+  .started { display: inline-block; padding-top: .1rem; }
+  .outcome {
+    display: inline-block;
+    font-size: .875rem;
+    padding: .22rem .66rem;
+    margin-top: -.12rem;
+    border-radius: .625rem;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--soft);
+  }
+  .active .outcome { background: color-mix(in srgb, var(--moss) 24%, var(--paper)); }
+  .paused .outcome { background: color-mix(in srgb, #ffce6b 26%, var(--paper)); }
+  .evolved .outcome { background: color-mix(in srgb, #a69080 24%, var(--paper)); }
+  .exited .outcome { background: color-mix(in srgb, #f96abf 15%, var(--paper)); }
+  .figure { font-size: .9375rem; }
+  @media (min-width: 48em) {
+    table { table-layout: fixed; }
+    thead th:first-child { width: 6.5rem; }
+    thead th:nth-child(2) { width: 25%; }
+    thead th:last-child { width: 23%; }
+  }
+  @media (max-width: 47.99em) {
+    table, tbody, thead { display: block; }
+    thead tr { display: flex; justify-content: space-between; border-bottom: 1px solid var(--meta); }
+    thead th { border: 0; padding: .75rem 0; }
+    thead.meta { font-size: clamp(.75rem, 3.55vw, .875rem); }
+    tbody tr {
+      display: grid;
+      grid-template-columns: 3.6rem 1fr;
+      gap: .5rem 0;
+      border-bottom: 1px solid var(--rule);
+      padding: 1.35rem 0;
+    }
+    tbody tr > * { padding: 0; border: 0; grid-column: 2; }
+    tbody tr > :first-child { grid-column: 1; }
+    .project-name { font-size: 1.125rem; }
+    .outcome { margin-top: .25rem; }
+    .intro { margin-bottom: 2rem; }
+  }
+  </style>
+</head>
+<body>
+<script>
+  // Respect the site's explicit choice. Otherwise CSS follows the device.
+  const theme = document.cookie.match(/(?:^|;\s*)pm17_dark_mode=(true|false)(?:;|$)/);
+  if (theme) document.body.classList.add(theme[1] === "true" ? "dark" : "light");
+</script>
+<div class="page">
+  <nav class="layouts" aria-label="Project layouts">
+    <a href="index.html">All layouts</a>
+    <a href="style-1.html" aria-current="page">Ledger</a>
+    <a href="style-2.html">Timeline</a>
+    <a href="style-3.html">Scorecard</a>
+    <a href="style-4.html">Index</a>
+    <a href="style-5.html">Garden</a>
+  </nav>
+  <main>
+    <header class="intro">
+      <h1>Projects History</h1>
+      <p>I've started a lot of things since 2006. Most didn't work out, a few did, and some are still growing. I count success a few different ways, so the outcome only tells part of each story.</p>
+      <p class="credit"><a href="https://docs.google.com/spreadsheets/d/1ro4QYK1raqu3pNFMAjP9vSOft-WndIS6nn5q4JU8TPc/edit#gid=0">Inspired by Josh Pigford's list</a></p>
+    </header>
+    <table aria-label="Projects by year, pitch, and outcome">
+      <thead class="meta">
+        <tr>
+          <th scope="col" aria-sort="descending">Started</th>
+          <th scope="col">Project</th>
+          <th scope="col">Pitch</th>
+          <th scope="col">Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="project active">
+          <td><span class="started">2026</span></td>
+          <th scope="row"><span class="project-name">Color Cafe</span></th>
+          <td><p class="pitch">Color by number app for kids that turns photos into pixel art</p></td>
+          <td><span class="outcome">Active</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2026</span></td>
+          <th scope="row"><span class="project-name">Kasane</span></th>
+          <td><p class="pitch">The health journal for your family</p></td>
+          <td><span class="outcome">Active</span></td>
+        </tr>
+        <tr class="project evolved">
+          <td><span class="started">2026</span></td>
+          <th scope="row"><span class="project-name">Habica</span></th>
+          <td><p class="pitch">Daily-habits prototype</p></td>
+          <td><span class="outcome">Became Kasane</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2025</span></td>
+          <th scope="row"><span class="project-name">Coplay Club</span></th>
+          <td><p class="pitch">Turn video games into a force for good in your kids' lives</p></td>
+          <td><span class="outcome">Active</span></td>
+        </tr>
+        <tr class="project unknown">
+          <td><span class="started">TBD</span></td>
+          <th scope="row"><span class="project-name">Flow</span></th>
+          <td><p class="pitch">Women's period tracker</p></td>
+          <td><span class="outcome">TBD</span></td>
+        </tr>
+        <tr class="project evolved">
+          <td><span class="started">2024</span></td>
+          <th scope="row"><span class="project-name">Biomarkers</span></th>
+          <td><p class="pitch">Track your lab results and biomarkers over time</p></td>
+          <td><span class="outcome">Became Hematica</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2021</span></td>
+          <th scope="row"><span class="project-name">Fitt Insider Platform</span></th>
+          <td><p class="pitch">Business of fitness and wellness</p><div class="links"><a href="/redesigning-fitt-insider">Case study</a></div></td>
+          <td><span class="outcome">Active</span></td>
+        </tr>
+        <tr class="project paused">
+          <td><span class="started">2020</span></td>
+          <th scope="row"><span class="project-name">Florens Sauna</span></th>
+          <td><p class="pitch">At-home space to recharge body, mind, spirit.</p><div class="links"><a href="https://artifacts.enchant.co/business/florens-case-study/">Case study</a></div></td>
+          <td><span class="outcome">On Hold</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2020</span></td>
+          <th scope="row"><span class="project-name">Apothékary</span></th>
+          <td><p class="pitch">Product quiz for a plant-based farmacy</p><div class="links"><a href="/apothekary-quiz">Case study</a></div></td>
+          <td><span class="outcome">Shipped (client work)</span></td>
+        </tr>
+        <tr class="project paused">
+          <td><span class="started">2019</span></td>
+          <th scope="row"><span class="project-name">Florens Bathhouse</span></th>
+          <td><p class="pitch">Space to unwind + recover.</p><div class="links"><a href="https://artifacts.enchant.co/business/florens-case-study/">Case study</a></div></td>
+          <td><span class="outcome">Backburner</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2018</span></td>
+          <th scope="row"><span class="project-name">Circle of Mana</span></th>
+          <td><p class="pitch">Good for you chocolates</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2018</span></td>
+          <th scope="row"><span class="project-name">Violet Stack</span></th>
+          <td><p class="pitch">Full service digital product agency</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2018</span></td>
+          <th scope="row"><span class="project-name">Koso</span></th>
+          <td><p class="pitch">Food/Feels Journaling; Done-for-you programs; Nutrition challenge platform</p><div class="links"><a href="/koso-retro">Retrospective</a></div></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2018</span></td>
+          <th scope="row"><span class="project-name">Harness</span></th>
+          <td><p class="pitch">Help teams kickstart their principles/values</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2018</span></td>
+          <th scope="row"><span class="project-name">Intention Bands</span></th>
+          <td><p class="pitch">TOMS for inspirational bracelets</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2018</span></td>
+          <th scope="row"><span class="project-name">Victory Camp</span></th>
+          <td><p class="pitch">Inclusive community for competitive gamers</p></td>
+          <td><span class="outcome">Active</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2018</span></td>
+          <th scope="row"><span class="project-name">Pinchy</span></th>
+          <td><p class="pitch">Your spice rack delivered. Subscription single-use spice packs.</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2018</span></td>
+          <th scope="row"><span class="project-name">Enchant Studio</span></th>
+          <td><p class="pitch">Product studio for health + wellness biz</p></td>
+          <td><span class="outcome">Active</span></td>
+        </tr>
+        <tr class="project evolved">
+          <td><span class="started">2018</span></td>
+          <th scope="row"><span class="project-name">WeElevateOthers</span></th>
+          <td><p class="pitch">Job board for health + wellness companies</p></td>
+          <td><span class="outcome">Folded into Fitt as Fitt Jobs (2021)</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2017</span></td>
+          <th scope="row"><span class="project-name">Spirit Springs</span></th>
+          <td><p class="pitch">The soulcycle of bathhouses</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2017</span></td>
+          <th scope="row"><span class="project-name">Make an app (Figma/React)</span></th>
+          <td><p class="pitch">eBook - design, build, and market an app super fast w/ modern tools</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2017</span></td>
+          <th scope="row"><span class="project-name">Seishin</span></th>
+          <td><p class="pitch">Spend a moment for yourself each day.</p></td>
+          <td><span class="outcome">Active</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2017</span></td>
+          <th scope="row"><span class="project-name">Service Depot</span></th>
+          <td><p class="pitch">Home warranty subscription</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2016</span></td>
+          <th scope="row"><span class="project-name">Mina</span></th>
+          <td><p class="pitch">Schedule times to play video games w/ friends</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2015</span></td>
+          <th scope="row"><span class="project-name">Hiring UX Designers</span></th>
+          <td><p class="pitch">eBook - How to hire UX designers</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2015</span></td>
+          <th scope="row"><span class="project-name">Crafting UX Portfolio</span></th>
+          <td><p class="pitch">eBook - UX portfolio + interview/hiring guide</p></td>
+          <td><span class="outcome">Active</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2015</span></td>
+          <th scope="row"><span class="project-name">Culture Camp DC</span></th>
+          <td><p class="pitch">Unconference about great org culture</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2015</span></td>
+          <th scope="row"><span class="project-name">Designers Hearth</span></th>
+          <td><p class="pitch">Local design meetup group</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2013</span></td>
+          <th scope="row"><span class="project-name">Chef Club</span></th>
+          <td><p class="pitch">Weekly Paleo recipes for community cooking</p></td>
+          <td><span class="outcome">Passive</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2013</span></td>
+          <th scope="row"><span class="project-name">Territory Foods</span></th>
+          <td><p class="pitch">Healthy, fully-prepared meal delivery</p><div class="links"><a href="/territory-brand-launch">Case study</a></div></td>
+          <td><span class="outcome">Active</span><span class="figure">$36mm ARR when I left</span></td>
+        </tr>
+        <tr class="project evolved">
+          <td><span class="started">2013</span></td>
+          <th scope="row"><span class="project-name">Power Supply</span></th>
+          <td><p class="pitch">Healthy prepared meal delivery, starting in DC</p><div class="links"><a href="/power-supply-menu">Case study: menu</a> <a href="/power-supply-national-expansion">Case study: expansion</a></div></td>
+          <td><span class="outcome">Rebranded as Territory Foods (2017)</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2012</span></td>
+          <th scope="row"><span class="project-name">PhotObama</span></th>
+          <td><p class="pitch">Take photos with Obama stickers for 2012 election awareness</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2012</span></td>
+          <th scope="row"><span class="project-name">Kale</span></th>
+          <td><p class="pitch">Group food journaling for CrossFit communities</p></td>
+          <td><span class="outcome">Shut down</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2011</span></td>
+          <th scope="row"><span class="project-name">Darker Side Chocolates</span></th>
+          <td><p class="pitch">Healthy dark chocolate truffles for CrossFitters</p></td>
+          <td><span class="outcome">Shut down</span></td>
+        </tr>
+        <tr class="project exited">
+          <td><span class="started">2011</span></td>
+          <th scope="row"><span class="project-name">CleanTask</span></th>
+          <td><p class="pitch">Facilities management tool for commercial janitorial companies</p></td>
+          <td><span class="outcome">Acquired</span><span class="figure">~$5K/mo for about two years</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2011</span></td>
+          <th scope="row"><span class="project-name">iFreerun</span></th>
+          <td><p class="pitch">Hotspots map SaaS for parkour athletes</p></td>
+          <td><span class="outcome">Shut down</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2011</span></td>
+          <th scope="row"><span class="project-name">Cor</span></th>
+          <td><p class="pitch">Corporate movement challenges</p></td>
+          <td><span class="outcome">Shut down</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2010</span></td>
+          <th scope="row"><span class="project-name">Blacklist</span></th>
+          <td><p class="pitch">Identify bad actors in service businesses with reputation management</p></td>
+          <td><span class="outcome">Shut down</span></td>
+        </tr>
+        <tr class="project exited">
+          <td><span class="started">2010</span></td>
+          <th scope="row"><span class="project-name">Prime Enterprise</span></th>
+          <td><p class="pitch">IT consulting, server → cloud migrations</p></td>
+          <td><span class="outcome">“Sold”</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2010</span></td>
+          <th scope="row"><span class="project-name">COA Healthcare Services</span></th>
+          <td><p class="pitch">Janitorial for medical office buildings</p></td>
+          <td><span class="outcome">Shut down</span></td>
+        </tr>
+        <tr class="project done">
+          <td><span class="started">2008</span></td>
+          <th scope="row"><span class="project-name">Leetzone</span></th>
+          <td><p class="pitch">IT repair for college students</p></td>
+          <td><span class="outcome">Done</span></td>
+        </tr>
+        <tr class="project active">
+          <td><span class="started">2006</span></td>
+          <th scope="row"><span class="project-name">American Parkour</span></th>
+          <td><p class="pitch">Advancing the discipline of parkour</p></td>
+          <td><span class="outcome">Active</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <nav class="layouts" aria-label="Project layouts">
+    <a href="index.html">All layouts</a>
+    <a href="style-1.html" aria-current="page">Ledger</a>
+    <a href="style-2.html">Timeline</a>
+    <a href="style-3.html">Scorecard</a>
+    <a href="style-4.html">Index</a>
+    <a href="style-5.html">Garden</a>
+  </nav>
+</div>
+<script>
+  // Keep the original order for ties. Reversing Started also reverses
+  // the original sequence, keeping the undated entry between its neighbors.
+  const table = document.querySelector("table");
+  const body = table.tBodies[0];
+  const rows = Array.from(body.rows);
+  const headings = Array.from(table.tHead.rows[0].cells);
+  const collator = new Intl.Collator("en", { sensitivity: "base", ignorePunctuation: true });
+  headings.forEach((heading, column) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = heading.textContent;
+    heading.replaceChildren(button);
+    button.addEventListener("click", () => {
+      const ascending = heading.getAttribute("aria-sort") !== "ascending";
+      headings.forEach(cell => cell.removeAttribute("aria-sort"));
+      heading.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+
+      const ordered = rows.slice();
+      if (column === 0) {
+        if (ascending) ordered.reverse();
+      } else {
+        const value = row => row.cells[column].firstElementChild.textContent;
+        ordered.sort((a, b) => collator.compare(value(a), value(b)) * (ascending ? 1 : -1));
+      }
+      body.append(...ordered);
+    });
+  });
+</script>
+</body>
+</html>
