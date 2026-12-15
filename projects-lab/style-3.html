@@ -122,7 +122,7 @@
     background: var(--paper);
   }
   .marks > span { display: flex; }
-  .active { --fill: var(--moss); }
+  .active { --fill: light-dark(#3d78c6, #6fa4e8); }
   .paused { --fill: #ffce6b; }
   .evolved { --fill: light-dark(#4d4943, #d9d4c8); }
   .exited { --fill: #f96abf; }
@@ -142,6 +142,7 @@
   }
   .project-name { font-size: 1.3125rem; margin-block: 1.1rem .6rem; }
   .pitch { font-size: 1rem; }
+  .aside { font-size: .9375rem; line-height: 1.5; margin-top: .9rem; padding-left: .85rem; border-left: 2px solid var(--rule); text-wrap: pretty; }
   .result { display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; padding-top: 2.25rem; margin-top: auto; }
   .result .mark { margin: .33rem 0 0 .1rem; }
   .figure { grid-column: 2; }
@@ -193,8 +194,8 @@
           <dd class="meta">42</dd>
         </div>
         <div class="active">
-          <dt>Still active</dt>
-          <dd class="meta">11<span class="mark" aria-hidden="true"></span></dd>
+          <dt>Alive</dt>
+          <dd class="meta">12<span class="mark" aria-hidden="true"></span></dd>
         </div>
         <div class="paused">
           <dt>On hold</dt>
@@ -205,12 +206,12 @@
           <dd class="meta">4<span class="mark" aria-hidden="true"></span></dd>
         </div>
         <div class="exited">
-          <dt>Acquired or sold</dt>
-          <dd class="meta">2<span class="mark" aria-hidden="true"></span></dd>
+          <dt>Financial outcome</dt>
+          <dd class="meta">3<span class="mark" aria-hidden="true"></span></dd>
         </div>
         <div class="done">
-          <dt>Done or shut down</dt>
-          <dd class="meta">22<span class="mark" aria-hidden="true"></span></dd>
+          <dt>Dead</dt>
+          <dd class="meta">21<span class="mark" aria-hidden="true"></span></dd>
         </div>
       </dl>
       <div class="marks" aria-hidden="true">
@@ -218,11 +219,11 @@
         <span class="active"><span class="mark" aria-hidden="true"></span></span>
         <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
         <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="unknown"><span class="mark" aria-hidden="true"></span></span>
         <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
+        <span class="exited"><span class="mark" aria-hidden="true"></span></span>
         <span class="active"><span class="mark" aria-hidden="true"></span></span>
         <span class="paused"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
         <span class="paused"><span class="mark" aria-hidden="true"></span></span>
         <span class="done"><span class="mark" aria-hidden="true"></span></span>
         <span class="done"><span class="mark" aria-hidden="true"></span></span>
@@ -257,7 +258,6 @@
         <span class="done"><span class="mark" aria-hidden="true"></span></span>
         <span class="active"><span class="mark" aria-hidden="true"></span></span>
       </div>
-      <p class="note unknown"><span class="mark" aria-hidden="true"></span>Flow’s outcome is still TBD.</p>
     </div>
 
     <div class="cards">
@@ -265,13 +265,14 @@
         <span class="started">2026</span>
         <h2 class="project-name">Color Cafe</h2>
         <p class="pitch">Color by number app for kids that turns photos into pixel art</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
       <article class="project active">
         <span class="started">2026</span>
         <h2 class="project-name">Kasane</h2>
         <p class="pitch">The health journal for your family</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span></p>
+        <p class="aside">Flow, a period tracker for women, and Habica, a daily-habits prototype, both folded into Kasane on its way to becoming the family health journal.</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
       <article class="project evolved">
         <span class="started">2026</span>
@@ -283,13 +284,7 @@
         <span class="started">2025</span>
         <h2 class="project-name">Coplay Club</h2>
         <p class="pitch">Turn video games into a force for good in your kids' lives</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span></p>
-      </article>
-      <article class="project unknown">
-        <span class="started">TBD</span>
-        <h2 class="project-name">Flow</h2>
-        <p class="pitch">Women's period tracker</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">TBD</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
       <article class="project evolved">
         <span class="started">2024</span>
@@ -297,11 +292,18 @@
         <p class="pitch">Track your lab results and biomarkers over time</p>
         <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Became Hematica</span></p>
       </article>
+      <article class="project exited">
+        <span class="started">2023</span>
+        <h2 class="project-name">Adventure Fund</h2>
+        <p class="pitch">Venture fund I backed as a limited partner</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span><span class="figure">First distribution, Dec 2026</span></p>
+      </article>
       <article class="project active">
         <span class="started">2021</span>
-        <h2 class="project-name">Fitt Insider Platform</h2>
-        <p class="pitch">Business of fitness and wellness</p><div class="links"><a href="/redesigning-fitt-insider">Case study</a></div>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span></p>
+        <h2 class="project-name">Fitt Insider</h2>
+        <p class="pitch">Business of fitness and wellness</p>
+        <p class="aside">Started as something that might become more of my own, then it shifted to client work.</p><div class="links"><a href="/redesigning-fitt-insider">Case study</a></div>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
       <article class="project paused">
         <span class="started">2020</span>
@@ -309,11 +311,12 @@
         <p class="pitch">At-home space to recharge body, mind, spirit.</p><div class="links"><a href="https://artifacts.enchant.co/business/florens-case-study/">Case study</a></div>
         <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">On Hold</span></p>
       </article>
-      <article class="project done">
+      <article class="project active">
         <span class="started">2020</span>
         <h2 class="project-name">Apothékary</h2>
-        <p class="pitch">Product quiz for a plant-based farmacy</p><div class="links"><a href="/apothekary-quiz">Case study</a></div>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Shipped (client work)</span></p>
+        <p class="pitch">Product quiz for a plant-based farmacy</p>
+        <p class="aside">Started as something that might become more of my own, then it shifted to client work.</p><div class="links"><a href="/apothekary-quiz">Case study</a></div>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
       <article class="project paused">
         <span class="started">2019</span>
@@ -325,49 +328,49 @@
         <span class="started">2018</span>
         <h2 class="project-name">Circle of Mana</h2>
         <p class="pitch">Good for you chocolates</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project done">
         <span class="started">2018</span>
         <h2 class="project-name">Violet Stack</h2>
         <p class="pitch">Full service digital product agency</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project done">
         <span class="started">2018</span>
         <h2 class="project-name">Koso</h2>
         <p class="pitch">Food/Feels Journaling; Done-for-you programs; Nutrition challenge platform</p><div class="links"><a href="/koso-retro">Retrospective</a></div>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project done">
         <span class="started">2018</span>
         <h2 class="project-name">Harness</h2>
         <p class="pitch">Help teams kickstart their principles/values</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project done">
         <span class="started">2018</span>
         <h2 class="project-name">Intention Bands</h2>
         <p class="pitch">TOMS for inspirational bracelets</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project active">
         <span class="started">2018</span>
         <h2 class="project-name">Victory Camp</h2>
         <p class="pitch">Inclusive community for competitive gamers</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
       <article class="project done">
         <span class="started">2018</span>
         <h2 class="project-name">Pinchy</h2>
         <p class="pitch">Your spice rack delivered. Subscription single-use spice packs.</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project active">
         <span class="started">2018</span>
         <h2 class="project-name">Enchant Studio</h2>
         <p class="pitch">Product studio for health + wellness biz</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
       <article class="project evolved">
         <span class="started">2018</span>
@@ -379,55 +382,55 @@
         <span class="started">2017</span>
         <h2 class="project-name">Spirit Springs</h2>
         <p class="pitch">The soulcycle of bathhouses</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project done">
         <span class="started">2017</span>
         <h2 class="project-name">Make an app (Figma/React)</h2>
         <p class="pitch">eBook - design, build, and market an app super fast w/ modern tools</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project active">
         <span class="started">2017</span>
         <h2 class="project-name">Seishin</h2>
         <p class="pitch">Spend a moment for yourself each day.</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
       <article class="project done">
         <span class="started">2017</span>
         <h2 class="project-name">Service Depot</h2>
         <p class="pitch">Home warranty subscription</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project done">
         <span class="started">2016</span>
         <h2 class="project-name">Mina</h2>
         <p class="pitch">Schedule times to play video games w/ friends</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project done">
         <span class="started">2015</span>
         <h2 class="project-name">Hiring UX Designers</h2>
         <p class="pitch">eBook - How to hire UX designers</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project active">
         <span class="started">2015</span>
         <h2 class="project-name">Crafting UX Portfolio</h2>
         <p class="pitch">eBook - UX portfolio + interview/hiring guide</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
       <article class="project done">
         <span class="started">2015</span>
         <h2 class="project-name">Culture Camp DC</h2>
         <p class="pitch">Unconference about great org culture</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project done">
         <span class="started">2015</span>
         <h2 class="project-name">Designers Hearth</h2>
         <p class="pitch">Local design meetup group</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project active">
         <span class="started">2013</span>
@@ -439,7 +442,7 @@
         <span class="started">2013</span>
         <h2 class="project-name">Territory Foods</h2>
         <p class="pitch">Healthy, fully-prepared meal delivery</p><div class="links"><a href="/territory-brand-launch">Case study</a></div>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span><span class="figure">$36mm ARR when I left</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span><span class="figure">$36mm ARR when I left</span></p>
       </article>
       <article class="project evolved">
         <span class="started">2013</span>
@@ -451,7 +454,7 @@
         <span class="started">2012</span>
         <h2 class="project-name">PhotObama</h2>
         <p class="pitch">Take photos with Obama stickers for 2012 election awareness</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project done">
         <span class="started">2012</span>
@@ -505,13 +508,13 @@
         <span class="started">2008</span>
         <h2 class="project-name">Leetzone</h2>
         <p class="pitch">IT repair for college students</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Done</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
       </article>
       <article class="project active">
         <span class="started">2006</span>
         <h2 class="project-name">American Parkour</h2>
         <p class="pitch">Advancing the discipline of parkour</p>
-        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Active</span></p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
       </article>
     </div>
   </main>

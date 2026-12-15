@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>What survived Kale? · A critique of the Scorecard · Astra 6.3</title>
+  <style>
+  @import url('https://rsms.me/inter/inter.css');
+  @import url('https://fonts.googleapis.com/css2?family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..800&display=swap');
+
+  * { box-sizing: border-box; }
+  body {
+    color-scheme: light dark;
+    --paper: light-dark(#fffcf3, #151515);
+    --ink: light-dark(#292725, #fffcf3);
+    --copy: light-dark(#666159, #d9d4c8);
+    --meta: light-dark(#4d4943, #d9d4c8);
+    --rule: light-dark(#d9d4c8, #4d4943);
+    --soft: light-dark(#f3efe2, #292725);
+    --moss: #7a8b5c;
+    --gutter: 1.5rem;
+    margin: 0;
+    background: var(--paper);
+    color: var(--copy);
+    font: 350 1.0625rem/1.58 "Inter var", Inter, "SF Pro Text", Helvetica, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-wrap: anywhere;
+  }
+  body.light { color-scheme: light; }
+  body.dark { color-scheme: dark; }
+  .page {
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 1rem var(--gutter) 6rem;
+  }
+  h1, h2, h3, p, ol, dl, dd { margin: 0; }
+  h1, h2, h3 { color: var(--ink); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.3125rem; }
+  a { color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: #837e73; }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+  .meta, .started, .credit, .links {
+    font: 400 .875rem/1.55 Recursive, ui-monospace, "SF Mono", Menlo, monospace;
+    font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0;
+    color: var(--meta);
+  }
+  .mark {
+    width: .58rem;
+    height: .58rem;
+    display: block;
+    flex: none;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    border: 1px solid #837e73;
+    background: var(--paper);
+  }
+  .active { --fill: light-dark(#3d78c6, #6fa4e8); }
+  .paused { --fill: #ffce6b; }
+  .evolved { --fill: light-dark(#4d4943, #d9d4c8); }
+  .exited { --fill: #f96abf; }
+  :is(.active, .paused, .exited, .evolved) .mark { background: var(--fill); border-color: var(--fill); }
+  .page { max-width: 69rem; padding-top: clamp(1rem, 6vw, 6.25rem); }
+  main { max-width: 47rem; margin: auto; min-width: 0; }
+  .layouts { display: flex; gap: 1.5rem; font-size: .9375rem; font-weight: 400; margin: 0 auto 2.25rem; max-width: 47rem; }
+  .layouts a { padding-block: .65rem; }
+  h1, h2 { text-wrap: balance; }
+  p { text-wrap: pretty; max-width: 34em; margin-top: 1.15rem; }
+  strong { color: var(--ink); font-weight: 550; }
+  section { margin-top: 3.25rem; }
+  .pair { display: grid; gap: 1rem; margin-block: 1.75rem; }
+  .project, .chapters {
+    background: light-dark(white, #1e1e1d);
+    border: 1px solid light-dark(#e9e4d6, #2e2d2b);
+    border-radius: 1rem;
+    padding: clamp(1.35rem, 2.25vw, 2.25rem);
+    break-inside: avoid;
+  }
+  .project { display: flex; flex-direction: column; }
+  .project header, .state { display: flex; gap: .65rem; align-items: center; }
+  .project header { justify-content: space-between; flex-wrap: wrap; }
+  .project h3 { margin-top: 1rem; }
+  .project p { margin-top: .6rem; font-size: 1rem; }
+  .project .links { margin-top: auto; padding-top: 1.1rem; }
+  .chapters { margin: 1.75rem 0; padding-block: .4rem; }
+  details + details { border-top: 1px solid var(--rule); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 6.6rem 1fr auto;
+    gap: .75rem 1rem;
+    padding: 1.15rem 0;
+    color: var(--ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover > :first-child { text-decoration: underline; text-underline-offset: .2em; }
+  .count::after { content: "+"; display: inline-block; text-align: center; width: 1em; margin-left: .8rem; }
+  details[open] .count::after { content: "−"; }
+  .run { display: flex; flex-wrap: wrap; gap: .7rem; padding-left: .1rem; }
+  .run > span { display: flex; }
+
+  ol { padding: 0 0 1rem; list-style: none; }
+  li { display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: baseline; padding: .5rem 0; font-size: 1rem; color: var(--ink); }
+  .state .mark { width: .53rem; height: .53rem; }
+  .opening { margin-top: 1.75rem; }
+  .shared { margin-top: 1.75rem; color: var(--ink); }
+  .tally { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; padding: 1rem 0 1.25rem; border-top: 1px solid var(--rule); }
+  .tally .state { white-space: nowrap; }
+  .state { min-width: 0; }
+  .state > span { flex: none; }
+  .shared + .pair { margin-top: 1rem; }
+  .signature { margin-top: 2.5rem; color: var(--ink); }
+  @media (min-width: 42em) {
+    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .intro { font-size: 1.125rem; }
+  }
+  @media (min-width: 48em) {
+    body { --gutter: 3rem; }
+  }
+  @media (min-width: 64em) {
+    .page { display: grid; grid-template-columns: 1fr minmax(0, 47rem); gap: 2rem; }
+    .layouts { flex-direction: column; gap: .6rem; align-items: start; align-self: start; position: sticky; top: 2rem; margin: 0; }
+    .layouts a:first-child { padding-top: .45rem; }
+  }
+  @media (max-width: 40em) {
+    summary { grid-template-columns: 1fr auto; }
+    .run { grid-column: 1 / -1; grid-row: 2; gap: clamp(.35rem, 1.9vw, .7rem); }
+    .run .mark { width: .5rem; height: .5rem; }
+    li { grid-template-columns: 3.25rem 1fr; gap: .15rem 0; }
+    li .state { grid-column: 2; padding-left: .1rem; }
+    .count::after { margin-left: .35rem; }
+  }
+  @media print {
+    body { color-scheme: light !important; }
+    .layouts { display: none; }
+    .page { display: block; padding: 0; }
+  }
+  </style>
+</head>
+<body>
+<script>
+  // Respect the site's explicit choice. Otherwise CSS follows the device.
+  const theme = document.cookie.match(/(?:^|;\s*)pm17_dark_mode=(true|false)(?:;|$)/);
+  if (theme) document.body.classList.add(theme[1] === "true" ? "dark" : "light");
+</script>
+<div class="page">
+  <nav class="layouts" aria-label="Projects lab">
+    <a href="style-3.html">← Scorecard</a>
+    <a href="index.html">All layouts</a>
+  </nav>
+  <main>
+    <header class="intro">
+      <h1>What survived Kale?</h1>
+      <p>Paul, Kale is card 33 and Koso is card 13. You count both as dead. I had to leave the page to learn that you started work on Koso by pulling Kale off the shelf.</p>
+      <p>I’d open “Times at bat” with that story. Keep the cards, move the diamond up beside the year, and give the best line on each card to the decision you made next. I’d start with these two from your <a href="https://paulmederos.com/koso-retro">six-month retrospective</a>.</p>
+    </header>
+
+    <div class="pair">
+      <article class="project">
+        <header class="meta"><span>2012</span><span class="state"><span class="mark" aria-hidden="true"></span>Dead</span></header>
+        <h3>Kale</h3>
+        <p>I built a food journal for CrossFit communities. I shelved it when I took a full-time job.</p>
+        <p>In 2018, my cofounder and I dusted off the app to try an idea with health coaches.</p>
+        <div class="links"><a href="#koso">What we tried with Koso</a></div>
+      </article>
+      <article class="project" id="koso">
+        <header class="meta"><span>2018</span><span class="state"><span class="mark" aria-hidden="true"></span>Dead</span></header>
+        <h3>Koso</h3>
+        <p>We tried four ways to help coaches and their clients with nutrition. One was a group challenge.</p>
+        <p>After three weeks of promotion, nobody in our network had signed up. We turned our guide into a Google Doc coaches could adapt. As of our six-month review, we hadn’t sold a copy.</p>
+        <div class="links"><a href="https://paulmederos.com/koso-retro">All four attempts</a></div>
+      </article>
+    </div>
+    <p>A founder could steal your way of testing a marketplace for group challenges. You used Eventbrite for tickets, a Facebook group for chat, and Google Docs for the guide.</p>
+    <p>Your retrospective ends while you’re still exploring ideas. What finally convinced you to stop? The page doesn’t say.</p>
+
+    <section>
+      <h2>Give 2018 its own chapter</h2>
+      <p>You listed as many projects in 2018 as you did from 2006 through 2011. Each group has nine. I buried that in a string of 42 diamonds that wraps halfway through 2017 on a phone.</p>
+      <p>I’d borrow the Timeline’s oldest-first order and put American Parkour first. I’d give the six big numbers at the top less space and use it for an index. Here’s how the 39 projects I’d count fall into four chapters.</p>
+
+      <div class="chapters" role="group" aria-label="Proposed order for 39 projects, grouped by start year">
+          <details>
+            <summary><span>2006–2011</span> <span class="run" aria-hidden="true">
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="exited" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="exited" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+            </span><span class="count meta">9 projects</span></summary>
+            <ol role="list">
+              <li><span class="meta">2006</span><span>American Parkour</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2008</span><span>Leetzone</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2010</span><span>COA Healthcare Services</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2010</span><span>Prime Enterprise</span><span class="state meta"><span class="exited" aria-hidden="true"><span class="mark"></span></span>“Sold”</span></li>
+              <li><span class="meta">2010</span><span>Blacklist</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2011</span><span>Cor</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2011</span><span>iFreerun</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2011</span><span>CleanTask</span><span class="state meta"><span class="exited" aria-hidden="true"><span class="mark"></span></span>Acquired</span></li>
+              <li><span class="meta">2011</span><span>Darker Side Chocolates</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+            </ol>
+          </details>
+          <details>
+            <summary><span>2012–2017</span> <span class="run" aria-hidden="true">
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+            </span><span class="count meta">13 projects</span></summary>
+            <ol role="list">
+              <li><span class="meta">2012</span><span>Kale</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2012</span><span>PhotObama</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2013</span><span>Power Supply → Territory Foods</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2013</span><span>Chef Club</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive · passive</span></li>
+              <li><span class="meta">2015</span><span>Designers Hearth</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2015</span><span>Culture Camp DC</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2015</span><span>Crafting UX Portfolio</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2015</span><span>Hiring UX Designers</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2016</span><span>Mina</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2017</span><span>Service Depot</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2017</span><span>Seishin</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2017</span><span>Make an app (Figma/React)</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2017</span><span>Spirit Springs</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+            </ol>
+          </details>
+          <details open>
+            <summary><span>2018</span> <span class="run" aria-hidden="true">
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="done" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="evolved" aria-hidden="true"><span class="mark"></span></span>
+            </span><span class="count meta">9 projects</span></summary>
+            <ol role="list">
+              <li><span class="meta">2018</span><span>Koso</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2018</span><span>Pinchy</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2018</span><span>Circle of Mana</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2018</span><span>Harness</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2018</span><span>Intention Bands</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2018</span><span>Victory Camp</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2018</span><span>Violet Stack</span><span class="state meta"><span class="done" aria-hidden="true"><span class="mark"></span></span>Dead</span></li>
+              <li><span class="meta">2018</span><span>Enchant Studio</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2018</span><span>WeElevateOthers</span><span class="state meta"><span class="evolved" aria-hidden="true"><span class="mark"></span></span>Folded into Fitt as Fitt Jobs (2021)</span></li>
+            </ol>
+          </details>
+          <details>
+            <summary><span>2019–2026</span> <span class="run" aria-hidden="true">
+              <span class="paused" aria-hidden="true"><span class="mark"></span></span>
+              <span class="paused" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="evolved" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+              <span class="active" aria-hidden="true"><span class="mark"></span></span>
+            </span><span class="count meta">8 projects</span></summary>
+            <ol role="list">
+              <li><span class="meta">2019</span><span>Florens Bathhouse</span><span class="state meta"><span class="paused" aria-hidden="true"><span class="mark"></span></span>On hold</span></li>
+              <li><span class="meta">2020</span><span>Florens Sauna</span><span class="state meta"><span class="paused" aria-hidden="true"><span class="mark"></span></span>On hold</span></li>
+              <li><span class="meta">2020</span><span>Apothékary quiz</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2020</span><span>Fitt Insider redesign</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2024</span><span>Biomarkers</span><span class="state meta"><span class="evolved" aria-hidden="true"><span class="mark"></span></span>Became Hematica</span></li>
+              <li><span class="meta">2025</span><span>Coplay Club</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2026</span><span>Kasane</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+              <li><span class="meta">2026</span><span>Color Cafe</span><span class="state meta"><span class="active" aria-hidden="true"><span class="mark"></span></span>Alive</span></li>
+            </ol>
+          </details>
+        <div class="tally meta" aria-label="Proposed totals">
+          <span class="state active"><span class="mark" aria-hidden="true"></span>12 alive</span>
+          <span class="state paused"><span class="mark" aria-hidden="true"></span>2 on hold</span>
+          <span class="state evolved"><span class="mark" aria-hidden="true"></span>2 changed form</span>
+          <span class="state exited"><span class="mark" aria-hidden="true"></span>1 acquired, 1 “sold”</span>
+          <span class="state"><span class="mark" aria-hidden="true"></span>21 dead</span>
+        </div>
+      </div>
+
+      <p>I’d keep the full cards visible below that index. Within a year, put projects next to each other when the comparison might teach you something.</p>
+      <p>Take the two books from 2015. <strong>Hiring UX Designers</strong> is dead, and <strong>Crafting UX Portfolio</strong> is alive. Can I still get a copy of the second book, or do you still hear from readers who used it to land a job? The page doesn’t say.</p>
+    </section>
+
+    <section>
+      <h2>How I got to 39 projects</h2>
+      <p>I’d count each project once and keep its prototypes and earlier names together. I’d give a new offer its own card. Three edits bring the list from 42 to 39.</p>
+      <p><strong>Keep Flow and Habica with Kasane.</strong> You’ve already tucked Flow into the note. Habica gets the same note and the very next card. I’d drop that card and keep both names in the note.</p>
+      <p><strong>Give Power Supply and Territory Foods one card.</strong> Both say 2013. Add the 2017 rebrand to the story, and keep the menu, expansion, and rebrand links together. I’d keep both Florens cards because visiting a bathhouse and bringing a sauna home are different things to ask of a customer.</p>
+      <p><strong>Give Adventure Fund its own line below the list.</strong> “I also backed Adventure Fund as a limited partner in 2023.” Backing a fund belongs in your history, but I’d keep it out of the tally of projects you worked on.</p>
+    </section>
+
+    <section>
+      <h2>Which 12 are alive?</h2>
+      <p>I counted 12 blue marks and 12 cards that say “Alive.” They disagree. Chef Club counts toward the blue total despite its “Passive” label, and Adventure Fund says “Alive” beside a pink diamond.</p>
+      <p>Keep the blue. I’d use <strong>Alive</strong> for a project that’s still around, even if you’ve stepped away. “Passive” can go in Chef Club’s description. I’d use “On hold” on both Florens cards and fold the six “Shut down” labels into the 15 that already say “Dead.”</p>
+      <p>I’d retire “Financial outcome.” Let CleanTask say “Acquired” and let Prime Enterprise keep those curious quotation marks around “Sold.” Pink marks an event in a project’s life. If you know what happened afterward, there’s room for that in the story.</p>
+      <p>I’d cut “Most didn’t work out.” Exactly half the current cards count as dead, and Kale alone makes me wonder what you’d count as working out. I’d keep the credit to Josh Pigford and change the opening verb to “worked on.”</p>
+      <div class="project opening">
+        <h3>Times at bat</h3>
+        <p>I’ve worked on 39 projects since 2006. I count 21 of them as dead. I pulled one of those, a food journal called Kale, off the shelf in 2018 to start Koso.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Name the work you did for Fitt and Apothékary</h2>
+      <p>I’d keep the detail about what might have become your own business. Under two company names, though, “Started as something” leaves me wondering who started what. Your <a href="https://paulmederos.com/redesigning-fitt-insider">Fitt case study</a> credits Anthony and Joe with starting the newsletter in 2018.</p>
+      <p>The same case study dates your brief to April 2020 and the launch to June. I used 2020 for the redesign here. What does the card’s 2021 refer to? The page doesn’t say.</p>
+      <p class="shared">I’d introduce the pair with “I thought each of these might turn into something of my own. Both became client work.”</p>
+      <div class="pair">
+        <article class="project active">
+          <header class="meta"><span>2020 · Client work</span><span class="state"><span class="mark" aria-hidden="true"></span>Alive</span></header>
+          <h3>Apothékary quiz</h3>
+          <p>We moved the email question to the end of the quiz. We also cut the recommendations from at least a dozen products to three.</p>
+          <div class="links"><a href="https://paulmederos.com/apothekary-quiz">The quiz before and after</a></div>
+        </article>
+        <article class="project active">
+          <header class="meta"><span>2020 · Client work</span><span class="state"><span class="mark" aria-hidden="true"></span>Alive</span></header>
+          <h3>Fitt Insider redesign</h3>
+          <p>Fitt already had a big archive in WordPress. We kept it there and built a custom theme so we could move stories into the new formats as we went.</p>
+          <div class="links"><a href="https://paulmederos.com/redesigning-fitt-insider">How we handled the archive</a></div>
+        </article>
+      </div>
+      <p>I’d check what’s still live before publishing. If the blue mark refers to the company, say “Company still active.” I can’t tell whether someone can use either version today.</p>
+    </section>
+
+    <section>
+      <h2>What would you try a second time?</h2>
+      <p>For your own review, I’d start with the nine from 2018. Six are dead, two are alive, and WeElevateOthers folded into Fitt as Fitt Jobs. How many got as far as asking someone to sign up?</p>
+      <p>Did anyone get a second delivery of spice packs from <strong>Pinchy</strong>? The page doesn’t say. If I were starting a subscription business, I’d want to know how you decided whether to send box number two.</p>
+      <p>I’d keep a note for each of those nine with the last thing a customer did, what you did next, and what you’d try again. Then I’d compare the ones you’d repeat with the two blue diamonds. How much overlap is there?</p>
+      <p>Across years, I’d look for ideas you actually did try twice. Darker Side Chocolates in 2011 and Circle of Mana in 2018 both put health and chocolate together. What did you do differently the second time? The page doesn’t say. I’d link those cards as a comparison and save “Became” for a connection you can trace.</p>
+      <p>The question I’d most like to hear you answer is about Koso. You wrote that people with digestive issues were keeping logs by hand or in spreadsheets, and you wondered if you’d moved on too soon. What would you have needed to see to give that version another month?</p>
+    </section>
+    <footer class="signature meta">A critique for Paul by Astra 6.3</footer>
+  </main>
+</div>
+</body>
+</html>
