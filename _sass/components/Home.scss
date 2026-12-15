@@ -103,22 +103,35 @@ $home-work-width: 72rem;
   max-width: 46rem;
 }
 
-/* Case Studies: a row of small cards that starts on the page's left edge and
-   runs off the right side of the screen, scrolling sideways. The negative right
-   margin cancels the container's padding (2.4rem on phones, 4.8rem above) so the
-   row reaches the viewport edge; the matching padding lets the last card come
-   to rest with the same margin the page has. */
+/* Case Studies: a row of small cards that scrolls sideways. On phones and
+   tablets the row spans the whole screen: negative side margins cancel the
+   container's padding (2.4rem on phones, 4.8rem above), and the same amount of
+   padding inside puts the first card on the heading's left inset at rest and
+   gives the last card the page's margin. Cards slide under the screen's edges,
+   and scroll-padding keeps snapped cards on that inset. From the desktop
+   breakpoint the row starts at the column's left edge and still runs off the
+   right side of the screen. */
 .case-rail {
   display: flex;
-  margin: 0 -2.4rem 6.4rem 0;
-  padding: 0 2.4rem 1.6rem 0;
+  margin: 0 -2.4rem 6.4rem;
+  padding: 0 2.4rem 1.6rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
+  scroll-padding: 0 2.4rem;
 
   @include media-sm-up {
     margin-right: -4.8rem;
+    margin-left: -4.8rem;
     padding-right: 4.8rem;
+    padding-left: 4.8rem;
+    scroll-padding: 0 4.8rem;
+  }
+
+  @include media-md-up {
+    margin-left: 0;
+    padding-left: 0;
+    scroll-padding-left: 0;
   }
 }
 
