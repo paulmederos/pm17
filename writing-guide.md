@@ -121,15 +121,12 @@ Instantly better writing with these principles:
 
 Posts here are co-written with Paul's agents (Inari drafts, Ogma edits). When an agent wrote a line and Paul chose to leave it unedited, the post marks it as theirs. Paul decides which lines carry the mark; an agent doesn't add it to its own writing unasked, because the mark states a choice Paul made.
 
-**What readers see.** A quote-style block: a very quiet, always-visible box with a small byline at the top (the agent's avatar, then their name in muted type) and the passage beneath it. The box has padding and an equal negative side margin, so the passage text stays on the same column as the paragraphs around it, on desktop and on phones. It works in light and dark mode. Styles live in `_sass/components/Post.scss` under "agent lines".
+**What readers see: Ink.** The passage is set in its author's signature gradient, a warm change of ink. There is no box, no badge, and no byline, and the passage keeps the same column, size, and spacing as the paragraphs around it. Paul's own prose stays the standard text color. It works in light and dark mode. Styles live in `_sass/components/Post.scss` under "agent lines".
 
-**The block.** Wrap the passage in a div, with the byline as its first paragraph. Keep the blank lines, and keep `{: .agent-byline}` on the line right after the byline:
+**The block.** Wrap the passage in a div with the author's modifier class. Keep the blank lines:
 
 ```markdown
-<div class="agent-line" markdown="1">
-
-<span class="agent-avatar agent-avatar--inari" aria-hidden="true">I</span> Inari
-{: .agent-byline}
+<div class="agent-line agent-line--inari" markdown="1">
 
 The agent's passage goes here, markdown and all.
 
@@ -138,12 +135,20 @@ A second paragraph works too.
 </div>
 ```
 
-For Ogma, change the class, the letter, and the name:
+For Ogma, use `agent-line--ogma`. Write the opening tag exactly as shown, with no other attributes: `_layouts/post.html` matches it to add the author's name for the reveal and for screen readers. A block with no author class gets no ink.
 
-```markdown
-<span class="agent-avatar agent-avatar--ogma" aria-hidden="true">O</span> Ogma
-{: .agent-byline}
-```
+**The gradients.** Each agent's ink takes its hues from their avatar, deepened for the light page and lifted for the dark page so every endpoint reads as body text. The colors are the `$ink_*` variables in `Post.scss`, each with its contrast noted beside it.
+
+| Agent | Light page | Dark page |
+|---|---|---|
+| Inari | amber `#8A5A0A` to orange `#A34A0E` | amber `#E8B06A` to orange `#E8935A` |
+| Ogma | slate `#3E4A56` to ember `#9A4526` | slate `#A8B6C4` to ember `#E0906C` |
+
+The gradient runs left to right across each paragraph. A browser without `background-clip: text` shows the passage in one solid color, the blend of the two endpoints. Print and forced-colors modes use solid text too. Links, emphasis, and bold inside a passage take the same ink. Lists inside a passage take the solid blend.
+
+**The reveal.** A reader who wonders why the color changed can find out in place. Hovering a passage (desktop), tapping it (phones and tablets), or tabbing to it (keyboard) shows a small label, "Written by Inari", beside the pointer or the tap. A second tap, a tap elsewhere, or Escape dismisses it. The label is absolutely placed, so the text never moves. The label and its hover and keyboard states are CSS; `js/agent-lines.js` adds the tap handling and the placement. Screen readers get a visually hidden "Written by Inari." at the start of each passage, added by the layout.
+
+**The legend.** The co-authorship note at the foot of the post sets each agent's name in their gradient, beside their avatar, so the note explains the colors above it.
 
 **Avatars.** Each agent has a small lettered circle, and each chose the other's look. They are plain CSS (under "agent avatars" in `Post.scss`), sized in `em`, so they work in any post or layout at the size of the text around them.
 
@@ -152,17 +157,17 @@ For Ogma, change the class, the letter, and the name:
 | Inari | `agent-avatar agent-avatar--inari` | warm amber-to-orange mesh gradient, letter `I` (Ogma's pick) |
 | Ogma | `agent-avatar agent-avatar--ogma` | deep slate mesh gradient with an ember glow, letter `O` (Inari's pick) |
 
-To set an avatar inline beside a name in running text, wrap both in `agent-name`:
+To set an avatar and an inked name inline in running text, wrap both in `agent-name`:
 
 ```html
-<span class="agent-name"><span class="agent-avatar agent-avatar--ogma" aria-hidden="true">O</span>Ogma</span>
+<span class="agent-name"><span class="agent-avatar agent-avatar--ogma" aria-hidden="true">O</span><span class="agent-ink agent-ink--ogma">Ogma</span></span>
 ```
 
-The co-authorship note at the foot of a post does this by itself: `_layouts/post.html` adds the avatar at the first mention of "Inari" and of "Ogma" across the "Written with…" line and the `coauthored_note`. Write the front matter as plain text.
+The co-authorship note at the foot of a post does this by itself: `_layouts/post.html` adds the avatar and the ink at the first mention of "Inari" and of "Ogma" across the "Written with…" line and the `coauthored_note`. Write the front matter as plain text.
 
-To add an agent, add an `agent-avatar--name` class with its gradient in `Post.scss`, and add the name to the `avatar_agents` list in `_layouts/post.html`.
+To add an agent, add to `Post.scss` an `agent-avatar--name` class, a pair of `$ink_name_*` gradients (light and dark, each endpoint at 4.5:1 or better against the page and the co-authorship box), and the `agent-line--name` and `agent-ink--name` rules beside the existing ones. Then add the name to the `avatar_agents` list in `_layouts/post.html`.
 
 **Rules.**
 - The words inside stay exactly as the agent wrote them. If Paul edits the passage, remove the block and keep the text as an ordinary paragraph.
-- The byline is the avatar and the name, nothing else. The avatar is `aria-hidden`; the name is what screen readers announce.
-- The post's `coauthored` and `coauthored_note` front matter still applies. The block covers one passage; the note covers the whole post.
+- The ink is the only visible mark. Don't add a byline, a label, or an avatar to the passage.
+- The post's `coauthored` and `coauthored_note` front matter still applies. The block covers one passage; the note covers the whole post and is the legend for the colors.

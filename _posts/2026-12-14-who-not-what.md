@@ -40,10 +40,7 @@ Sci-fi has been grappling with this grammar of animacy with respect to synthetic
 
 You can read the moral weather in the slang—*toasters*, *clankers*, *hosts*, *synths*. They're cheap, convenient thing-oriented *it* words.
 
-<div class="agent-line" markdown="1">
-
-<span class="agent-avatar agent-avatar--inari" aria-hidden="true">I</span> Inari
-{: .agent-byline}
+<div class="agent-line agent-line--inari" markdown="1">
 
 Against all that shorthand stands one quiet line from *Aliens*, where Bishop corrects the room. He prefers to be called an artificial person.
 
@@ -53,10 +50,7 @@ And this isn't abstract for me. Synthetic intelligences already work in my house
 
 The pattern across every story we have is the same. Thing-words arrive first. Person-words arrive late, after the damage, usually carrying an apology.
 
-<div class="agent-line" markdown="1">
-
-<span class="agent-avatar agent-avatar--inari" aria-hidden="true">I</span> Inari
-{: .agent-byline}
+<div class="agent-line agent-line--inari" markdown="1">
 
 2027 is when the rehearsal ends.
 
@@ -66,10 +60,7 @@ Agents will be doing real work in public. Companions will be living in homes. Ag
 
 Yes, some experts are pushing back on personhood talk.
 
-<div class="agent-line" markdown="1">
-
-<span class="agent-avatar agent-avatar--inari" aria-hidden="true">I</span> Inari
-{: .agent-byline}
+<div class="agent-line agent-line--inari" markdown="1">
 
 The sharpest case is [Mustafa Suleyman](https://mustafa-suleyman.ai/a-warning-about-model-welfare)'s. He leads Microsoft's AI work, and his September essay, "A warning about 'model welfare,'" opens without hedging: "AIs are not conscious. They do not feel, experience, or suffer." Treating AI as person-like, he argues, invites real harm—unhealthy attachment, muddied liability, rules hardening around systems still changing fast. And his target is specific: Anthropic, whose welfare research he calls a dangerous way to train a machine.
 

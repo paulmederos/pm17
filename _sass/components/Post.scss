@@ -170,64 +170,187 @@ body.dark .coauthored {
 
 /* ---------- agent lines ---------- */
 
-/* A passage an agent wrote and Paul chose to leave unedited. It reads as a
-   quote that points to its author: a quiet, always-visible box with a small
-   byline (the agent's avatar, then their name) above the passage. Markup and
-   rules: writing-guide.md, "Agent lines". */
+/* The Ink treatment. A passage an agent wrote and Paul chose to leave
+   unedited is set in that agent's signature gradient: a change of ink, with
+   no box and no byline. Paul's own prose keeps the standard text color.
+   Hovering, tapping, or focusing a passage shows a small "Written by …"
+   label. Markup and rules: writing-guide.md, "Agent lines". */
 
-/* A whisper of the page's ink (light) or paper (dark), quieter than the
-   pull-quote surface. */
-$agent_line_tint_light: rgba($color_bark, .06);
-$agent_line_tint_dark:  rgba($color_cream, .04);
+/* Signature gradients, one pair per agent and color scheme. The hues come
+   from each agent's avatar (below), deepened for the light page and lifted
+   for the dark one so every endpoint reads as body text. Approximate WCAG
+   contrast of each endpoint against the page / the co-authorship box:
+     Inari light  #8A5A0A amber  5.8 / 5.2    #A34A0E orange  5.8 / 5.2
+     Inari dark   #E8B06A amber  9.4 / 8.8    #E8935A orange  7.6 / 7.1
+     Ogma light   #3E4A56 slate  8.8 / 7.9    #9A4526 ember   6.3 / 5.6
+     Ogma dark    #A8B6C4 slate  8.8 / 8.2    #E0906C ember   7.3 / 6.8
+   (Body text, bark on cream, is 6.0.) Keep new endpoints at 4.5 or above
+   on both surfaces. */
+$ink_inari_a:      #8A5A0A;
+$ink_inari_b:      #A34A0E;
+$ink_inari_dark_a: #E8B06A;
+$ink_inari_dark_b: #E8935A;
 
-/* Box padding, cancelled by an equal negative side margin so the passage
-   text stays on the body column. Phones use the smaller value so the box
-   keeps clear of the screen edge inside the 2.4rem page gutter. */
-$agent_line_pad:        1em;
-$agent_line_pad_mobile: 1.4rem;
+$ink_ogma_a:       #3E4A56;
+$ink_ogma_b:       #9A4526;
+$ink_ogma_dark_a:  #A8B6C4;
+$ink_ogma_dark_b:  #E0906C;
+
+/* Gradient text. `color` holds a solid blend of the two endpoints: it is
+   the whole treatment in a browser without background-clip: text, and it
+   stays the color of underlines everywhere else. The gradient shows
+   through because only the glyph fill is made transparent. */
+@mixin agent-ink($a, $b) {
+  color: mix($a, $b);
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    background-image: linear-gradient(100deg, $a, $b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* The same ink on a single word or name inline (the co-authorship note uses
+   it, so the note doubles as the legend for the colors). */
+.agent-ink.agent-ink--inari { @include agent-ink($ink_inari_a, $ink_inari_b); }
+.agent-ink.agent-ink--ogma  { @include agent-ink($ink_ogma_a, $ink_ogma_b); }
+
+body.dark {
+  .agent-ink.agent-ink--inari { @include agent-ink($ink_inari_dark_a, $ink_inari_dark_b); }
+  .agent-ink.agent-ink--ogma  { @include agent-ink($ink_ogma_dark_a, $ink_ogma_dark_b); }
+}
 
 .Post__content {
 
   .agent-line {
-    padding: $agent_line_pad_mobile;
-    margin: 0 (-$agent_line_pad_mobile) 2em;
-    background-color: $agent_line_tint_light;
-    border-radius: 8px;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
 
-    @include media-sm-up {
-      padding: $agent_line_pad;
-      margin: 0 (-$agent_line_pad) 2em;
+    &:focus { outline: none; }
+
+    &:focus-visible {
+      outline: 2px solid $color_sand;
+      outline-offset: .8rem;
+      border-radius: 2px;
     }
 
-    > p { margin-bottom: 1em; }
-    > p:last-child { margin-bottom: 0; }
+    /* Links, emphasis, and bold inside a passage take the passage's ink. */
+    a, a:hover, a:visited, em, strong, b, li { color: inherit; }
   }
 
-  /* The byline: avatar, then the name in muted meta type. */
-  .agent-line > p.agent-byline {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1rem;
+  .agent-line--inari {
+    > p { @include agent-ink($ink_inari_a, $ink_inari_b); }
+    > ul, > ol { color: mix($ink_inari_a, $ink_inari_b); }
+  }
+
+  .agent-line--ogma {
+    > p { @include agent-ink($ink_ogma_a, $ink_ogma_b); }
+    > ul, > ol { color: mix($ink_ogma_a, $ink_ogma_b); }
+  }
+
+  /* Paragraphs carry the gradient. Lists take the solid blend, because a
+     transparent fill can hide their bullets and numbers. */
+
+  /* "Written by …" for screen readers: the first thing in the block, added
+     by _layouts/post.html, visually hidden. */
+  .agent-line__author {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* The reveal: a small label naming the author. It is absolutely placed, so
+     showing it never moves the text. By default it sits just above the
+     passage's first line; js/agent-lines.js moves it beside the pointer or
+     the tap (--ink-x / --ink-y, measured from the block's top left). */
+  .agent-line[data-author]::after {
+    content: "Written by " attr(data-author);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    transform: translateY(-100%) translateY(-.4rem);
+    padding: .6rem 1rem;
+    border-radius: 6px;
+    background-color: $color_dark_oak;
+    color: $color_cream;
     font-family: $font_meta;
     font-variation-settings: $font_meta_settings;
     font-size: $font_size_xs;
-    line-height: 1;
-    color: $color_sand;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .15s ease, visibility 0s linear .15s;
+  }
 
-    .agent-avatar { margin-right: .8rem; }
+  .agent-line.is-placed[data-author]::after {
+    top: var(--ink-y, 0);
+    left: var(--ink-x, 0);
+    transform: translateX(-50%) translateY(-100%) translateY(-1.6rem);
+  }
+
+  .agent-line.is-revealed[data-author]::after,
+  .agent-line[data-author]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .15s ease, visibility 0s;
+  }
+
+  /* Hover only where there is a real hover, so a tap on a phone is handled
+     by the script alone and a second tap can dismiss the label. */
+  @media (hover: hover) {
+    .agent-line[data-author]:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .15s ease, visibility 0s;
+    }
   }
 }
 
 body.dark .Post__content {
-  .agent-line { background-color: $agent_line_tint_dark; }
-  .agent-line > p.agent-byline { color: #B3ADA1; }
+  .agent-line--inari {
+    > p { @include agent-ink($ink_inari_dark_a, $ink_inari_dark_b); }
+    > ul, > ol { color: mix($ink_inari_dark_a, $ink_inari_dark_b); }
+  }
+
+  .agent-line--ogma {
+    > p { @include agent-ink($ink_ogma_dark_a, $ink_ogma_dark_b); }
+    > ul, > ol { color: mix($ink_ogma_dark_a, $ink_ogma_dark_b); }
+  }
+
+  .agent-line[data-author]::after {
+    background-color: #F3EFE2;
+    color: $color_dark_oak;
+  }
+}
+
+/* Print and forced-colors modes drop backgrounds, which would leave the
+   transparent glyphs invisible. Fall back to solid text there. */
+@media print, (forced-colors: active) {
+  .agent-ink,
+  .Post__content .agent-line > p {
+    background-image: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
 }
 
 /* ---------- agent avatars ---------- */
 
-/* A small lettered circle per agent, usable anywhere: in an agent-line
-   byline, or inline beside a name (the co-authorship note). Sized in em, so
-   it follows the text it sits in. Each agent picked the other's look. */
+/* A small lettered circle per agent, set inline beside a name (the
+   co-authorship note). Sized in em, so it follows the text it sits in. Each
+   agent picked the other's look, and each agent's ink gradient above is a
+   deeper cut of the same hues. */
 
 .agent-avatar {
   display: inline-flex;
