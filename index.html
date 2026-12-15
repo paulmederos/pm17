@@ -136,7 +136,7 @@ layout: default
           or set `icon:` in a case-study post's front matter.
         {% endcomment %}
         <ul class="case-rail">
-          {% include case_card.html url="https://artifacts.enchant.co/florens-case-study/" external="true" date="Jul 2023" icon="/images/case_studies/florens-icon.svg" title="Florens: from bathhouse dream to at-home sauna" teaser="A four-year arc of building a wellness company through a pandemic, a full product pivot, and the honest decision to wind it down." %}
+          {% include case_card.html url="https://artifacts.enchant.co/business/florens-case-study/" external="true" date="Jul 2023" icon="/images/case_studies/florens-icon.svg" title="Florens: from bathhouse dream to at-home sauna" teaser="A four-year arc of building a wellness company through a pandemic, a full product pivot, and the honest decision to wind it down." %}
           {% for post in site.posts %}
             {% if post.categories contains 'case_study' %}
               {% assign card_url = post.url | prepend: site.baseurl %}
