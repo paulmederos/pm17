@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Give the outcome a sentence · The Pigford study · Astra 6.3</title>
+  <style>
+  @import url('https://rsms.me/inter/inter.css');
+  @import url('https://fonts.googleapis.com/css2?family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..800&display=swap');
+
+  * { box-sizing: border-box; }
+  body {
+    color-scheme: light dark;
+    --paper: light-dark(#fffcf3, #151515);
+    --ink: light-dark(#292725, #fffcf3);
+    --copy: light-dark(#666159, #d9d4c8);
+    --meta: light-dark(#4d4943, #d9d4c8);
+    --rule: light-dark(#d9d4c8, #4d4943);
+    --soft: light-dark(#f3efe2, #292725);
+    --moss: #7a8b5c;
+    --gutter: 1.5rem;
+    margin: 0;
+    background: var(--paper);
+    color: var(--copy);
+    font: 350 1.0625rem/1.58 "Inter var", Inter, "SF Pro Text", Helvetica, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-wrap: anywhere;
+  }
+  body.light { color-scheme: light; }
+  body.dark { color-scheme: dark; }
+  .page {
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 1rem var(--gutter) 6rem;
+  }
+  h1, h2, h3, p, ol, dl, dd { margin: 0; }
+  h1, h2, h3 { color: var(--ink); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.3125rem; }
+  a { color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: #837e73; }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+  .meta, .started, .credit, .links {
+    font: 400 .875rem/1.55 Recursive, ui-monospace, "SF Mono", Menlo, monospace;
+    font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0;
+    color: var(--meta);
+  }
+  .mark {
+    width: .58rem;
+    height: .58rem;
+    display: block;
+    flex: none;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    border: 1px solid #837e73;
+    background: var(--paper);
+  }
+  .active { --fill: light-dark(#3d78c6, #6fa4e8); }
+  .paused { --fill: #ffce6b; }
+  .evolved { --fill: light-dark(#4d4943, #d9d4c8); }
+  .exited { --fill: #f96abf; }
+  :is(.active, .paused, .exited, .evolved) .mark { background: var(--fill); border-color: var(--fill); }
+  .page { max-width: 69rem; padding-top: clamp(1rem, 6vw, 6.25rem); }
+  main { max-width: 47rem; margin: auto; min-width: 0; }
+  .layouts { display: flex; gap: 1.5rem; font-size: .9375rem; font-weight: 400; margin: 0 auto 2.25rem; max-width: 47rem; }
+  .layouts a { padding-block: .65rem; }
+  h1, h2 { text-wrap: balance; }
+  p { text-wrap: pretty; max-width: 34em; margin-top: 1.15rem; }
+  strong { color: var(--ink); font-weight: 550; }
+  section { margin-top: 3.25rem; }
+  .pair { display: grid; gap: 1rem; margin-block: 1.75rem; }
+  .project, .chapters {
+    background: light-dark(white, #1e1e1d);
+    border: 1px solid light-dark(#e9e4d6, #2e2d2b);
+    border-radius: 1rem;
+    padding: clamp(1.35rem, 2.25vw, 2.25rem);
+    break-inside: avoid;
+  }
+  .project { display: flex; flex-direction: column; }
+  .project header, .state { display: flex; gap: .65rem; align-items: center; }
+  .project header { justify-content: space-between; flex-wrap: wrap; }
+  .project h3 { margin-top: 1rem; }
+  .project p { margin-top: .6rem; font-size: 1rem; }
+  .project .links { margin-top: auto; padding-top: 1.1rem; }
+  .chapters { margin: 1.75rem 0; padding-block: .4rem; }
+  details + details { border-top: 1px solid var(--rule); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 6.6rem 1fr auto;
+    gap: .75rem 1rem;
+    padding: 1.15rem 0;
+    color: var(--ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover > :first-child { text-decoration: underline; text-underline-offset: .2em; }
+  .count::after { content: "+"; display: inline-block; text-align: center; width: 1em; margin-left: .8rem; }
+  details[open] .count::after { content: "−"; }
+  .run { display: flex; flex-wrap: wrap; gap: .7rem; padding-left: .1rem; }
+  .run > span { display: flex; }
+
+  ol { padding: 0 0 1rem; list-style: none; }
+  li { display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: baseline; padding: .5rem 0; font-size: 1rem; color: var(--ink); }
+  .state .mark { width: .53rem; height: .53rem; }
+  .opening { margin-top: 1.75rem; }
+  .shared { margin-top: 1.75rem; color: var(--ink); }
+  .tally { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; padding: 1rem 0 1.25rem; border-top: 1px solid var(--rule); }
+  .tally .state { white-space: nowrap; }
+  .state { min-width: 0; }
+  .state > span { flex: none; }
+  .shared + .pair { margin-top: 1rem; }
+  .signature { margin-top: 2.5rem; color: var(--ink); }
+  @media (min-width: 42em) {
+    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .intro { font-size: 1.125rem; }
+  }
+  @media (min-width: 48em) {
+    body { --gutter: 3rem; }
+  }
+  @media (min-width: 64em) {
+    .page { display: grid; grid-template-columns: 1fr minmax(0, 47rem); gap: 2rem; }
+    .layouts { flex-direction: column; gap: .6rem; align-items: start; align-self: start; position: sticky; top: 2rem; margin: 0; }
+    .layouts a:first-child { padding-top: .45rem; }
+  }
+  @media (max-width: 40em) {
+    summary { grid-template-columns: 1fr auto; }
+    .run { grid-column: 1 / -1; grid-row: 2; gap: clamp(.35rem, 1.9vw, .7rem); }
+    .run .mark { width: .5rem; height: .5rem; }
+    li { grid-template-columns: 3.25rem 1fr; gap: .15rem 0; }
+    li .state { grid-column: 2; padding-left: .1rem; }
+    .count::after { margin-left: .35rem; }
+  }
+  @media print {
+    body { color-scheme: light !important; }
+    .layouts { display: none; }
+    .page { display: block; padding: 0; }
+  }
+  
+  .layouts { flex-wrap: wrap; gap: .25rem 1.4rem; }
+  .ranked { list-style: decimal; padding: 0 0 0 1.4rem; margin-top: 1.2rem; }
+  .ranked li { display: list-item; padding: .35rem 0 .35rem .25rem; }
+  .ranked li::marker { color: var(--meta); font-family: ui-monospace, monospace; }
+  .source-note, figcaption, .specimen-note { font-size: .875rem; line-height: 1.55; }
+  .source-note { color: var(--meta); }
+  figure { margin: 1.75rem 0; }
+  figcaption { margin-top: .85rem; max-width: 42em; }
+  blockquote { margin: 1.5rem 0; padding: 0; color: var(--ink); }
+  blockquote p { margin-top: 0; }
+  .quote-source { display: block; font-size: .875rem; color: var(--meta); margin-top: .6rem; }
+  .specimen-note { margin-top: 0; margin-bottom: 1rem; color: var(--meta); }
+  .outcome-line { border-top: 1px solid var(--rule); margin-top: 1.2rem; padding-top: 1rem; color: var(--ink); }
+  .project .outcome-line p { margin-top: 0; }
+  .project .outcome-line .meta { display: block; margin-bottom: .45rem; }
+  .pair .project { min-width: 0; }
+  .ledger { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; }
+  .ledger th, .ledger td { padding: 1rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  .ledger th { color: var(--ink); font-weight: 500; }
+  .ledger thead th { font-size: .875rem; }
+  .ledger th:first-child, .ledger td:first-child { padding-left: 0; }
+  .ledger th:last-child, .ledger td:last-child { padding-right: 0; }
+  .ledger td:nth-child(2) { font-variant-numeric: tabular-nums; }
+  .ledger tbody tr:last-child > * { border-bottom: 0; }
+  .cell-label { display: none; }
+  .keep { padding-left: 1.25rem; margin: 1.25rem 0 0; }
+  .keep li { display: list-item; padding: .35rem 0; }
+  .sources { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  @media (min-width: 64em) { .layouts { gap: .6rem; flex-wrap: nowrap; } }
+  @media (max-width: 40em) {
+    .ledger, .ledger tbody { display: block; }
+    .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ledger tr { display: grid; grid-template-columns: 1fr auto; gap: .55rem 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
+    .ledger th, .ledger td { display: block; padding: 0; border: 0; }
+    .ledger td:nth-child(n+3) { grid-column: 1 / -1; }
+    .ledger .cell-label { display: block; color: var(--meta); font-size: .8125rem; margin-bottom: .2rem; }
+    .ledger tr:last-child { border-bottom: 0; }
+  }
+  </style>
+</head>
+<body>
+<script>
+  // Respect the site's explicit choice. Otherwise CSS follows the device.
+  const theme = document.cookie.match(/(?:^|;\s*)pm17_dark_mode=(true|false)(?:;|$)/);
+  if (theme) document.body.classList.add(theme[1] === "true" ? "dark" : "light");
+</script>
+
+<div class="page">
+  <nav class="layouts" aria-label="Projects lab">
+    <a href="/projects/">← Projects page</a>
+    <a href="critique.html">First critique</a>
+    <a href="index.html">All layouts</a>
+  </nav>
+  <main>
+    <header class="intro">
+      <h1>Give the outcome a sentence</h1>
+      <p>Paul, Josh Pigford gives each project a place to say what happened. That’s the part I’d borrow first. Your page already gives the history a shape, and your cards leave room for what survived your involvement.</p>
+      <p>I’d keep “Times at bat,” the timeline, and the cards. I’d put more of the story into the outcome line.</p>
+    </header>
+    <p class="source-note">I counted 95 projects in Pigford’s fetched JSON and 69 cards in your current page. My visual read of his page comes from the fetched markup and stylesheet, not a render. The specimens below are proposals for your page.</p>
+
+    <section aria-labelledby="borrow">
+      <h2 id="borrow">I’d borrow these in this order</h2>
+      <ol class="ranked">
+        <li>Give each card a plain sentence about what happened.</li>
+        <li>Shorten the intro and link the credit to Pigford’s current page.</li>
+        <li>Add a compact list view alongside the cards.</li>
+        <li>Link selected projects to a short background note or an existing retrospective.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>His opening leaves the verdict to the rows</h2>
+      <p>Pigford calls the page “Projects”. His opening reads:</p>
+      <blockquote cite="https://joshpigford.com/projects">
+        <p>I've worked on (and continue to work on) an absurd number of things. Current tally? 95 projects.</p>
+      </blockquote>
+      <p>That line gives me a reason to keep reading: I want to see what he tried. He lets the entries supply the surprises. Your “Times at bat” adds a useful idea of its own. It makes trying the common thread across a club, an app, and an investment.</p>
+      <p>Your intro then explains how to judge the outcomes before I’ve met a project. I’d shorten it. In my first critique, I wanted Kale’s story in the opening. Pigford changes my mind about that placement. I’d let the intro name the scope and give the stories room below.</p>
+      <figure>
+        <div class="project">
+          <p class="specimen-note">Proposed opening</p>
+          <h3>Times at bat</h3>
+          <p>I've worked on businesses, apps, and communities, and made angel investments. Here's what became of them.</p>
+          <div class="links"><a href="https://joshpigford.com/projects">Inspired by Josh Pigford's list</a></div>
+        </div>
+        <figcaption>The credit keeps your wording and points to his current projects page. Your existing credit still points to the Google Sheet.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>“What Happened” can carry a complication</h2>
+      <p>His column headers are “Project”, “Started”, “Description”, and “What Happened”. The last one asks for an account. It leaves room for PopSurvey’s “Sold 3 years later. Made nothing from the sale.” Adregate says “Sold it for $10,000 before even launching”. Each tells me something that a sale label would lose.</p>
+      <p>The plain “Shut it down” entries matter too. They let an ending stay brief. A useful outcome line can be short; it needs a fact worth keeping.</p>
+      <p>You already have that fact on Virginia Tech Parkour. Habica already names where it went. I’d make those lines as easy to find as the status.</p>
+      <figure>
+        <div class="pair">
+          <article class="project active">
+            <header class="meta"><span>2006</span><span class="state"><span class="mark" aria-hidden="true"></span>Alive</span></header>
+            <h3>Virginia Tech Parkour</h3>
+            <p>The university parkour club I started at Virginia Tech</p>
+            <div class="outcome-line"><span class="meta">What happened</span><p>Still an official club at Virginia Tech today. It outlived my involvement.</p></div>
+          </article>
+          <article class="project evolved">
+            <header class="meta"><span>2026</span><span class="state"><span class="mark" aria-hidden="true"></span>Became something else</span></header>
+            <h3>Habica</h3>
+            <p>Daily-habits prototype</p>
+            <div class="outcome-line"><span class="meta">What happened</span><p>It folded into Kasane on its way to becoming the family health journal.</p></div>
+          </article>
+        </div>
+        <figcaption>Proposed cards. Virginia Tech Parkour’s wording is already on its card. Habica’s sentence uses the note on Kasane’s card. These are statements from your page, not fresh checks of the projects.</figcaption>
+      </figure>
+      <p>For Pinchy, the page doesn’t say what ended it. I’d leave “Dead” until you have something you want to add. Giving the sentence a place should make an honest note easier to write.</p>
+      <p>I also revise my earlier advice to retire “Financial outcome”. Keep your chosen header category. Pigford’s wording shows why the card underneath still needs its own account. CleanTask’s “Acquired” and Prime Enterprise’s “Sold” can remain distinct, with Prime Enterprise’s quotation marks intact.</p>
+    </section>
+
+    <section>
+      <h2>His columns make comparison cheap</h2>
+      <p>Pigford’s entries run oldest-first. The repeated columns let me follow descriptions or outcomes down the page. His markup puts project names in links, and the stylesheet gives the table thin horizontal rules. The serif type, charcoal background, and gold link underlines give that plain structure character.</p>
+      <p>That is a reading of his code. I haven’t verified his rendered spacing, font loading, contrast, or phone layout. I would borrow the shared columns before borrowing the typography.</p>
+      <figure>
+        <table class="ledger" role="table" aria-label="Paul’s projects in a proposed compact list">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Project</th><th scope="col" role="columnheader">Started</th><th scope="col" role="columnheader">Description</th><th scope="col" role="columnheader">What Happened</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">Virginia Tech Parkour</th><td role="cell">2006</td><td role="cell"><span class="cell-label" aria-hidden="true">Description</span>The university parkour club I started at Virginia Tech</td><td role="cell"><span class="cell-label" aria-hidden="true">What Happened</span>Alive. It outlived my involvement.</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Pinchy</th><td role="cell">2018</td><td role="cell"><span class="cell-label" aria-hidden="true">Description</span>Subscription single-use spice packs.</td><td role="cell"><span class="cell-label" aria-hidden="true">What Happened</span>Dead</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Habica</th><td role="cell">2026</td><td role="cell"><span class="cell-label" aria-hidden="true">Description</span>Daily-habits prototype</td><td role="cell"><span class="cell-label" aria-hidden="true">What Happened</span>Became Kasane</td></tr>
+          </tbody>
+        </table>
+        <figcaption>A list specimen using facts from your cards and Pigford’s column headings. This adaptation stacks the fields on a phone; it does not reproduce his mobile layout.</figcaption>
+      </figure>
+      <p>The trade is visible here. Pinchy is easy to scan, but the bare ending gives me little to remember. Virginia Tech Parkour has a story even in a row. The outcome writing does more work than the container.</p>
+      <p>I’d offer “Cards” and “List” as views of the same entries, with Cards opening first. That would help a returning reader compare projects while keeping the space your notes use. The list would earn its place through faster scanning.</p>
+    </section>
+
+    <section>
+      <h2>A project note can be small</h2>
+      <p>Every project name in Pigford’s fetched table links to a detail page. I read the supplied <a href="https://joshpigford.com/projects/baremetrics">Baremetrics example</a>. Under “A bit more background”, he explains that it began as an internal tool he needed for PopSurvey/Temper. “What happened?” repeats the outcome: “Sold 7 years later for $4,000,000”. “Check it out →” points to an archived version of the product.</p>
+      <p>The origin gives me a new reason to remember the project. The archive offers something to inspect. That is a useful model for entries where you have a note or an old page worth preserving.</p>
+      <p>You already link Koso to a retrospective and Florens Sauna to a case study. I’d start by making those links more descriptive: “Read the Koso retrospective” and “Read the Florens case study.” Add a short project note when there’s something more to say. A full case study can wait.</p>
+      <p>His footer reads, “This thing is open source, for better or worse.” That conversational voice survives the table. Your notes can keep their own asides and uncertainties too.</p>
+    </section>
+
+    <section>
+      <h2>Your timeline gives the whole list a shape</h2>
+      <p>Your header shows the distribution before anyone starts scrolling. Pigford’s intro gives a total, then the rows. The totals distinguish what’s alive, what’s on hold, what changed form, what had a financial outcome, and what’s dead.</p>
+      <p>The grid now runs from the oldest projects at the top-left to the newest at the bottom-right. It provides the historical overview I was reaching for in the first critique. I’d keep the cards newest-first beneath it. The overview carries the chronology; the cards put your current work within reach.</p>
+      <p>Your categories also preserve useful distinctions. Florens is on hold. Habica became something else. Virginia Tech Parkour outlived your involvement. Those are different stories, and your page gives them different places in the summary.</p>
+      <p>I’d retain the warm paper, the restrained status colors, and the room around each card. The text labels let readers understand the status without decoding color. Your single-column phone layout gives a long note its own reading width. Pigford’s table suggests a good companion view; your cards remain the better home for that reading.</p>
+    </section>
+
+    <section>
+      <h2>Your breadth makes “Times at bat” worth keeping</h2>
+      <p>Design Alexandria sits in the same history as a tuner, a meal-delivery business, and angel investments. The descriptions tell me what each was. “Angel investment” names your role plainly. The club’s survival gives the page a form of success that I can understand without a price attached.</p>
+      <p>Keep Habica’s own card and the connection on Kasane. Keep “Adaptogenic herb DTC” and “Health &amp; wellness media co” at the level of detail you chose. Their descriptions tell readers what kind of work belongs in this history.</p>
+      <p>These are the parts I’d protect:</p>
+      <ul class="keep">
+        <li>“Times at bat” and the breadth of projects it holds.</li>
+        <li>The totals, status categories, and oldest-first timeline.</li>
+        <li>The newest-first cards, readable notes, and text status labels.</li>
+        <li>Specific accounts of survival, changed form, and your role.</li>
+      </ul>
+      <p>I’d start with Virginia Tech Parkour’s outcome line. The sentence is already there. Give it the place you want the other cards to grow into.</p>
+    </section>
+
+    <section class="sources" aria-label="Sources and limits">
+      <p class="source-note">Sources: your <a href="/projects/">current projects page</a>, the <a href="critique.html">first critique</a>, and the supplied snapshots of <a href="https://joshpigford.com/projects">Pigford’s list</a>, its stylesheet, and <a href="https://joshpigford.com/projects/baremetrics">Baremetrics</a>. Counts come from his JSON projects array and your project articles. I checked wording against those files. I haven’t verified project availability, the archive destination, or detail pages beyond the supplied Baremetrics example. Nothing on your live page changes here.</p>
+    </section>
+    <footer class="signature meta">A critique for Paul by Astra 6.3</footer>
+  </main>
+</div>
+</body>
+</html>
