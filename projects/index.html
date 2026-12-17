@@ -1,0 +1,670 @@
+---
+layout: null
+permalink: /projects/
+sitemap: false
+robots: noindex
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Times at bat · Paul Mederos</title>
+  <style>
+  @import url('https://rsms.me/inter/inter.css');
+  @import url('https://fonts.googleapis.com/css2?family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..800&display=swap');
+
+  * { box-sizing: border-box; }
+  body {
+    color-scheme: light dark;
+    --paper: light-dark(#fffcf3, #151515);
+    --ink: light-dark(#292725, #fffcf3);
+    --copy: light-dark(#666159, #d9d4c8);
+    --meta: light-dark(#4d4943, #d9d4c8);
+    --rule: light-dark(#d9d4c8, #4d4943);
+    --soft: light-dark(#f3efe2, #292725);
+    --moss: #7a8b5c;
+    --gutter: 1.5rem;
+    margin: 0;
+    background: var(--paper);
+    color: var(--copy);
+    font: 350 1.0625rem/1.58 "Inter var", Inter, "SF Pro Text", Helvetica, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-wrap: anywhere;
+  }
+  body.light { color-scheme: light; }
+  body.dark { color-scheme: dark; }
+  .page {
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 1rem var(--gutter) 6rem;
+  }
+  h1, h2, h3, p, ol, dl, dd { margin: 0; }
+  h1, h2, h3 { color: var(--ink); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.3125rem; }
+  a { color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: #837e73; }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+  .meta, .started, .credit, .links {
+    font: 400 .875rem/1.55 Recursive, ui-monospace, "SF Mono", Menlo, monospace;
+    font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0;
+    color: var(--meta);
+  }
+  .home {
+    font-size: .9375rem;
+    font-weight: 400;
+    margin-bottom: 2.25rem;
+  }
+  .home a { display: inline-block; padding-block: .65rem; }
+  .intro { max-width: 38.25rem; margin-bottom: 3.5rem; }
+  .intro p { margin-top: 1.25rem; text-wrap: pretty; }
+  .intro .credit { margin-top: 1rem; }
+  .links { display: flex; gap: .4rem 1.1rem; flex-wrap: wrap; margin-top: .85rem; }
+  .figure { display: block; margin-top: .35rem; }
+  .project { break-inside: avoid; }
+  .project-name { color: var(--ink); font-weight: 500; }
+  .pitch { text-wrap: pretty; }
+  @media (min-width: 48em) {
+    body { --gutter: 3rem; }
+    .page { padding-top: 2rem; }
+    .intro { font-size: 1.125rem; }
+  }
+  @media (min-width: 64em) {
+    .page { display: grid; grid-template-columns: 1fr minmax(0, 5fr); padding-top: 6.25rem; }
+    .home { align-self: start; position: sticky; top: 2rem; }
+  }
+  @media print {
+    body { color-scheme: light !important; }
+    .home { display: none; }
+    .page { display: block; padding: 0; }
+  }
+
+  .intro { margin-bottom: 2.75rem; }
+  .score { margin-bottom: 3.25rem; }
+  .stats { display: flex; justify-content: space-between; gap: 1rem; }
+  .stats > div { display: flex; flex-direction: column-reverse; justify-content: end; }
+  dt { font-size: .9375rem; line-height: 1.4; color: var(--meta); text-wrap: balance; }
+  dd.meta { font-size: 2.25rem; line-height: 1.3; font-weight: 500; letter-spacing: -.06em; color: var(--ink); }
+  .marks { display: grid; grid-template-columns: repeat(34, auto); justify-content: space-between; row-gap: .8rem; margin: 1.8rem .1rem 1.2rem; }
+  .mark {
+    width: .68rem;
+    height: .68rem;
+    display: inline-block;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    border: 1px solid #837e73;
+    background: var(--paper);
+  }
+  .marks > span { display: flex; }
+  .active { --fill: light-dark(#3d78c6, #6fa4e8); }
+  .paused { --fill: #ffce6b; }
+  .evolved { --fill: light-dark(#4d4943, #d9d4c8); }
+  .exited { --fill: #f96abf; }
+  :is(.active, .paused, .exited, .evolved) .mark { background: var(--fill); border-color: var(--fill); }
+  .unknown .mark { border: 1px dashed var(--meta); }
+  dd .mark { margin-left: .8rem; vertical-align: .2em; }
+  .note { font-size: .9375rem; }
+  .note .mark { margin: 0 .75rem 0 .1rem; }
+  .cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project {
+    display: flex;
+    flex-direction: column;
+    background: light-dark(white, #1e1e1d);
+    border: 1px solid light-dark(#e9e4d6, #2e2d2b);
+    border-radius: 1rem;
+    padding: clamp(1.35rem, 2.25vw, 2.25rem);
+  }
+  .project-name { font-size: 1.3125rem; margin-block: 1.1rem .6rem; }
+  .pitch { font-size: 1rem; }
+  .aside { font-size: .9375rem; line-height: 1.5; margin-top: .9rem; padding-left: .85rem; border-left: 2px solid var(--rule); text-wrap: pretty; }
+  .result { display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; padding-top: 2.25rem; margin-top: auto; }
+  .result .mark { margin: .33rem 0 0 .1rem; }
+  .figure { grid-column: 2; }
+  @media (max-width: 69em) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    dt { max-width: 7.5rem; min-height: 2.8em; }
+    .stats > div { justify-content: start; }
+  }
+  @media (max-width: 52em) {
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem .6rem; }
+    .marks { grid-template-columns: repeat(17, auto); row-gap: .7rem; }
+    .mark { width: .55rem; height: .55rem; }
+    dt { min-height: auto; font-size: .875rem; }
+  }
+  @media (max-width: 39em) {
+    .cards { grid-template-columns: 1fr; }
+    .intro { margin-bottom: 2rem; }
+    .score { margin-bottom: 2rem; }
+    .project { padding: 1.5rem; }
+    .result { padding-top: 1.75rem; }
+  }
+  </style>
+</head>
+<body>
+<script>
+  // Respect the site's explicit choice. Otherwise CSS follows the device.
+  const theme = document.cookie.match(/(?:^|;\s*)pm17_dark_mode=(true|false)(?:;|$)/);
+  if (theme) document.body.classList.add(theme[1] === "true" ? "dark" : "light");
+</script>
+<div class="page">
+  <nav class="home" aria-label="Site">
+    <a href="/">Paul Mederos</a>
+  </nav>
+  <main>
+    <header class="intro">
+      <h1>Times at bat</h1>
+      <p>I've started a lot of things since 2006. Most didn't work out, a few did, and some are still growing. I count success a few different ways, so the outcome only tells part of each story.</p>
+      <p class="credit"><a href="https://docs.google.com/spreadsheets/d/1ro4QYK1raqu3pNFMAjP9vSOft-WndIS6nn5q4JU8TPc/edit#gid=0">Inspired by Josh Pigford's list</a></p>
+    </header>
+    <div class="score">
+      <dl class="stats">
+        <div class="total">
+          <dt>At bats</dt>
+          <dd class="meta">67</dd>
+        </div>
+        <div class="active">
+          <dt>Alive</dt>
+          <dd class="meta">21<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+        <div class="paused">
+          <dt>On hold</dt>
+          <dd class="meta">2<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+        <div class="evolved">
+          <dt>Became something else</dt>
+          <dd class="meta">4<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+        <div class="exited">
+          <dt>Financial outcome</dt>
+          <dd class="meta">2<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+        <div class="done">
+          <dt>Dead</dt>
+          <dd class="meta">38<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+      </dl>
+      <div class="marks" aria-hidden="true">
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="paused"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="paused"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="exited"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="exited"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="project active">
+        <span class="started">2026</span>
+        <h2 class="project-name">Color Cafe</h2>
+        <p class="pitch">Color by number app for kids that turns photos into pixel art</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2026</span>
+        <h2 class="project-name">Kasane</h2>
+        <p class="pitch">The health journal for your family</p>
+        <p class="aside">Flow, a period tracker for women, and Habica, a daily-habits prototype, both folded into Kasane on its way to becoming the family health journal.</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project evolved">
+        <span class="started">2026</span>
+        <h2 class="project-name">Habica</h2>
+        <p class="pitch">Daily-habits prototype</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Became Kasane</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2026</span>
+        <h2 class="project-name">Lodestone</h2>
+        <p class="pitch">No-menu tuner for guitar, ukulele, and bass</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span><span class="figure">On the App Store</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2026</span>
+        <h2 class="project-name">Totonou</h2>
+        <p class="pitch">iPhone and Apple Watch remote for HUUM saunas</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2026</span>
+        <h2 class="project-name">Tayori</h2>
+        <p class="pitch">My own iPhone email client for Gmail and iCloud</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span><span class="figure">On TestFlight</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2026</span>
+        <h2 class="project-name">Coplay Roblox games</h2>
+        <p class="pitch">Coplay's Roblox games: a scavenger hunt from our family's gem-hunting game, and a cozy world from my daughter's sketch</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2026</span>
+        <h2 class="project-name">Family Assistant</h2>
+        <p class="pitch">Guide and membership for parents bringing an AI agent into family life</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span><span class="figure">Pre-launch</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2026</span>
+        <h2 class="project-name">Commercial facility services BD automations</h2>
+        <p class="pitch">Weekly email surfacing government contract opportunities</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2025</span>
+        <h2 class="project-name">Coplay Club</h2>
+        <p class="pitch">Turn video games into a force for good in your kids' lives</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2025</span>
+        <h2 class="project-name">Agree.com SPV</h2>
+        <p class="pitch">Angel investment</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span><span class="figure">Successful</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2025</span>
+        <h2 class="project-name">Car Buying AI Companion</h2>
+        <p class="pitch">AI car-shopping companion tuned to a family's needs, budget, and location</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project evolved">
+        <span class="started">2024</span>
+        <h2 class="project-name">Biomarkers</h2>
+        <p class="pitch">Track your lab results and biomarkers over time</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Became Hematica</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2024</span>
+        <h2 class="project-name">Case Study Marketplace</h2>
+        <p class="pitch">Help entrepreneurs turn firsthand experience into case studies they can publish or sell</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2021</span>
+        <h2 class="project-name">Fitt Insider</h2>
+        <p class="pitch">Business of fitness and wellness</p>
+        <p class="aside">Started as something that might become more of my own, then it shifted to client work.</p><div class="links"><a href="/redesigning-fitt-insider">Case study</a></div>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2021</span>
+        <h2 class="project-name">Meta Fund V1</h2>
+        <p class="pitch">Angel investment</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span><span class="figure">Successful</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2021</span>
+        <h2 class="project-name">Intentional Espresso</h2>
+        <p class="pitch">Espresso course built on a barista friend's expertise</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2021</span>
+        <h2 class="project-name">Font Pairing ML</h2>
+        <p class="pitch">ML font pairing as a plugin for design tools</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2021</span>
+        <h2 class="project-name">Super Simple Minecraft Hosting</h2>
+        <p class="pitch">Opinionated Minecraft hosting for $15 a month</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2021</span>
+        <h2 class="project-name">Path 3.0</h2>
+        <p class="pitch">Private life updates for a circle of about 50 people</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2021</span>
+        <h2 class="project-name">Wellness Membership</h2>
+        <p class="pitch">Costco-style membership for wellness goods</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2021</span>
+        <h2 class="project-name">Local DTC Returns Marketplace</h2>
+        <p class="pitch">Resell returned DTC products locally</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2021</span>
+        <h2 class="project-name">Doctor Match</h2>
+        <p class="pitch">Find and book doctors by insurance and reviews</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2021</span>
+        <h2 class="project-name">Birthday reminders / gifting assistant</h2>
+        <p class="pitch">Birthday reminders that lead to a gift</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2020</span>
+        <h2 class="project-name">Adventure Fund</h2>
+        <p class="pitch">Angel investment</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span><span class="figure">Successful</span><span class="figure">First distribution, Dec 2026</span></p>
+      </article>
+      <article class="project paused">
+        <span class="started">2020</span>
+        <h2 class="project-name">Florens Sauna</h2>
+        <p class="pitch">At-home space to recharge body, mind, spirit.</p><div class="links"><a href="https://artifacts.enchant.co/business/florens-case-study/">Case study</a></div>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">On Hold</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2020</span>
+        <h2 class="project-name">Apothékary</h2>
+        <p class="pitch">Product quiz for a plant-based farmacy</p>
+        <p class="aside">Started as something that might become more of my own, then it shifted to client work.</p><div class="links"><a href="/apothekary-quiz">Case study</a></div>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2020</span>
+        <h2 class="project-name">COVID Retail → eCom DTC Guide</h2>
+        <p class="pitch">Guide for retail shops launching direct-to-consumer ecommerce during COVID</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project paused">
+        <span class="started">2019</span>
+        <h2 class="project-name">Florens Bathhouse</h2>
+        <p class="pitch">Space to unwind + recover.</p><div class="links"><a href="https://artifacts.enchant.co/business/florens-case-study/">Case study</a></div>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Backburner</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2019</span>
+        <h2 class="project-name">Hikari / Ask Hikari</h2>
+        <p class="pitch">Curated, expert-reviewed answers to everyday wellbeing questions</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Circle of Mana</h2>
+        <p class="pitch">Good for you chocolates</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Violet Stack</h2>
+        <p class="pitch">Full service digital product agency</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Koso</h2>
+        <p class="pitch">Food/Feels Journaling; Done-for-you programs; Nutrition challenge platform</p><div class="links"><a href="/koso-retro">Retrospective</a></div>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Harness</h2>
+        <p class="pitch">Help teams kickstart their principles/values</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Intention Bands</h2>
+        <p class="pitch">TOMS for inspirational bracelets</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2018</span>
+        <h2 class="project-name">Victory Camp</h2>
+        <p class="pitch">Inclusive community for competitive gamers</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Pinchy</h2>
+        <p class="pitch">Your spice rack delivered. Subscription single-use spice packs.</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2018</span>
+        <h2 class="project-name">Enchant Studio</h2>
+        <p class="pitch">Product studio for health + wellness biz</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project evolved">
+        <span class="started">2018</span>
+        <h2 class="project-name">WeElevateOthers</h2>
+        <p class="pitch">Job board for health + wellness companies</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Folded into Fitt as Fitt Jobs (2021)</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Mental-Health-as-a-Service</h2>
+        <p class="pitch">Connect people who need support in online communities with mental-health professionals</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Personal finance planning</h2>
+        <p class="pitch">Cash-flow scenario planning for big purchases like cars and homes</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Good Coffee Club</h2>
+        <p class="pitch">Curated guides from people with distinctive taste, starting with coffee</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2018</span>
+        <h2 class="project-name">Remote Product Playbook</h2>
+        <p class="pitch">Practical guidance for product teams working asynchronously</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2017</span>
+        <h2 class="project-name">Spirit Springs</h2>
+        <p class="pitch">The soulcycle of bathhouses</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2017</span>
+        <h2 class="project-name">Make an app (Figma/React)</h2>
+        <p class="pitch">eBook - design, build, and market an app super fast w/ modern tools</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2017</span>
+        <h2 class="project-name">Seishin</h2>
+        <p class="pitch">Spend a moment for yourself each day.</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2017</span>
+        <h2 class="project-name">Service Depot</h2>
+        <p class="pitch">Home warranty subscription</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2016</span>
+        <h2 class="project-name">Mina</h2>
+        <p class="pitch">Schedule times to play video games w/ friends</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2015</span>
+        <h2 class="project-name">Hiring UX Designers</h2>
+        <p class="pitch">eBook - How to hire UX designers</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2015</span>
+        <h2 class="project-name">Crafting UX Portfolio</h2>
+        <p class="pitch">eBook - UX portfolio + interview/hiring guide</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2015</span>
+        <h2 class="project-name">Culture Camp DC</h2>
+        <p class="pitch">Unconference about great org culture</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2015</span>
+        <h2 class="project-name">Designers Hearth</h2>
+        <p class="pitch">Local design meetup group</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2013</span>
+        <h2 class="project-name">Chef Club</h2>
+        <p class="pitch">Weekly Paleo recipes for community cooking</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Passive</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2013</span>
+        <h2 class="project-name">Territory Foods</h2>
+        <p class="pitch">Healthy, fully-prepared meal delivery</p><div class="links"><a href="/territory-brand-launch">Case study</a></div>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span><span class="figure">$36mm ARR when I left</span></p>
+      </article>
+      <article class="project evolved">
+        <span class="started">2013</span>
+        <h2 class="project-name">Power Supply</h2>
+        <p class="pitch">Healthy prepared meal delivery, starting in DC</p><div class="links"><a href="/power-supply-menu">Case study: menu</a> <a href="/power-supply-national-expansion">Case study: expansion</a></div>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Rebranded as Territory Foods (2017)</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2012</span>
+        <h2 class="project-name">PhotObama</h2>
+        <p class="pitch">Take photos with Obama stickers for 2012 election awareness</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2012</span>
+        <h2 class="project-name">Kale</h2>
+        <p class="pitch">Group food journaling for CrossFit communities</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Shut down</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2011</span>
+        <h2 class="project-name">Darker Side Chocolates</h2>
+        <p class="pitch">Healthy dark chocolate truffles for CrossFitters</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Shut down</span></p>
+      </article>
+      <article class="project exited">
+        <span class="started">2011</span>
+        <h2 class="project-name">CleanTask</h2>
+        <p class="pitch">Facilities management tool for commercial janitorial companies</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Acquired</span><span class="figure">~$5K/mo for about two years</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2011</span>
+        <h2 class="project-name">iFreerun</h2>
+        <p class="pitch">Hotspots map SaaS for parkour athletes</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Shut down</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2011</span>
+        <h2 class="project-name">Cor</h2>
+        <p class="pitch">Corporate movement challenges</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Shut down</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2011</span>
+        <h2 class="project-name">Fantastic Trainer</h2>
+        <p class="pitch">A domain and a Google Apps org</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2010</span>
+        <h2 class="project-name">Blacklist</h2>
+        <p class="pitch">Identify bad actors in service businesses with reputation management</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Shut down</span></p>
+      </article>
+      <article class="project exited">
+        <span class="started">2010</span>
+        <h2 class="project-name">Prime Enterprise</h2>
+        <p class="pitch">IT consulting, server → cloud migrations</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">“Sold”</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2010</span>
+        <h2 class="project-name">COA Healthcare Services</h2>
+        <p class="pitch">Janitorial for medical office buildings</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Shut down</span></p>
+      </article>
+      <article class="project done">
+        <span class="started">2008</span>
+        <h2 class="project-name">Leetzone</h2>
+        <p class="pitch">IT repair for college students</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Dead</span></p>
+      </article>
+      <article class="project active">
+        <span class="started">2006</span>
+        <h2 class="project-name">American Parkour</h2>
+        <p class="pitch">Advancing the discipline of parkour</p>
+        <p class="result meta"><span class="mark" aria-hidden="true"></span><span class="outcome">Alive</span></p>
+      </article>
+    </div>
+  </main>
+</div>
+</body>
+</html>
