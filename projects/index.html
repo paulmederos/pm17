@@ -88,7 +88,19 @@ robots: noindex
   .stats > div { display: flex; flex-direction: column-reverse; justify-content: end; }
   dt { font-size: .9375rem; line-height: 1.4; color: var(--meta); text-wrap: balance; }
   dd.meta { font-size: 2.25rem; line-height: 1.3; font-weight: 500; letter-spacing: -.06em; color: var(--ink); }
-  .marks { display: grid; grid-template-columns: repeat(34, auto); justify-content: space-between; row-gap: .8rem; margin: 1.8rem .1rem 1.2rem; }
+  /* The dots read as a timeline: oldest top-left, newest bottom-right. Same-year dots keep card order. */
+  .marks { --year-gap: .45rem; display: grid; grid-template-columns: repeat(34, auto); justify-content: space-between; row-gap: 1.6rem; margin: 2.7rem .1rem 2.3rem; }
+  .marks > [data-label] { position: relative; }
+  .marks > [data-label]::before {
+    content: attr(data-label);
+    position: absolute;
+    left: -.1rem;
+    bottom: calc(100% + var(--year-gap));
+    font: 400 .6875rem/1 Recursive, ui-monospace, "SF Mono", Menlo, monospace;
+    font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0;
+    color: var(--meta);
+  }
+  .marks > [data-label]:last-child::before { left: auto; right: -.1rem; bottom: auto; top: calc(100% + var(--year-gap)); }
   .mark {
     width: .68rem;
     height: .68rem;
@@ -130,7 +142,7 @@ robots: noindex
   }
   @media (max-width: 52em) {
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem .6rem; }
-    .marks { grid-template-columns: repeat(17, auto); row-gap: .7rem; }
+    .marks { grid-template-columns: repeat(17, auto); row-gap: 1.5rem; }
     .mark { width: .55rem; height: .55rem; }
     dt { min-height: auto; font-size: .875rem; }
   }
@@ -187,73 +199,73 @@ robots: noindex
         </div>
       </dl>
       <div class="marks" aria-hidden="true">
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="paused"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="paused"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
-        <span class="evolved"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="exited"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="exited"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="done"><span class="mark" aria-hidden="true"></span></span>
-        <span class="active"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2006" data-label="2006"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2008"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2010" data-label="2010"><span class="mark" aria-hidden="true"></span></span>
+        <span class="exited" data-year="2010"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2010"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2011"><span class="mark" aria-hidden="true"></span></span>
+        <span class="exited" data-year="2011"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2011"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2011"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2011"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2012"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2012"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2013"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2013"><span class="mark" aria-hidden="true"></span></span>
+        <span class="evolved" data-year="2013"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2015"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2015"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2015"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2015"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2016"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2017"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2017"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2017"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2017"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="evolved" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2018"><span class="mark" aria-hidden="true"></span></span>
+        <span class="paused" data-year="2019"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2019"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2020" data-label="2020"><span class="mark" aria-hidden="true"></span></span>
+        <span class="paused" data-year="2020"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2020"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2020"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2021"><span class="mark" aria-hidden="true"></span></span>
+        <span class="evolved" data-year="2024"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2024"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2025"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2025"><span class="mark" aria-hidden="true"></span></span>
+        <span class="done" data-year="2025"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2026"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2026"><span class="mark" aria-hidden="true"></span></span>
+        <span class="evolved" data-year="2026"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2026"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2026"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2026"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2026"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2026"><span class="mark" aria-hidden="true"></span></span>
+        <span class="active" data-year="2026" data-label="2026"><span class="mark" aria-hidden="true"></span></span>
       </div>
     </div>
 
