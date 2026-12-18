@@ -99,6 +99,9 @@ og_image_alt: "A grid of squares, one per project since 2004, colored alive, dea
   #tab .cell .mark { display: block; width: 100%; height: 100%; }
   #tab .cell:hover, #tab .cell:focus-visible { z-index: 1; outline: 2px solid var(--ink); outline-offset: 2px; }
   #tab .cell.empty { background: light-dark(#f3f0e8, #20201e); }
+  /* A tagged square is split on the diagonal: alive or dead top left, the tag bottom right. */ #tab .cell.alive { --state: light-dark(#3d78c6, #6fa4e8); }
+  #tab .cell.dead { --state: light-dark(#aaa497, #716d65); }
+  #tab .cell:is(.acquired, #tab .money, #tab .lives) .mark { border: 0; background: linear-gradient(135deg, var(--state) 49.5%, var(--fill) 50.5%); }
   #tab .graph-caption { margin-top: 16px; max-width: 608px; }
   #tab .list-note { padding-bottom: 13.6px; }
   #tab .project-table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 16px; line-height: 1.6; }
