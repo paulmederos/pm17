@@ -54,6 +54,9 @@ description: "Every project I've started since 2006, and what happened to each o
   }
   #tab .intro { max-width: 612px; margin-bottom: 56px; }
   #tab .intro p { margin-top: 20px; text-wrap: pretty; }
+  #tab .reasons { margin: 16px 0 0; padding-left: 25.6px; }
+  #tab .reasons li { margin-top: 11.2px; padding-left: 5.6px; text-wrap: pretty; }
+  #tab .reasons li::marker { content: counter(list-item) ")"; color: var(--meta); font-variant-numeric: tabular-nums; }
   #tab .intro .credit { margin-top: 16px; }
   #tab .links { display: flex; gap: 6.4px 17.6px; flex-wrap: wrap; margin-top: 13.6px; }
   #tab .figure { display: block; margin-top: 5.6px; }
@@ -159,9 +162,14 @@ description: "Every project I've started since 2006, and what happened to each o
     <header class="intro">
       <h1>Times at bat</h1>
       <p>I've started a lot of things since 2004. Most didn't work out, a few did, and some are still growing.</p>
-      <p>Looking back, most of these stopped for the same few reasons. I love building, so I'd make something nice and then go looking for people who needed it. Later I got better at talking to customers first, but I'd still disappear into the build and take too long to put it in front of people who'd pay.</p>
-      <p>A few made it to their first hundred customers and first payments, and then I bailed in the messy middle. Part of that is I keep a lot of doors open, and the other options were good ones: mission-aligned work, good pay, and my autonomy. Persisting is harder when leaving is that easy.</p>
-      <p>For years I also ran every idea through the same checklist: software, high margin, bootstrappable without VC or fundraising, and small enough to run alone. Plenty of good ideas never fit. These days I start with the people and how to reach them, then work toward the product.</p>
+      <p>Looking back, most of these stopped for the same few reasons:</p>
+      <ol class="reasons">
+        <li>I built before I checked. I love building, so I'd make something nice and then go looking for people who needed it.</li>
+        <li>I took too long to sell. Even after I got better at talking to customers first, I'd disappear into the build before putting it in front of people who'd pay.</li>
+        <li>I bailed in the messy middle. A few made it to their first hundred customers and first payments, and then I left. I keep a lot of doors open, and the other options were good ones: mission-aligned work, good pay, and my autonomy. Persisting is harder when leaving is that easy.</li>
+        <li>I used the wrong filter. For years every idea had to be software, high margin, bootstrappable without VC or fundraising, and small enough to run alone. Plenty of good ideas never fit.</li>
+      </ol>
+      <p>These days I start with the people and how to reach them, then work toward the product.</p>
       <p class="credit"><a href="https://joshpigford.com/projects">Inspired by Josh Pigford's list</a></p>
     </header>
     <div class="score">
