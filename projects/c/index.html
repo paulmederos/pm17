@@ -1,0 +1,815 @@
+---
+layout: default
+title: Times at bat
+permalink: /projects/c/
+sitemap: false
+robots: noindex
+description: "Every project I've started since high school, and what happened to each one."
+---
+<style>
+  @import url('https://rsms.me/inter/inter.css');
+  @import url('https://fonts.googleapis.com/css2?family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..800&display=swap');
+  /* The site's base styles size type in rem (62.5%) and give p, h, li, and a margins. Reset them inside this page. */
+  #tab :where(h1, h2, h3, h4, p, li, button, dl, dd, a, figure, table) { font-size: inherit; margin: 0; font-weight: inherit; color: inherit; }
+  #tab a:visited { color: var(--ink); }
+  body.dark #tab a, body.dark #tab a:visited { color: var(--ink); }
+  .Projects { padding: 0 0 80px; min-height: 100vh; }
+  @media only screen and (min-width: 64em) { .Projects { padding: 120px 0 100px; } }
+  @media only screen and (max-width: 63.99em) { .Projects { padding-top: 72px; } }
+  #tab { background: transparent; }
+
+
+  #tab, #tab * { box-sizing: border-box; }
+  #tab {
+    color-scheme: light;
+    --paper: light-dark(#fffcf3, #151515);
+    --ink: light-dark(#292725, #fffcf3);
+    --copy: light-dark(#666159, #d9d4c8);
+    --meta: light-dark(#4d4943, #d9d4c8);
+    --rule: light-dark(#d9d4c8, #4d4943);
+    --soft: light-dark(#f3efe2, #292725);
+    --moss: #7a8b5c;
+    --gutter: 24px;
+    margin: 0;
+    background: var(--paper);
+    color: var(--copy);
+    font: 350 17px/1.58 "Inter var", Inter, "SF Pro Text", Helvetica, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-wrap: anywhere;
+  }
+  body:not(.dark) #tab { color-scheme: light; }
+  body.dark #tab { color-scheme: dark; }
+  #tab h1, #tab h2, #tab h3, #tab p, #tab ol, #tab dl, #tab dd { margin: 0; }
+  #tab h1, #tab h2, #tab h3 { color: var(--ink); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; }
+  #tab h1 { font-size: 32px; }
+  #tab h2 { font-size: 24px; }
+  #tab h3 { font-size: 21px; }
+  #tab a { color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: #837e73; }
+  #tab a:hover, #tab a:focus-visible { text-decoration-color: currentColor; }
+  #tab :focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+  #tab .meta, #tab .started, #tab .credit, #tab .links {
+    font: 400 14px/1.55 Recursive, ui-monospace, "SF Mono", Menlo, monospace;
+    font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0;
+    color: var(--meta);
+  }
+  #tab .intro { max-width: 612px; margin-bottom: 56px; }
+  #tab .intro p { margin-top: 20px; text-wrap: pretty; }
+  #tab .colophon { margin-top: 48px; }
+  #tab .links { display: flex; gap: 6.4px 17.6px; flex-wrap: wrap; margin-top: 13.6px; }
+  #tab .figure { display: block; margin-top: 5.6px; }
+  #tab .project { break-inside: avoid; }
+  #tab .project-name { color: var(--ink); font-weight: 500; }
+  #tab .pitch { text-wrap: pretty; }
+  @media (min-width: 48em) {
+    #tab { --gutter: 48px; }
+    #tab .intro { font-size: 18px; }
+  }
+  @media (min-width: 64em) {
+  }
+  @media print {
+    #tab { color-scheme: light !important; }
+  }
+
+  /* Shared values keep the comparison cheap to tune. */ #tab { --cell: 12px; --cell-gap: 3px; --row-space: 24px; }
+  #tab main { min-width: 0; }
+  #tab .intro { margin-bottom: 40px; }
+  #tab .score { margin-bottom: 56px; }
+  #tab .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin-bottom: 32px; }
+  #tab .stats > div { display: flex; flex-direction: column-reverse; justify-content: end; }
+  #tab dt { font-size: 13px; line-height: 1.45; color: var(--meta); }
+  #tab dd.meta { font: 450 28px/1.4 "Inter var", Inter, sans-serif; letter-spacing: -.045em; color: var(--ink); margin-bottom: 4.8px; white-space: nowrap; }
+  #tab .mark { width: 10px; height: 10px; display: inline-block; flex: 0 0 auto; border-radius: 2px; border: 1px solid #837e73; background: var(--paper); }
+  #tab .alive { --fill: light-dark(#3d78c6, #6fa4e8); }
+  #tab .dead { --fill: light-dark(#aaa497, #716d65); }
+  #tab .acquired { --fill: #f96abf; }
+  #tab .money { --fill: light-dark(#e0a526, #ffce6b); }
+  #tab .purpose { --fill: light-dark(#5f9a4a, #8cc477); }
+  #tab :is(.alive, #tab .dead, #tab .acquired, #tab .money, #tab .purpose) .mark { background: var(--fill); border-color: var(--fill); }
+  /* Tag colors come after alive and dead, so in the graph a tag outranks them. */ #tab dd .mark { margin-left: 8px; vertical-align: .15em; }
+  #tab .graph-caption, #tab .year-labels, #tab .list-note { font-size: 13px; color: var(--meta); }
+  #tab .graph { margin: 0; container-type: inline-size; }
+  /* Keep squares dense, but cap sparse views before they turn into large tiles. */ #tab .graph-plot { --cell: min(40px, calc((100cqw - (var(--columns) - 1) * var(--cell-gap)) / var(--columns))); width: max-content; max-width: 100%; }
+  #tab .year-labels { display: grid; grid-template-columns: repeat(var(--columns), var(--cell)); gap: var(--cell-gap); height: 25.6px; font-variant-numeric: tabular-nums; font-size: 11px; line-height: 1; }
+  #tab .year-labels span { white-space: nowrap; overflow-wrap: normal; }
+  #tab .year-labels span:last-child { justify-self: end; }
+  #tab .marks { display: grid; grid-template-rows: repeat(var(--rows), var(--cell)); grid-template-columns: repeat(var(--columns), var(--cell)); grid-auto-flow: column; gap: var(--cell-gap); }
+  #tab .cell { display: block; width: var(--cell); height: var(--cell); border-radius: 2px; position: relative; }
+  #tab .cell .mark { display: block; width: 100%; height: 100%; }
+  #tab .cell:hover, #tab .cell:focus-visible { z-index: 1; outline: 2px solid var(--ink); outline-offset: 2px; }
+  #tab .cell.empty { background: light-dark(#f3f0e8, #20201e); }
+  #tab .graph-caption { margin-top: 16px; max-width: 608px; }
+  #tab .list-note { padding-bottom: 13.6px; }
+  #tab .project-table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 16px; line-height: 1.6; }
+  #tab .project-table col:nth-child(1) { width: 22%; }
+  #tab .project-table col:nth-child(2) { width: 9%; }
+  #tab .project-table col:nth-child(3) { width: 30%; }
+  #tab .project-table col:nth-child(4) { width: 39%; }
+  #tab .project-table thead th { font-size: 13px; font-weight: 400; color: var(--meta); padding: 0 28px 14.4px 0; text-align: left; border-bottom: 1px solid var(--rule); }
+  #tab .project-table tbody th, #tab .project-table tbody td { vertical-align: top; padding: var(--row-space) 28px var(--row-space) 0; border-bottom: 1px solid var(--rule); text-align: left; font-weight: inherit; }
+  #tab .project-table tr > :last-child { padding-right: 0; }
+  #tab .project-name { font-size: 16px; line-height: 1.6; letter-spacing: -.015em; font-weight: 500; }
+  #tab .started { font: inherit; font-variant-numeric: tabular-nums; color: var(--meta); }
+  #tab .status { display: flex; gap: 9.6px; }
+  #tab .status > .mark { margin-top: 7.68px; }
+  #tab .outcome-line { display: block; text-wrap: pretty; }
+  #tab .tags { list-style: none; padding: 0 0 0 19.6px; margin: 8.8px 0 0; display: flex; flex-wrap: wrap; gap: 6.4px; }
+  #tab .tag { display: inline-flex; align-items: center; gap: 6.4px; padding: 1.6px 8px; border: 1px solid var(--rule); border-radius: 999px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+  #tab .tag .mark { width: 8px; height: 8px; border-radius: 50%; }
+  #tab .aside { margin-top: 13.6px; text-wrap: pretty; }
+  #tab .links { margin-top: 12px; font: inherit; font-size: 14px; }
+  #tab .project { scroll-margin-top: 32px; }
+  #tab .project:target { background: var(--soft); }
+  #tab .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  @media (max-width: 75em) {
+    #tab .stats { gap: 16px; }
+    #tab .project-table tbody th, #tab .project-table tbody td, #tab .project-table thead th { padding-right: 20px; }
+    #tab .project-table tr > :last-child { padding-right: 0; }
+  }
+  @media (max-width: 58em) {
+    #tab .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+    #tab .project-table, #tab .project-table tbody { display: block; }
+    #tab .project-table colgroup { display: none; }
+    #tab .project-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #tab .project-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding-block: var(--row-space); border-top: 1px solid var(--rule); }
+    #tab .project-table tbody th, #tab .project-table tbody td { display: block; min-width: 0; width: auto; border: 0; padding: 0; }
+    #tab .project-table tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+    #tab .project-table .year-cell { white-space: nowrap; }
+    #tab .project-table .description, #tab .project-table .result { grid-column: 1 / -1; margin-top: 12px; }
+    #tab .project-name { font-size: 16px; }
+    #tab .list-note { padding-bottom: 0; }
+  }
+  @media (max-width: 30em) {
+    #tab { --gutter: 24px; }
+    #tab .score { margin-bottom: 32px; }
+  }
+  @media print {
+    #tab .project-table { font-size: 10pt; }
+  }
+  #tab .eyebrow { display: flex; flex-wrap: wrap; gap: 4px 14.4px; margin-bottom: 5.6px; font: 500 12px/1.6 Recursive, ui-monospace, monospace; font-variation-settings: "MONO" 1, "CASL" .4; text-transform: uppercase; letter-spacing: .06em; }
+  #tab .state-word.alive { color: light-dark(#2f63a8, #8bb7ef); }
+  #tab .state-word.dead { color: var(--meta); }
+  #tab .tag-word { display: inline-flex; align-items: center; gap: 5.6px; color: var(--ink); }
+  #tab .tag-word .mark { width: 8px; height: 8px; border-radius: 50%; }
+  #tab .variant-switch { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 4.8px; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.12); width: max-content; white-space: nowrap; overflow-wrap: normal; }
+  #tab .variant-switch span { color: var(--meta); padding: 0 8px 0 9.6px; }
+  #tab .variant-switch a { color: var(--ink); text-decoration: none; padding: 5.6px 12.8px; border-radius: 999px; }
+  #tab .variant-switch a[aria-current] { background: var(--ink); color: var(--paper); }
+  </style>
+<section class="Projects">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-xs-12 col-md-2">
+        {% include side_navigation.html %}
+      </div>
+      <div class="col-xs-12 col-md-10" id="tab">
+        <main>
+<nav class="variant-switch" aria-label="Layout options"><span>Layout</span><a href="/projects/a/" title="Status column">A</a><a href="/projects/b/" title="Dot by name">B</a><a href="/projects/c/" aria-current="page" title="Label above">C</a><a href="/projects/" title="Current">Now</a></nav>
+    <header class="intro">
+      <h1>Times at bat</h1>
+      <p>I've started a lot of things since high school era ~2002. Most didn't work out, a few did, and some are still growing.</p>
+      <p>Looking back, most of these stopped for the same few reasons: 1) I built before I checked, making something nice and then looking for people who needed it; 2) I took too long to sell, even after I got better at talking to customers first; 3) I bailed in the messy middle once a few reached their first hundred customers and payments, because I keep good doors open (mission-aligned work, good pay, and my autonomy) and leaving was easier than persisting; and 4) I used the wrong filter, requiring every idea to be software, high margin, bootstrappable without VC or fundraising, and small enough to run alone. These filters cut a ton of concepts from my focus. I'm not positive that was a good thing long term, but it felt right back then, so no regrets.</p>
+      <p>Most importantly, I've had a heck of a fun ride, with tons of great stories to share, and plenty of successes in my book. I hope this inspires future generations of founders to take more swings and bet on themselves. Keep making.</p>
+    </header>
+    <div class="score">
+      <dl class="stats">
+        <div class="total">
+          <dt>At bats</dt>
+          <dd class="meta">81</dd>
+        </div>
+        <div class="alive">
+          <dt>Alive</dt>
+          <dd class="meta">17<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+        <div class="dead">
+          <dt>Dead</dt>
+          <dd class="meta">64<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+        <div class="acquired">
+          <dt>Acquired</dt>
+          <dd class="meta">3<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+        <div class="money">
+          <dt>Made good money</dt>
+          <dd class="meta">4<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+        <div class="purpose">
+          <dt>Purpose</dt>
+          <dd class="meta">5<span class="mark" aria-hidden="true"></span></dd>
+        </div>
+      </dl>
+      
+      <figure class="graph" aria-label="Projects by start year">
+        <div class="graph-plot" style="--columns: 26; --rows: 7">
+          <div class="year-labels" aria-hidden="true"><span style="grid-column: 1">2026</span><span style="grid-column: 6">2022</span><span style="grid-column: 11">2018</span><span style="grid-column: 16">2014</span><span style="grid-column: 20">2010</span><span style="grid-column: 26">2004</span></div>
+          <div class="marks" role="group" aria-label="Projects, newest first" aria-describedby="graph-keyboard">
+            <a class="cell alive" href="#project-80" tabindex="0" aria-label="Startup GTM builds, 2026. Alive" title="Startup GTM builds, 2026. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-8" tabindex="-1" aria-label="Family Assistant, 2026. Alive" title="Family Assistant, 2026. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-81" tabindex="-1" aria-label="&lt;a href=&quot;https://enchant.co/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Enchant Studio&lt;/a&gt;, 2026. Alive" title="&lt;a href=&quot;https://enchant.co/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Enchant Studio&lt;/a&gt;, 2026. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-6" tabindex="-1" aria-label="Tayori, 2026. Dead" title="Tayori, 2026. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-5" tabindex="-1" aria-label="Totonou, 2026. Alive" title="Totonou, 2026. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-4" tabindex="-1" aria-label="&lt;a href=&quot;https://lodestone.paulmederos.com/&quot;&gt;Lodestone&lt;/a&gt;, 2026. Alive" title="&lt;a href=&quot;https://lodestone.paulmederos.com/&quot;&gt;Lodestone&lt;/a&gt;, 2026. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-3" tabindex="-1" aria-label="Habica, 2026. Dead" title="Habica, 2026. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-2" tabindex="-1" aria-label="&lt;a href=&quot;https://www.kasanelife.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Kasane&lt;/a&gt;, 2026. Alive" title="&lt;a href=&quot;https://www.kasanelife.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Kasane&lt;/a&gt;, 2026. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-1" tabindex="-1" aria-label="&lt;a href=&quot;https://colorcafe.coplayclub.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Color Cafe&lt;/a&gt;, 2026. Alive" title="&lt;a href=&quot;https://colorcafe.coplayclub.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Color Cafe&lt;/a&gt;, 2026. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-79" tabindex="-1" aria-label="Hanar, 2026. Dead" title="Hanar, 2026. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-9" tabindex="-1" aria-label="Commercial facility services BD automations, 2026. Alive" title="Commercial facility services BD automations, 2026. Alive"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-12" tabindex="-1" aria-label="Car Buying AI Companion, 2025. Dead" title="Car Buying AI Companion, 2025. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-10" tabindex="-1" aria-label="&lt;a href=&quot;https://www.coplayclub.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Coplay Club&lt;/a&gt;, 2025. Alive" title="&lt;a href=&quot;https://www.coplayclub.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Coplay Club&lt;/a&gt;, 2025. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-78" tabindex="-1" aria-label="ContactConnect, 2025. Dead" title="ContactConnect, 2025. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-84" tabindex="-1" aria-label="Hematica: elder care, 2025. Dead" title="Hematica: elder care, 2025. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-83" tabindex="-1" aria-label="Hematica: family health hub, 2025. Dead" title="Hematica: family health hub, 2025. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-82" tabindex="-1" aria-label="Hematica: women&#x27;s health, 2025. Dead" title="Hematica: women&#x27;s health, 2025. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-14" tabindex="-1" aria-label="Case Study Marketplace, 2024. Dead" title="Case Study Marketplace, 2024. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-13" tabindex="-1" aria-label="Biomarkers, 2024. Dead" title="Biomarkers, 2024. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-77" tabindex="-1" aria-label="Jiyu, 2023. Dead" title="Jiyu, 2023. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-76" tabindex="-1" aria-label="Sauna Sessions Tracker, 2022. Dead" title="Sauna Sessions Tracker, 2022. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-24" tabindex="-1" aria-label="Birthday reminders / gifting assistant, 2021. Dead" title="Birthday reminders / gifting assistant, 2021. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-23" tabindex="-1" aria-label="Doctor Match, 2021. Dead" title="Doctor Match, 2021. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-22" tabindex="-1" aria-label="Local DTC Returns Marketplace, 2021. Dead" title="Local DTC Returns Marketplace, 2021. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-21" tabindex="-1" aria-label="Wellness Membership, 2021. Dead" title="Wellness Membership, 2021. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-20" tabindex="-1" aria-label="Path 3.0, 2021. Dead" title="Path 3.0, 2021. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-19" tabindex="-1" aria-label="Super Simple Minecraft Hosting, 2021. Dead" title="Super Simple Minecraft Hosting, 2021. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-18" tabindex="-1" aria-label="Font Pairing ML, 2021. Dead" title="Font Pairing ML, 2021. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-17" tabindex="-1" aria-label="Intentional Espresso, 2021. Dead" title="Intentional Espresso, 2021. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-15" tabindex="-1" aria-label="Health &amp; wellness media co, 2021. Alive" title="Health &amp; wellness media co, 2021. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-75" tabindex="-1" aria-label="Thoughtpile, 2021. Dead" title="Thoughtpile, 2021. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-25" tabindex="-1" aria-label="Angel investments, 2021. Alive" title="Angel investments, 2021. Alive"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-28" tabindex="-1" aria-label="COVID Retail → eCom DTC Guide, 2020. Dead" title="COVID Retail → eCom DTC Guide, 2020. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell alive" href="#project-27" tabindex="-1" aria-label="Adaptogenic herb DTC, 2020. Alive" title="Adaptogenic herb DTC, 2020. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-26" tabindex="-1" aria-label="&lt;a href=&quot;https://artifacts.enchant.co/business/florens-case-study/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Florens Sauna&lt;/a&gt;, 2020. Dead" title="&lt;a href=&quot;https://artifacts.enchant.co/business/florens-case-study/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Florens Sauna&lt;/a&gt;, 2020. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-73" tabindex="-1" aria-label="GifiMe, 2020. Dead" title="GifiMe, 2020. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-74" tabindex="-1" aria-label="Florens Journal, 2020. Dead" title="Florens Journal, 2020. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-30" tabindex="-1" aria-label="Hikari, 2019. Dead" title="Hikari, 2019. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-29" tabindex="-1" aria-label="&lt;a href=&quot;https://artifacts.enchant.co/business/florens-case-study/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Florens Bathhouse&lt;/a&gt;, 2019. Dead" title="&lt;a href=&quot;https://artifacts.enchant.co/business/florens-case-study/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Florens Bathhouse&lt;/a&gt;, 2019. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-43" tabindex="-1" aria-label="Remote Product Playbook, 2018. Dead" title="Remote Product Playbook, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-42" tabindex="-1" aria-label="Good Coffee Club, 2018. Dead" title="Good Coffee Club, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-41" tabindex="-1" aria-label="Personal finance planning, 2018. Dead" title="Personal finance planning, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-40" tabindex="-1" aria-label="Mental-Health-as-a-Service, 2018. Dead" title="Mental-Health-as-a-Service, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead acquired" href="#project-39" tabindex="-1" aria-label="WeElevateOthers, 2018. Dead. Acquired" title="WeElevateOthers, 2018. Dead. Acquired"><span class="mark" aria-hidden="true"></span></a><a class="cell dead money" href="#project-38" tabindex="-1" aria-label="Enchant, 2018. Dead. Made good money" title="Enchant, 2018. Dead. Made good money"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-37" tabindex="-1" aria-label="Pinchy, 2018. Dead" title="Pinchy, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell alive purpose" href="#project-36" tabindex="-1" aria-label="Victory Camp, 2018. Alive. Purpose" title="Victory Camp, 2018. Alive. Purpose"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-35" tabindex="-1" aria-label="Intention Bands, 2018. Dead" title="Intention Bands, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-34" tabindex="-1" aria-label="Harness, 2018. Dead" title="Harness, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-33" tabindex="-1" aria-label="&lt;a href=&quot;/koso-retro&quot;&gt;Koso&lt;/a&gt;, 2018. Dead" title="&lt;a href=&quot;/koso-retro&quot;&gt;Koso&lt;/a&gt;, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-32" tabindex="-1" aria-label="Violet Stack, 2018. Dead" title="Violet Stack, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-31" tabindex="-1" aria-label="Circle of Mana, 2018. Dead" title="Circle of Mana, 2018. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-47" tabindex="-1" aria-label="Service Depot, 2017. Dead" title="Service Depot, 2017. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-46" tabindex="-1" aria-label="Seishin, 2017. Dead" title="Seishin, 2017. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-45" tabindex="-1" aria-label="Make an app (Figma/React), 2017. Dead" title="Make an app (Figma/React), 2017. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-44" tabindex="-1" aria-label="Spirit Springs, 2017. Dead" title="Spirit Springs, 2017. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-48" tabindex="-1" aria-label="Mina, 2016. Dead" title="Mina, 2016. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead purpose" href="#project-52" tabindex="-1" aria-label="Designers Hearth, 2015. Dead. Purpose" title="Designers Hearth, 2015. Dead. Purpose"><span class="mark" aria-hidden="true"></span></a><a class="cell dead purpose" href="#project-51" tabindex="-1" aria-label="Culture Camp DC, 2015. Dead. Purpose" title="Culture Camp DC, 2015. Dead. Purpose"><span class="mark" aria-hidden="true"></span></a><a class="cell alive money" href="#project-50" tabindex="-1" aria-label="Crafting UX Portfolio, 2015. Alive. Made good money" title="Crafting UX Portfolio, 2015. Alive. Made good money"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-49" tabindex="-1" aria-label="Hiring UX Designers, 2015. Dead" title="Hiring UX Designers, 2015. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-72" tabindex="-1" aria-label="Mockup Perspective, 2014. Dead" title="Mockup Perspective, 2014. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell alive money" href="#project-54" tabindex="-1" aria-label="&lt;a href=&quot;https://www.territoryfoods.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Territory Foods / Power Supply&lt;/a&gt;, 2013. Alive. Made good money" title="&lt;a href=&quot;https://www.territoryfoods.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Territory Foods / Power Supply&lt;/a&gt;, 2013. Alive. Made good money"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-53" tabindex="-1" aria-label="Chef Club, 2013. Dead" title="Chef Club, 2013. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-85" tabindex="-1" aria-label="Hitch-A-Trip, 2012. Dead" title="Hitch-A-Trip, 2012. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead purpose" href="#project-58" tabindex="-1" aria-label="Design Alexandria, 2012. Dead. Purpose" title="Design Alexandria, 2012. Dead. Purpose"><span class="mark" aria-hidden="true"></span></a><a class="cell dead acquired" href="#project-57" tabindex="-1" aria-label="Kale, 2012. Dead. Acquired" title="Kale, 2012. Dead. Acquired"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-56" tabindex="-1" aria-label="PhotObama, 2012. Dead" title="PhotObama, 2012. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-71" tabindex="-1" aria-label="Scrappy Academy, 2012. Dead" title="Scrappy Academy, 2012. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-63" tabindex="-1" aria-label="Fantastic Trainer, 2011. Dead" title="Fantastic Trainer, 2011. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-62" tabindex="-1" aria-label="Cor, 2011. Dead" title="Cor, 2011. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-61" tabindex="-1" aria-label="iFreerun, 2011. Dead" title="iFreerun, 2011. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead acquired" href="#project-60" tabindex="-1" aria-label="CleanTask, 2011. Dead. Acquired" title="CleanTask, 2011. Dead. Acquired"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-59" tabindex="-1" aria-label="Darker Side Chocolates, 2011. Dead" title="Darker Side Chocolates, 2011. Dead"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-70" tabindex="-1" aria-label="Event Notation, 2011. Dead" title="Event Notation, 2011. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><a class="cell dead money" href="#project-65" tabindex="-1" aria-label="Prime Enterprise, 2010. Dead. Made good money" title="Prime Enterprise, 2010. Dead. Made good money"><span class="mark" aria-hidden="true"></span></a><a class="cell dead" href="#project-64" tabindex="-1" aria-label="Blocklist, 2010. Dead" title="Blocklist, 2010. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-67" tabindex="-1" aria-label="Leetzone, 2008. Dead" title="Leetzone, 2008. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell alive" href="#project-69" tabindex="-1" aria-label="&lt;a href=&quot;https://americanparkour.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;American Parkour&lt;/a&gt;, 2006. Alive" title="&lt;a href=&quot;https://americanparkour.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;American Parkour&lt;/a&gt;, 2006. Alive"><span class="mark" aria-hidden="true"></span></a><a class="cell alive purpose" href="#project-68" tabindex="-1" aria-label="Virginia Tech Parkour, 2006. Alive. Purpose" title="Virginia Tech Parkour, 2006. Alive. Purpose"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><a class="cell dead" href="#project-86" tabindex="-1" aria-label="Counter-Strike forum banners, 2004. Dead" title="Counter-Strike forum banners, 2004. Dead"><span class="mark" aria-hidden="true"></span></a><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span>
+          </div>
+        </div>
+        <figcaption class="graph-caption" id="graph-caption">Seven rows per year. Busy years continue in the next column. Faint squares are unused spaces.</figcaption>
+      </figure>
+      <p class="sr-only" id="graph-keyboard">Use the arrow keys to explore projects. Press Enter to go to a project's row. Blank squares are unused spaces.</p>
+      <noscript><p class="graph-caption">The graph needs JavaScript. All projects are listed below.</p></noscript>
+    </div>
+    <p class="list-note">Newest first</p>
+    <table class="project-table" role="table" aria-label="Project history, newest first">
+      <colgroup><col><col><col><col></colgroup>
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Project</th><th scope="col" role="columnheader">Started</th><th scope="col" role="columnheader">Description</th><th scope="col" role="columnheader">What happened</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr class="project alive" id="project-80" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Startup GTM builds</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">Go-to-market plans and working prototypes we build for startup founders</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Startup GTM builds">We started making them as gifts for founders we met. Now other startups are asking for them.</span></td>
+        </tr>
+        <tr class="project alive" id="project-8" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Family Assistant</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">Guide and membership for parents bringing an AI agent into family life</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Family Assistant">Still pre-launch.</span></td>
+        </tr>
+        <tr class="project alive" id="project-81" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="https://enchant.co/" target="_blank" rel="noopener">Enchant Studio</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">Product studio for consumer health brands</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Enchant Studio">Brittany and I relaunched the studio to help consumer health brands get to market and grow.</span></td>
+        </tr>
+        <tr class="project dead" id="project-6" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Tayori</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">My own iPhone email client for Gmail and iCloud</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Tayori">I built it to read my own Gmail and iCloud mail, and used it daily for a while.</span></td>
+        </tr>
+        <tr class="project alive" id="project-5" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Totonou</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">iPhone and Apple Watch remote for HUUM saunas</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Totonou">We use it to run our sauna from our phones and watches.</span></td>
+        </tr>
+        <tr class="project alive" id="project-4" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="https://lodestone.paulmederos.com/">Lodestone</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">No-menu tuner for guitar, ukulele, and bass</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Lodestone">It's on the App Store for $0.99.</span></td>
+        </tr>
+        <tr class="project dead" id="project-3" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Habica</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">Daily-habits prototype</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Habica">Folded into Kasane, where daily habits became part of the family health journal.</span></td>
+        </tr>
+        <tr class="project alive" id="project-2" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="https://www.kasanelife.com/" target="_blank" rel="noopener">Kasane</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">The health journal for your family</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Kasane">Grew out of every version before it: the biomarker playground, three Hematica pivots, and the Habica habits prototype.</span></td>
+        </tr>
+        <tr class="project alive" id="project-1" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="https://colorcafe.coplayclub.com/" target="_blank" rel="noopener">Color Cafe</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">Color by number app for kids that turns photos into pixel art</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Color Cafe">I designed it with my kids. It's been on the App Store since November 2026.</span></td>
+        </tr>
+        <tr class="project dead" id="project-79" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Hanar</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">Plex library helper for Coplay parents</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Hanar">Meant as a tool Coplay parents could use to manage their Plex libraries. It never made it past my own prototype.</span></td>
+        </tr>
+        <tr class="project alive" id="project-9" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Commercial facility services BD automations</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2026</span></td>
+          <td class="description" role="cell"><p class="pitch">Weekly email surfacing government contract opportunities</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Commercial facility services BD automations"></span></td>
+        </tr>
+        <tr class="project dead" id="project-12" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Car Buying AI Companion</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2025</span></td>
+          <td class="description" role="cell"><p class="pitch">AI car-shopping companion tuned to a family's needs, budget, and location</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Car Buying AI Companion">A pitch to get my dad excited about something new. It didn't go past a proof of concept for him and my brother.</span></td>
+        </tr>
+        <tr class="project alive" id="project-10" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="https://www.coplayclub.com/" target="_blank" rel="noopener">Coplay Club</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2025</span></td>
+          <td class="description" role="cell"><p class="pitch">Turn video games into a force for good in your kids' lives</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Coplay Club">Our first nine members were friends, then a few strangers joined, then we tried paid ads. Now it's a paid membership with a parent Discord, plus a few products like the Minecraft Safe Creator List, IRL games, and a Roblox launcher.</span></td>
+        </tr>
+        <tr class="project dead" id="project-78" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">ContactConnect</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2025</span></td>
+          <td class="description" role="cell"><p class="pitch">Daily nudges to reconnect with people you already know</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="ContactConnect">Brittany's idea. We had a working prototype in two days, then other priorities won out.</span></td>
+        </tr>
+        <tr class="project dead" id="project-84" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Hematica: elder care</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2025</span></td>
+          <td class="description" role="cell"><p class="pitch">Helping families manage an aging parent&#x27;s health</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Hematica: elder care">The space was crowded, and the work felt like an obligation instead of a mission. I set it aside, then came back for daily habits.</span></td>
+        </tr>
+        <tr class="project dead" id="project-83" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Hematica: family health hub</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2025</span></td>
+          <td class="description" role="cell"><p class="pitch">One secure place for a family&#x27;s health data, with on-device AI</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Hematica: family health hub">Apple's on-device model couldn't write useful plans yet, and a secure data hub felt like a feature with no daily use.</span></td>
+        </tr>
+        <tr class="project dead" id="project-82" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Hematica: women&#x27;s health</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2025</span></td>
+          <td class="description" role="cell"><p class="pitch">Data-backed Focus Plans to help women advocate for themselves with their doctors</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Hematica: women&#x27;s health">My own Focus Plan helped bring my ApoB from about 120 to 98, and the women we talked to wanted that kind of help too. But I didn't feel authentic building for a group I'm not part of. Lesson: build for what you are.</span></td>
+        </tr>
+        <tr class="project dead" id="project-14" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Case Study Marketplace</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2024</span></td>
+          <td class="description" role="cell"><p class="pitch">Help entrepreneurs turn firsthand experience into case studies they can publish or sell</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Case Study Marketplace">We wanted it to compete with MBA programs and did a bunch of designs, but never shipped it. I still think it's a good idea.</span></td>
+        </tr>
+        <tr class="project dead" id="project-13" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Biomarkers</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2024</span></td>
+          <td class="description" role="cell"><p class="pitch">Track your lab results and biomarkers over time</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Biomarkers">A personal experiment feeding my own labs to AI models. It turned into Hematica.</span></td>
+        </tr>
+        <tr class="project dead" id="project-77" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Jiyu</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2023</span></td>
+          <td class="description" role="cell"><p class="pitch">Parkour map for finding spots, gyms, and local players</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Jiyu">I'd wanted to build a parkour map for years, and this prototype was the closest I got. I never found a clear business model.</span></td>
+        </tr>
+        <tr class="project dead" id="project-76" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Sauna Sessions Tracker</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2022</span></td>
+          <td class="description" role="cell"><p class="pitch">Track sauna sessions to optimize health</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Sauna Sessions Tracker">A raw prototype that grew into the Florens companion app.</span></td>
+        </tr>
+        <tr class="project dead" id="project-24" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Birthday reminders / gifting assistant</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Birthday reminders that lead to a gift</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Birthday reminders / gifting assistant">Brittany and I prototyped it. It was fine, but I wouldn't pay for it without the next step, like buying the gift or sending a handwritten note, and that's a logistics business.</span></td>
+        </tr>
+        <tr class="project dead" id="project-23" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Doctor Match</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Find and book doctors by insurance and reviews</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Doctor Match">I loved this one, and the right doctor still makes a huge difference in care. But I didn't know the healthcare business, and I never checked whether anyone would pay, so it stayed a sketch.</span></td>
+        </tr>
+        <tr class="project dead" id="project-22" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Local DTC Returns Marketplace</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Resell returned DTC products locally</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Local DTC Returns Marketplace">Friends at Optoro and ThredUp showed me how returns work behind the scenes, and I was advising DTC brands during the boom. The logistics looked painful, so I didn't pursue it.</span></td>
+        </tr>
+        <tr class="project dead" id="project-21" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Wellness Membership</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Costco-style membership for wellness goods</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Wellness Membership">Inspired by Thrive Market, with everything from supplements to concierge medicine to lab testing. It stayed a concept.</span></td>
+        </tr>
+        <tr class="project dead" id="project-20" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Path 3.0</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Private life updates for a circle of about 50 people</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Path 3.0">I prototyped it, but I couldn't see how I'd get it to people, so it never became a business.</span></td>
+        </tr>
+        <tr class="project dead" id="project-19" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Super Simple Minecraft Hosting</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Opinionated Minecraft hosting for $15 a month</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Super Simple Minecraft Hosting">We had a few customers, then realized the market was saturated. We couldn't match anyone on price or marketing spend, and we had no clear edge.</span></td>
+        </tr>
+        <tr class="project dead" id="project-18" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Font Pairing ML</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">ML font pairing as a plugin for design tools</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Font Pairing ML">It was going to help design agencies with brand work, but only a few people on Twitter showed interest.</span></td>
+        </tr>
+        <tr class="project dead" id="project-17" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Intentional Espresso</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Espresso course built on a barista friend's expertise</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Intentional Espresso">I wanted to help a friend grow his coffee business, but he wanted to take his time, and I respected that. Brittany and I ran the numbers on a cafe of our own: thin margins, lots of luck, and lots of capital. We shelved it for now.</span></td>
+        </tr>
+        <tr class="project alive" id="project-15" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Health &amp; wellness media co</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Media company covering health &amp; wellness</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Health &amp; wellness media co"></span></td>
+        </tr>
+        <tr class="project dead" id="project-75" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Thoughtpile</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Notepad with an infinite canvas and live multiplayer</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Thoughtpile">I got as far as sign-in and an empty dashboard.</span></td>
+        </tr>
+        <tr class="project alive" id="project-25" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Angel investments</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2021</span></td>
+          <td class="description" role="cell"><p class="pitch">Small checks into startups and venture funds</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Angel investments">Brittany and I are LPs in two small venture funds, plus one direct check. On paper the funds are worth about 1.8x everything we put in (about 2.7x on the money that reached companies), and about 18% has already come back as cash.</span></td>
+        </tr>
+        <tr class="project dead" id="project-28" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">COVID Retail → eCom DTC Guide</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2020</span></td>
+          <td class="description" role="cell"><p class="pitch">Guide for retail shops launching direct-to-consumer ecommerce during COVID</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="COVID Retail → eCom DTC Guide">I started writing it, but it was a lot more work than I expected, and I didn't get far.</span></td>
+        </tr>
+        <tr class="project alive" id="project-27" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Adaptogenic herb DTC</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2020</span></td>
+          <td class="description" role="cell"><p class="pitch">Direct-to-consumer brand for adaptogenic herbs</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="Adaptogenic herb DTC"></span></td>
+        </tr>
+        <tr class="project dead" id="project-26" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="https://artifacts.enchant.co/business/florens-case-study/" target="_blank" rel="noopener">Florens Sauna</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2020</span></td>
+          <td class="description" role="cell"><p class="pitch">At-home space to recharge body, mind, spirit.</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Florens Sauna">About 680 people joined the waitlist. After three years of prototypes I wound it down in 2023, and now I advise founders building home saunas.</span></td>
+        </tr>
+        <tr class="project dead" id="project-73" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">GifiMe</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2020</span></td>
+          <td class="description" role="cell"><p class="pitch">Anime reaction GIFs, in the spirit of Tenor</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="GifiMe">Brittany and I really wanted to build it, but the tech felt overwhelming at the time.</span></td>
+        </tr>
+        <tr class="project dead" id="project-74" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Florens Journal</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2020</span></td>
+          <td class="description" role="cell"><p class="pitch">Wellness tracking and personalized content for new healthy rituals</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Florens Journal">Another turn of the food and symptom journal that began with Kale and Koso, and eventually became Kasane.</span></td>
+        </tr>
+        <tr class="project dead" id="project-30" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Hikari</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2019</span></td>
+          <td class="description" role="cell"><p class="pitch">Curated, expert-reviewed answers to everyday wellbeing questions</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Hikari">We drafted four wellbeing handbooks, but the community never got going. We hadn't defined who it was for well enough.</span></td>
+        </tr>
+        <tr class="project dead" id="project-29" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="https://artifacts.enchant.co/business/florens-case-study/" target="_blank" rel="noopener">Florens Bathhouse</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2019</span></td>
+          <td class="description" role="cell"><p class="pitch">Space to unwind + recover.</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Florens Bathhouse">We were weeks from signing a lease when COVID hit. The idea moved home as Florens Sauna.</span></td>
+        </tr>
+        <tr class="project dead" id="project-43" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Remote Product Playbook</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Practical guidance for product teams working asynchronously</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Remote Product Playbook">It started as <a href="/remote-playbook">a post</a>. I brought it to a few teams I consulted for and offered a paid workshop and ebook, but none of them wanted to pay.</span></td>
+        </tr>
+        <tr class="project dead" id="project-42" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Good Coffee Club</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Curated guides from people with distinctive taste, starting with coffee</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Good Coffee Club">A bunch of coffee snobs wanted memberships, and a barista friend wanted to be a local curator. Discovery and keeping listings current were hard to build back then, and we couldn't get it all lined up. We still love the idea.</span></td>
+        </tr>
+        <tr class="project dead" id="project-41" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Personal finance planning</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Cash-flow scenario planning for big purchases like cars and homes</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Personal finance planning">I wrote it up in <a href="/2018-new-year-concepts">my 2018 concepts post</a> and taught the method to a few friends. It got some interest on Twitter, but not enough to build it out. Then my friend Mike Dick revealed Gather Money, which was very close to what I had in mind, so I became an early user and sent feedback often to him and Evan.</span></td>
+        </tr>
+        <tr class="project dead" id="project-40" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Mental-Health-as-a-Service</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Connect people who need support in online communities with mental-health professionals</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Mental-Health-as-a-Service">I pitched it to two founder friends. Once I dug in, I saw how much I didn't know about the regulation and operations of healthcare delivery, and I wasn't comfortable taking on that risk.</span></td>
+        </tr>
+        <tr class="project dead" id="project-39" data-tags="acquired" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">WeElevateOthers</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Job board for health + wellness companies</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span> <span class="tag-word acquired"><span class="mark" aria-hidden="true"></span>Acquired</span></p><span class="outcome-line" data-project="WeElevateOthers">Grew alongside Fitt and folded in as <a href="https://jobs.fitt.co/">Fitt Jobs</a> in 2021.</span></td>
+        </tr>
+        <tr class="project dead" id="project-38" data-tags="money" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Enchant</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Product studio for health + wellness biz</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span> <span class="tag-word money"><span class="mark" aria-hidden="true"></span>Made good money</span></p><span class="outcome-line" data-project="Enchant">By 2020 we'd launched 10 brands and products, and one client's monthly sales grew 64% while we worked with them.</span></td>
+        </tr>
+        <tr class="project dead" id="project-37" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Pinchy</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Your spice rack delivered. Subscription single-use spice packs.</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Pinchy">I prototyped a few spice packs and modeled the costs, then lost interest without a problem I cared about.</span></td>
+        </tr>
+        <tr class="project alive" id="project-36" data-tags="purpose" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Victory Camp</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Inclusive community for competitive gamers</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span> <span class="tag-word purpose"><span class="mark" aria-hidden="true"></span>Purpose</span></p><span class="outcome-line" data-project="Victory Camp">We've co-run it for eight years. It grew to about 150 gamers, and their charity streams have raised over $4,000 for AbleGamers, UNICEF, and the Trevor Project.</span></td>
+        </tr>
+        <tr class="project dead" id="project-35" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Intention Bands</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">TOMS for inspirational bracelets</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Intention Bands">We prototyped it, the growth plan didn't hold up, and we stopped.</span></td>
+        </tr>
+        <tr class="project dead" id="project-34" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Harness</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Help teams kickstart their principles/values</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Harness">Stayed a concept. I didn't find a business model worth chasing, and <a href="/2018-new-year-concepts">wrote it up</a> for anyone to run with.</span></td>
+        </tr>
+        <tr class="project dead" id="project-33" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="/koso-retro">Koso</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Food/Feels Journaling; Done-for-you programs; Nutrition challenge platform</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Koso">We tried four approaches in seven months. People said "this looks great!" but nobody bought, and we lost heart. <a href="/koso-retro">I wrote up what happened</a>.</span></td>
+        </tr>
+        <tr class="project dead" id="project-32" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Violet Stack</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Full service digital product agency</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Violet Stack">Closed after a month, once we knew we didn't want to run an agency.</span></td>
+        </tr>
+        <tr class="project dead" id="project-31" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Circle of Mana</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2018</span></td>
+          <td class="description" role="cell"><p class="pitch">Good for you chocolates</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Circle of Mana">We ran weekly drops for a year and reached about 100 customers, half of them regulars. It needed a partner I didn't have.</span></td>
+        </tr>
+        <tr class="project dead" id="project-47" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Service Depot</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2017</span></td>
+          <td class="description" role="cell"><p class="pitch">Home warranty subscription</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Service Depot">My dad's company. I helped him a lot, building the site, the web app, and the pitch deck.</span></td>
+        </tr>
+        <tr class="project dead" id="project-46" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Seishin</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2017</span></td>
+          <td class="description" role="cell"><p class="pitch">Spend a moment for yourself each day.</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Seishin">It went live in June 2017, and I forgot about it after that summer. It stayed on the App Store until Apple removed it in 2023.</span></td>
+        </tr>
+        <tr class="project dead" id="project-45" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Make an app (Figma/React)</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2017</span></td>
+          <td class="description" role="cell"><p class="pitch">eBook - design, build, and market an app super fast w/ modern tools</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Make an app (Figma/React)">I outlined it and started an audience, then Design+Code covered the topic, so I let it go.</span></td>
+        </tr>
+        <tr class="project dead" id="project-44" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Spirit Springs</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2017</span></td>
+          <td class="description" role="cell"><p class="pitch">The soulcycle of bathhouses</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Spirit Springs">I estimated startup costs at about $700K and parked it. The idea carried into Florens.</span></td>
+        </tr>
+        <tr class="project dead" id="project-48" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Mina</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2016</span></td>
+          <td class="description" role="cell"><p class="pitch">Schedule times to play video games w/ friends</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Mina">I built a prototype, then Discord shipped the features I wanted, so I stopped.</span></td>
+        </tr>
+        <tr class="project dead" id="project-52" data-tags="purpose" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Designers Hearth</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2015</span></td>
+          <td class="description" role="cell"><p class="pitch">Local design meetup group</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span> <span class="tag-word purpose"><span class="mark" aria-hidden="true"></span>Purpose</span></p><span class="outcome-line" data-project="Designers Hearth">Brittany and I started it after we moved to California. It grew past 700 members and 50 events, and helped more than 200 designers move into UX.</span></td>
+        </tr>
+        <tr class="project dead" id="project-51" data-tags="purpose" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Culture Camp DC</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2015</span></td>
+          <td class="description" role="cell"><p class="pitch">Unconference about great org culture</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span> <span class="tag-word purpose"><span class="mark" aria-hidden="true"></span>Purpose</span></p><span class="outcome-line" data-project="Culture Camp DC">I co-organized the one-day unconference with three friends in April 2015 and built its site.</span></td>
+        </tr>
+        <tr class="project alive" id="project-50" data-tags="money" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Crafting UX Portfolio</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2015</span></td>
+          <td class="description" role="cell"><p class="pitch">eBook - UX portfolio + interview/hiring guide</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span> <span class="tag-word money"><span class="mark" aria-hidden="true"></span>Made good money</span></p><span class="outcome-line" data-project="Crafting UX Portfolio">It hit #3 Product of the Day on Product Hunt and sold about $15K over the years.</span></td>
+        </tr>
+        <tr class="project dead" id="project-49" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Hiring UX Designers</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2015</span></td>
+          <td class="description" role="cell"><p class="pitch">eBook - How to hire UX designers</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Hiring UX Designers">Readers of the portfolio book asked for it. I outlined it but never wrote it.</span></td>
+        </tr>
+        <tr class="project dead" id="project-72" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Mockup Perspective</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2014</span></td>
+          <td class="description" role="cell"><p class="pitch">Design tool for pretty perspective mockups</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Mockup Perspective">I tried selling it to Sketch users.</span></td>
+        </tr>
+        <tr class="project alive" id="project-54" data-tags="money" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="https://www.territoryfoods.com/" target="_blank" rel="noopener">Territory Foods / Power Supply</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2013</span></td>
+          <td class="description" role="cell"><p class="pitch">Healthy, fully-prepared meal delivery, starting in DC. Case studies: <a href="/power-supply-menu">the first menu</a>, <a href="/power-supply-national-expansion">going national</a>, and <a href="/territory-brand-launch">the Territory launch</a>.</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span> <span class="tag-word money"><span class="mark" aria-hidden="true"></span>Made good money</span></p><span class="outcome-line" data-project="Territory Foods / Power Supply">I joined Power Supply as the first employee and helped take it national, and it rebranded as Territory Foods in 2017. It reached $36M ARR by the time I left, and a year later I came back to consult for six months and helped grow it to $48M.</span></td>
+        </tr>
+        <tr class="project dead" id="project-53" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Chef Club</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2013</span></td>
+          <td class="description" role="cell"><p class="pitch">Weekly Paleo recipes for community cooking</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Chef Club">We had a few dozen subscribers, then we both took jobs and shut it down because it took a lot of effort to run.</span></td>
+        </tr>
+        <tr class="project dead" id="project-85" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Hitch-A-Trip</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2012</span></td>
+          <td class="description" role="cell"><p class="pitch">Book a ride from a nearby driver with your phone</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Hitch-A-Trip">We won a local Startup Weekend with it, then lawyers talked us out of launching.</span></td>
+        </tr>
+        <tr class="project dead" id="project-58" data-tags="purpose" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Design Alexandria</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2012</span></td>
+          <td class="description" role="cell"><p class="pitch">Local designer community Brittany and I co-founded in Alexandria, VA</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span> <span class="tag-word purpose"><span class="mark" aria-hidden="true"></span>Purpose</span></p><span class="outcome-line" data-project="Design Alexandria">Brittany and I co-founded it and handed it to new organizers when we moved to California. It grew to hundreds of designers, and the questions we kept hearing there became <a href="/new-book-crafting-your-ux-portfolio">our book</a>.</span></td>
+        </tr>
+        <tr class="project dead" id="project-57" data-tags="acquired" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Kale</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2012</span></td>
+          <td class="description" role="cell"><p class="pitch">Group food journaling for CrossFit communities</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span> <span class="tag-word acquired"><span class="mark" aria-hidden="true"></span>Acquired</span></p><span class="outcome-line" data-project="Kale">Power Supply picked it up. Honestly, I mostly wanted to say it was bought. The real win was that Kale is how Patrick Smith found me and brought me in as Power Supply's founding engineer. It came back as Koso in 2018.</span></td>
+        </tr>
+        <tr class="project dead" id="project-56" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">PhotObama</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2012</span></td>
+          <td class="description" role="cell"><p class="pitch">Take photos with Obama stickers for 2012 election awareness</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="PhotObama">A fun project during the Obama campaign. It launched on the App Store, and we shut it down after the election.</span></td>
+        </tr>
+        <tr class="project dead" id="project-71" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Scrappy Academy</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2012</span></td>
+          <td class="description" role="cell"><p class="pitch">Coding school where I coached new developers</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Scrappy Academy">Some of the students who first learned to code with me are now staff+ engineers at GitHub, Netflix, and Shopify.</span></td>
+        </tr>
+        <tr class="project dead" id="project-63" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Fantastic Trainer</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2011</span></td>
+          <td class="description" role="cell"><p class="pitch">A personal training business I ran with my brother: getting him clients, building training programming, recruiting other trainers, and talking with gyms about partnerships</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Fantastic Trainer">My brother coached CrossFit for a season while we tested it.</span></td>
+        </tr>
+        <tr class="project dead" id="project-62" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Cor</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2011</span></td>
+          <td class="description" role="cell"><p class="pitch">Corporate movement challenges</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Cor">Our largest client, <a href="https://iuhealth.org/">IU Health</a>, enrolled more than 4,000 employees. The sales work was grueling, and I had to step away early.</span></td>
+        </tr>
+        <tr class="project dead" id="project-61" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">iFreerun</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2011</span></td>
+          <td class="description" role="cell"><p class="pitch">Hotspots map SaaS for parkour athletes</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="iFreerun">It ran for a year and mapped more than 100 spots. I couldn't make it pay.</span></td>
+        </tr>
+        <tr class="project dead" id="project-60" data-tags="acquired" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">CleanTask</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2011</span></td>
+          <td class="description" role="cell"><p class="pitch">Facilities management tool for commercial janitorial companies</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span> <span class="tag-word acquired"><span class="mark" aria-hidden="true"></span>Acquired</span></p><span class="outcome-line" data-project="CleanTask">I built it for one client, then sold it to a cleaning company for about $5K a month over 18 months.</span></td>
+        </tr>
+        <tr class="project dead" id="project-59" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Darker Side Chocolates</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2011</span></td>
+          <td class="description" role="cell"><p class="pitch">Healthy dark chocolate truffles for CrossFitters</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Darker Side Chocolates">It ended when my partner moved across the country.</span></td>
+        </tr>
+        <tr class="project dead" id="project-70" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Event Notation</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2011</span></td>
+          <td class="description" role="cell"><p class="pitch">Event-focused CRM for remembering the people I met at events</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Event Notation">I built it as my own CRM for all the events I ran and went to, hoping to take on 37signals' Highrise.</span></td>
+        </tr>
+        <tr class="project dead" id="project-65" data-tags="money" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Prime Enterprise</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2010</span></td>
+          <td class="description" role="cell"><p class="pitch">IT consulting, server → cloud migrations</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span> <span class="tag-word money"><span class="mark" aria-hidden="true"></span>Made good money</span></p><span class="outcome-line" data-project="Prime Enterprise">I handed my IT clients to two of my employees and helped them start their own business, so I could focus on Enchant.</span></td>
+        </tr>
+        <tr class="project dead" id="project-64" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Blocklist</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2010</span></td>
+          <td class="description" role="cell"><p class="pitch">Identify bad actors in service businesses with reputation management</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Blocklist">We couldn't get businesses to pay (Yelp did it better), so we open-sourced the code.</span></td>
+        </tr>
+        <tr class="project dead" id="project-67" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Leetzone</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2008</span></td>
+          <td class="description" role="cell"><p class="pitch">IT repair for college students</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Leetzone">It was my first real business. Its listing kept a 4.5-star rating and kept getting found for years after I closed it.</span></td>
+        </tr>
+        <tr class="project alive" id="project-69" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name"><a href="https://americanparkour.com/" target="_blank" rel="noopener">American Parkour</a></h2></th>
+          <td class="year-cell" role="cell"><span class="started">2006</span></td>
+          <td class="description" role="cell"><p class="pitch">Advancing the discipline of parkour</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span></p><span class="outcome-line" data-project="American Parkour">The community grew to include a parkour gym and a pro team. Mark Toorock still runs it, and its school program now reaches more than 25,000 DC students. Ask me about Ninja Warrior.</span></td>
+        </tr>
+        <tr class="project alive" id="project-68" data-tags="purpose" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Virginia Tech Parkour</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2006</span></td>
+          <td class="description" role="cell"><p class="pitch">The university parkour club I started at Virginia Tech</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word alive">Alive</span> <span class="tag-word purpose"><span class="mark" aria-hidden="true"></span>Purpose</span></p><span class="outcome-line" data-project="Virginia Tech Parkour">Still an official club at Virginia Tech today. It outlived my involvement.</span></td>
+        </tr>
+        <tr class="project dead" id="project-86" role="row" tabindex="-1">
+          <th class="name-cell" scope="row" role="rowheader"><h2 class="project-name">Counter-Strike forum banners</h2></th>
+          <td class="year-cell" role="cell"><span class="started">2004</span></td>
+          <td class="description" role="cell"><p class="pitch">Custom banners and signatures for Counter-Strike forum members</p></td>
+          <td class="result" role="cell"><p class="eyebrow"><span class="state-word dead">Dead</span></p><span class="outcome-line" data-project="Counter-Strike forum banners">I made them in high school with a pirated copy of Photoshop. People paid me online, a few hundred dollars all told, and I stopped when I moved into IT networking, consulting, and PC repair.</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <footer class="colophon">
+      <p class="credit"><a href="https://joshpigford.com/projects">Inspired by Josh Pigford's list</a></p>
+    </footer>
+  </main>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const rows = Array.from(document.querySelectorAll('tbody .project'));
+  const tagNames = { acquired: 'Acquired', money: 'Made good money', purpose: 'Purpose' };
+  const projects = rows.map(row => ({
+    id: row.id,
+    name: row.querySelector('.project-name').textContent,
+    year: Number(row.querySelector('.started').textContent),
+    status: row.classList.contains('alive') ? 'alive' : 'dead',
+    tags: (row.dataset.tags || '').split(' ').filter(Boolean),
+    get outcome() { return [this.status === 'alive' ? 'Alive' : 'Dead', ...this.tags.map(t => tagNames[t])].join('. '); }
+  }));
+  // Rows run newest first, so the graph starts at the newest year (top left).
+  const newestYear = Math.max(...projects.map(p => p.year));
+  const oldestYear = Math.min(...projects.map(p => p.year));
+  const plot = document.querySelector('.graph-plot');
+  const marks = document.querySelector('.marks');
+  const labels = document.querySelector('.year-labels');
+  const rowCount = 7;
+
+  // Year blocks: seven rows per year, newest year at top left. Busy years continue in the next column.
+  function render() {
+    const slots = [];
+    const yearStarts = [];
+    for (let year = newestYear; year >= oldestYear; year--) {
+      const group = projects.filter(project => project.year === year);
+      yearStarts.push([year, slots.length / rowCount]);
+      slots.push(...group);
+      const padding = Math.max(1, Math.ceil(group.length / rowCount)) * rowCount - group.length;
+      slots.push(...Array(padding).fill(null));
+    }
+    plot.style.setProperty('--rows', rowCount);
+    plot.style.setProperty('--columns', slots.length / rowCount);
+    labels.replaceChildren();
+    const lastColumn = yearStarts.at(-1)[1];
+    yearStarts.forEach(([year, column]) => {
+      if (year !== newestYear && year !== oldestYear && (newestYear - year) % 4) return;
+      // Skip a label that would crowd the oldest year's label.
+      if (year !== oldestYear && lastColumn - column < 3) return;
+      const label = document.createElement('span');
+      label.textContent = year;
+      label.style.gridColumn = column + 1;
+      labels.append(label);
+    });
+    marks.replaceChildren();
+    let first = true;
+    slots.forEach(project => {
+      if (!project) {
+        const blank = document.createElement('span');
+        blank.className = 'cell empty';
+        blank.setAttribute('aria-hidden', 'true');
+        marks.append(blank);
+        return;
+      }
+      const cell = document.createElement('a');
+      cell.className = ['cell', project.status, ...project.tags.slice(0, 1)].join(' ');
+      cell.href = '#' + project.id;
+      cell.tabIndex = first ? 0 : -1;
+      first = false;
+      cell.setAttribute('aria-label', `${project.name}, ${project.year}. ${project.outcome}`);
+      cell.title = cell.getAttribute('aria-label');
+      const mark = document.createElement('span');
+      mark.className = 'mark';
+      mark.setAttribute('aria-hidden', 'true');
+      cell.append(mark);
+      marks.append(cell);
+    });
+  }
+  marks.addEventListener('focusin', event => {
+    marks.querySelectorAll('a').forEach(cell => cell.tabIndex = cell === event.target ? 0 : -1);
+  });
+  marks.addEventListener('click', event => {
+    const cell = event.target.closest('a.cell');
+    if (!cell) return;
+    const row = document.getElementById(cell.hash.slice(1));
+    if (row) row.focus({ preventScroll: true });
+  });
+  marks.addEventListener('keydown', event => {
+    const cells = Array.from(marks.children);
+    const index = cells.indexOf(event.target);
+    const steps = { ArrowDown: 1, ArrowUp: -1, ArrowRight: rowCount, ArrowLeft: -rowCount };
+    if (index < 0 || !(event.key in steps || event.key === 'Home' || event.key === 'End')) return;
+    event.preventDefault();
+    let next = index;
+    if (event.key === 'Home') next = cells.findIndex(cell => cell.matches('a'));
+    else if (event.key === 'End') next = cells.findLastIndex(cell => cell.matches('a'));
+    else {
+      const step = steps[event.key];
+      next += step;
+      while (next >= 0 && next < cells.length && !cells[next].matches('a')) next += step;
+      // A sparse year can have no project at this height. Move to its nearest project.
+      if (next < 0 || next >= cells.length) {
+        next = index + Math.sign(step);
+        while (next >= 0 && next < cells.length && !cells[next].matches('a')) next += Math.sign(step);
+      }
+    }
+    if (cells[next]?.matches('a')) cells[next].focus();
+  });
+  render();
+  window.addEventListener('popstate', () => render(new URLSearchParams(location.search).get('graph')));
+})();
+</script>
