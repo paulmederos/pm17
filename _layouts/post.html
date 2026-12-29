@@ -20,14 +20,14 @@ layout: default
 
   <div class="container-fluid pt-4 mt-6">
     <div class="row">
-      <div class="col-xs-12 col-sm-3">
+      <div class="col-xs-12 col-md-2">
         {% include side_navigation.html %}
       </div>
-      <div class="col-xs-12 col-sm-9 col-md-6">
+      <div class="col-xs-12 col-md-10">
         <div class="Post__content">
           {% if page.categories contains 'wip' %}
-            <div class="wip font-meta">
-              <p>🌱 This post is a work in progress. Please be gentle.</p>
+            <div class="wip font-copy">
+              <p>Work in progress</p>
             </div>
           {% endif %}
 
@@ -52,33 +52,7 @@ layout: default
           {{ post_content }}
         </div>
 
-        {% comment %}
-          Both keys are required. There is deliberately no default process
-          copy: the note asserts something specific about how a post got
-          written, and a default would quietly be wrong on any post that
-          went differently.
-        {% endcomment %}
-        {% if page.coauthored and page.coauthored_note %}
-          {% comment %}
-            Agents with an avatar (styles: "agent avatars" in Post.scss) get
-            it inline at the first mention of their name, in the heading or
-            the note, whichever comes first, and the name itself is set in
-            the agent's ink gradient. That makes this note the legend for the
-            colors of the agent lines above. The wording is untouched.
-          {% endcomment %}
-          {% capture coauthored_text %}<strong>Written with {{ page.coauthored }}.</strong>
-              {{ page.coauthored_note }}{% endcapture %}
-          {% for agent in avatar_agents %}
-            {% capture agent_with_avatar %}<span class="agent-name"><span class="agent-avatar agent-avatar--{{ agent | downcase }}" aria-hidden="true">{{ agent | slice: 0 }}</span><span class="agent-ink agent-ink--{{ agent | downcase }}">{{ agent }}</span></span>{% endcapture %}
-            {% assign coauthored_text = coauthored_text | replace_first: agent, agent_with_avatar %}
-          {% endfor %}
-          <div class="coauthored font-meta">
-            <p>
-              🤝 {{ coauthored_text }}
-              The <a href="https://github.com/paulmederos/pm17/commits/main/{{ page.path }}">full edit history</a> is public.
-            </p>
-          </div>
-        {% endif %}
+        {% include colophon.html %}
       </div>
     </div>
   </div>

@@ -9,7 +9,7 @@
   {% if include.icon %}
     <img class="case-card__icon" src="{{ include.icon }}" alt="" width="40" height="40" loading="lazy" />
   {% endif %}
-  <time class="case-card__date font-meta font-xs font-300 color-sand">{{ include.date }}</time>
+  <time class="case-card__date font-xs">{{ include.date }}</time>
   <p class="case-card__title"><a href="{{ include.url }}"{% if include.external %} target="_blank" rel="noopener"{% endif %} class="font-500">{{ include.title }}</a></p>
   <p class="case-card__teaser">{{ include.teaser }}</p>
 </li>

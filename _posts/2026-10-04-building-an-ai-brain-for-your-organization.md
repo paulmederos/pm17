@@ -7,8 +7,10 @@ last_modified_at: 2026-10-06
 permalink: "building-an-ai-brain-for-your-organization"
 date: 2026-10-04
 categories: [essay, wip]
-coauthored: "Astra (GPT-6) and Claude Opus 5.5"
-coauthored_note: "I set the direction, examples, and boundaries, and we’ve revised the piece together over several rounds. Astra researched, drafted, and designed it; Opus 5.5 has worked with me on the concept and the writing, with access to my personal context, and helped with a light SEO pass."
+coauthored:
+  - { agent: Celestia, model: GPT-6 Astra }
+  - { agent: Cadenza, model: Opus 5.5 }
+coauthored_note: "I set the direction, chose the examples, and drew the boundaries. Celestia researched, drafted, and designed the piece. Cadenza worked with me on the idea and the writing, drawing on my personal context, and helped with a light SEO pass. We revised it together over several rounds."
 teaser: "How people and agents can share direction, decide close to the work, and learn across an organization as it grows."
 ---
 

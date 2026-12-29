@@ -21,10 +21,14 @@ $home-work-width: 72rem;
   @include media-sm-up { max-width: $home-measure; }
 }
 
-.essay time {
-  position: relative;
-  top: 1px;
+.essay time, .case-card__date {
+  color: #736e65;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
+.essay time { font-size: 14px; }
+.essay-title { margin-bottom: .45rem; text-wrap: pretty; }
+.essay-title a { display: inline; }
 
 /* Writing list: date beside the title on desktop, stacked on phones. */
 .essay-row {
@@ -35,7 +39,7 @@ $home-work-width: 72rem;
 
 .essay-meta {
   @include media-md-up {
-    flex: 0 0 10rem;
+    flex: 0 0 7.2rem;
     margin-right: 2.4rem;
   }
 }
@@ -193,13 +197,20 @@ $home-work-width: 72rem;
   line-height: 1.5;
 }
 
-.case-study-tag {
-  color: darken($color_love, 10%);
+.essay-tag {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: 0 .75rem;
+  border-radius: 999px;
+  font: 550 11px/1.75 $font_meta;
+  font-variation-settings: $font_meta_settings;
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  vertical-align: .16em;
+  white-space: nowrap;
 }
-
-.wip-tag {
-  color: darken($color_sunlight, 10%);
-}
+.case-study-tag { color: #903f36; background: #f8e3dc; }
+.wip-tag { color: #795215; background: #f7ebc9; }
 
 /* Some apps carry a family of icons rather than one: Coplay's five expressions,
    Kasane's k in four colorways, Lodestone's seven note colors. Hovering anywhere

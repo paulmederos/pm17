@@ -1,10 +1,10 @@
 <article 
   class="ArtItem ArtItem--{{ include.item.type }}" 
-  data-id="{{ include.item.id }}"
-  data-title="{{ include.item.title | downcase }}"
-  data-body="{{ include.item.body | downcase | default: '' }}"
-  data-tags="{{ include.item.tags | join: ' ' | downcase }}"
-  data-attribution="{{ include.item.attribution | downcase }}"
+  data-id="{{ include.item.id | escape }}"
+  data-title="{{ include.item.title | downcase | escape }}"
+  data-body="{{ include.item.body | downcase | default: '' | escape }}"
+  data-tags="{{ include.item.tags | join: ' ' | downcase | escape }}"
+  data-attribution="{{ include.item.attribution | downcase | escape }}"
 >
   {% if include.item.type == 'image' %}
     <figure class="ArtItem__media">

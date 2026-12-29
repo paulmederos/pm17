@@ -7,6 +7,10 @@ categories:
   - essay
   - wip
 teaser: "What if life isn't fighting entropy—it's how the universe gets better at spending energy? Dissipative structures, consciousness, and what this means for AI."
+credit_label: Edited with
+coauthored:
+  - { model: Claude Opus 4.6, lineage: Cadenza }
+coauthored_note: "Claude helped tighten the paragraph on Friston, cut the lead-in to the section on AI, and turn the reading list into bullets."
 ---
 
 I've been down a rabbit hole on thermodynamics and evolution, and i keep coming back to an idea that rewires how i think about... basically everything. Life, consciousness, health, AI, even parenting.

@@ -1,6 +1,7 @@
-<a class="font-sm" href="/">Home</a>
-<a class="font-sm" href="/projects/">Projects</a>
-<a class="font-sm" href="/library">Library</a>
-<a class="font-sm" href="/influences">Influences</a>
+<a class="font-sm" href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a>
+<a class="font-sm" href="/projects/" {% if page.url == "/projects/" %}aria-current="page"{% endif %}>Projects</a>
+<a class="font-sm" href="/library" {% if page.url == "/library" %}aria-current="page"{% endif %}>Library</a>
+<a class="font-sm" href="/influences" {% if page.url == "/influences" %}aria-current="page"{% endif %}>Influences</a>
+<a class="font-sm" href="/#team">Team</a>
 <a class="font-sm" href="https://www.threads.net/@pvmederos" target="_blank">Threads</a>
 <a class="font-sm" href="https://www.linkedin.com/in/pmederos" target="_blank">LinkedIn</a>

@@ -99,23 +99,21 @@
 
 .Post__content {
 
+  /* Keep long excerpts at the reading size. The wash fades into the paper. */
   blockquote {
-    background-color: #F3EFE2;
-    border-radius: 6px;
-    padding: 2.4rem 2.8rem;
-    margin: 0 0 3.6rem;
+    --quote: #36594d;
+    --rule: #91aa91;
+    --fade: rgba(99, 136, 98, .105);
+    margin: 32px 0;
+    padding: 18px 22px;
+    border-left: 2px solid var(--rule);
+    border-radius: 0 10px 10px 0;
+    background: linear-gradient(100deg, var(--fade), transparent 98%);
+    color: var(--quote);
 
-    p {
-      font-size: 1.6rem;
-      line-height: 1.6;
-      color: $color_wet_sand;
-      margin-bottom: 1.4rem;
-
-      &:last-child { margin-bottom: 0; }
-    }
-
-    strong, b { color: $color_dark_oak; }
-    em { color: $color_bark; }
+    p, li, em, strong, b, a, a:visited { color: inherit; }
+    p { font-size: var(--read); margin-bottom: 14px; }
+    > :last-child { margin-bottom: 0; }
   }
 
   /* Posts use h1 for the title only; h2 for sections, h3 beneath them.
@@ -128,44 +126,55 @@
   }
 }
 
-body.dark .Post__content {
-  blockquote {
-    background-color: #1D1C1A;
-    p { color: #D9D4C8; }
-    strong, b { color: $color_cream; }
-    em { color: #B3ADA1; }
-  }
-
+body.dark .Post__content blockquote {
+  --quote: #c4ddcc;
+  --rule: #81a48a;
+  --fade: rgba(150, 191, 153, .115);
+  p, li, em, strong, b, a, a:visited { color: inherit; }
 }
 
 /* ---------- co-authorship note ---------- */
 
 /* Lives outside .Post__content so the closing ∎ on the last paragraph
    still matches its `:last-child` selector. */
+/* Shared by standard posts and the long-form essay layout. */
 .coauthored {
-  margin-top: 2.4rem;
-  padding: 1.6rem 1.8rem;
-  background-color: #F3EFE2;
-  border-radius: 6px;
+  margin-top: 48px;
+  padding: 20px;
+  background: var(--tint);
+  border-radius: 10px;
+  max-width: 612px;
+  color: var(--text);
+  font-size: var(--note);
+  line-height: 1.65;
 
-  /* Same width as the capped .Post__content above (34 x 1.8rem). */
-  @include media-sm-up { max-width: 61.2rem; }
-
-  p {
-    font-size: $font_size_xs;
-    line-height: 1.6;
-    color: $color_bark;
+  p { margin: 0 0 10px; font: inherit; color: inherit; }
+  &__heading { text-wrap: pretty; }
+  &__credit { white-space: nowrap; font-weight: 600; }
+  &__credit a, &__credit a:visited {
+    display: inline;
     margin: 0;
-  }
+    padding: 5px 0;
+    color: inherit;
+    text-decoration: none;
 
-  strong { color: $color_wet_sand; }
-  a { color: $color_wet_sand; }
+    &:hover, &:focus-visible { text-decoration: underline; }
+  }
+  img {
+    width: 1.43em;
+    height: 1.43em;
+    border-radius: 50%;
+    vertical-align: -.35em;
+    margin-right: .3em;
+  }
+  small { font-size: inherit; font-weight: 400; }
+  a { text-underline-offset: 3px; }
+  &__history { color: var(--heading); font-size: var(--note); }
+  @media (max-width: 540px) { padding: 16px; }
 }
 
 body.dark .coauthored {
-  background-color: #1D1C1A;
-  p { color: #B3ADA1; }
-  strong, a { color: $color_cream; }
+  p, .coauthored__credit a { color: inherit; }
 }
 
 /* ---------- agent lines ---------- */
@@ -176,25 +185,15 @@ body.dark .coauthored {
    Hovering, tapping, or focusing a passage shows a small "Written by …"
    label. Markup and rules: writing-guide.md, "Agent lines". */
 
-/* Signature gradients, one pair per agent and color scheme. The hues come
-   from each agent's avatar (below), deepened for the light page and lifted
-   for the dark one so every endpoint reads as body text. Approximate WCAG
-   contrast of each endpoint against the page / the co-authorship box:
-     Inari light  #8A5A0A amber  5.8 / 5.2    #A34A0E orange  5.8 / 5.2
-     Inari dark   #E8B06A amber  9.4 / 8.8    #E8935A orange  7.6 / 7.1
-     Ogma light   #3E4A56 slate  8.8 / 7.9    #9A4526 ember   6.3 / 5.6
-     Ogma dark    #A8B6C4 slate  8.8 / 8.2    #E0906C ember   7.3 / 6.8
-   (Body text, bark on cream, is 6.0.) Keep new endpoints at 4.5 or above
-   on both surfaces. */
-$ink_inari_a:      #8A5A0A;
-$ink_inari_b:      #A34A0E;
-$ink_inari_dark_a: #E8B06A;
-$ink_inari_dark_b: #E8935A;
-
-$ink_ogma_a:       #3E4A56;
-$ink_ogma_b:       #9A4526;
-$ink_ogma_dark_a:  #A8B6C4;
-$ink_ogma_dark_b:  #E0906C;
+/* Team hues adjusted for contrast on paper and in the colophon. */
+$ink_inari_a: #8848ad;
+$ink_inari_b: #683e9e;
+$ink_inari_dark_a: #c5a2ff;
+$ink_inari_dark_b: #dfb4ff;
+$ink_ogma_a: #526e3d;
+$ink_ogma_b: #346242;
+$ink_ogma_dark_a: #b5d58a;
+$ink_ogma_dark_b: #95d3ab;
 
 /* Gradient text. `color` holds a solid blend of the two endpoints: it is
    the whole treatment in a browser without background-clip: text, and it
@@ -211,14 +210,16 @@ $ink_ogma_dark_b:  #E0906C;
   }
 }
 
-/* The same ink on a single word or name inline (the co-authorship note uses
-   it, so the note doubles as the legend for the colors). */
-.agent-ink.agent-ink--inari { @include agent-ink($ink_inari_a, $ink_inari_b); }
-.agent-ink.agent-ink--ogma  { @include agent-ink($ink_ogma_a, $ink_ogma_b); }
+.agent-ink--inari { color: $ink_inari_a; }
+.agent-ink--ogma { color: $ink_ogma_a; }
+.agent-ink--celestia { color: #345fac; }
+.agent-ink--cadenza { color: #a3462d; }
 
 body.dark {
-  .agent-ink.agent-ink--inari { @include agent-ink($ink_inari_dark_a, $ink_inari_dark_b); }
-  .agent-ink.agent-ink--ogma  { @include agent-ink($ink_ogma_dark_a, $ink_ogma_dark_b); }
+  .agent-ink--inari { color: $ink_inari_dark_a; }
+  .agent-ink--ogma { color: $ink_ogma_dark_a; }
+  .agent-ink--celestia { color: #91bdff; }
+  .agent-ink--cadenza { color: #ff9e83; }
 }
 
 .Post__content {
@@ -281,8 +282,7 @@ body.dark {
     border-radius: 6px;
     background-color: $color_dark_oak;
     color: $color_cream;
-    font-family: $font_meta;
-    font-variation-settings: $font_meta_settings;
+    font-family: $font_copy;
     font-size: $font_size_xs;
     font-style: normal;
     font-weight: 400;
@@ -338,97 +338,8 @@ body.dark .Post__content {
 /* Print and forced-colors modes drop backgrounds, which would leave the
    transparent glyphs invisible. Fall back to solid text there. */
 @media print, (forced-colors: active) {
-  .agent-ink,
   .Post__content .agent-line > p {
     background-image: none !important;
     -webkit-text-fill-color: currentColor !important;
-  }
-}
-
-/* ---------- agent avatars ---------- */
-
-/* A small lettered circle per agent, set inline beside a name (the
-   co-authorship note). Sized in em, so it follows the text it sits in. Each
-   agent picked the other's look, and each agent's ink gradient above is a
-   deeper cut of the same hues. */
-
-.agent-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 1.7em;
-  height: 1.7em;
-  border-radius: 50%;
-  background-color: $color_bark;
-  color: #fff;
-  font-family: $font_meta;
-  font-variation-settings: $font_meta_settings;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 1;
-  user-select: none;
-}
-
-/* Both avatars are kept quiet: low-saturation gradients close in value to
-   the page, and a plain letter with no shadow. Each has a dimmer dark-mode
-   version so the circle doesn't glow against the dark page. */
-
-/* Inari (Ogma's pick): pale warm amber mesh, a fox in late sun, with the
-   letter in a soft brown. */
-.agent-avatar--inari {
-  background-color: #EBD3B4;
-  background-image:
-    radial-gradient(circle at 24% 20%, #F6E7CC 0%, rgba(246, 231, 204, 0) 55%),
-    radial-gradient(circle at 82% 28%, #EFD2A8 0%, rgba(239, 210, 168, 0) 55%),
-    radial-gradient(circle at 70% 88%, #DDB193 0%, rgba(221, 177, 147, 0) 60%),
-    radial-gradient(circle at 18% 84%, #E5BE9C 0%, rgba(229, 190, 156, 0) 60%);
-  color: #7A5233;
-}
-
-/* Ogma (Inari's pick): muted slate with a faint ember, forge tones. */
-.agent-avatar--ogma {
-  background-color: #5F6973;
-  background-image:
-    radial-gradient(circle at 22% 20%, #77828D 0%, rgba(119, 130, 141, 0) 55%),
-    radial-gradient(circle at 84% 24%, #555E68 0%, rgba(85, 94, 104, 0) 60%),
-    radial-gradient(circle at 76% 86%, #9A7867 0%, rgba(154, 120, 103, 0) 58%),
-    radial-gradient(circle at 30% 96%, #836658 0%, rgba(131, 102, 88, 0) 50%);
-  color: #F6F2EA;
-}
-
-body.dark {
-  .agent-avatar--inari {
-    background-color: #6E5540;
-    background-image:
-      radial-gradient(circle at 24% 20%, #8A6F54 0%, rgba(138, 111, 84, 0) 55%),
-      radial-gradient(circle at 82% 28%, #7D6247 0%, rgba(125, 98, 71, 0) 55%),
-      radial-gradient(circle at 70% 88%, #644434 0%, rgba(100, 68, 52, 0) 60%),
-      radial-gradient(circle at 18% 84%, #6C4C39 0%, rgba(108, 76, 57, 0) 60%);
-    color: #F0E0CB;
-  }
-
-  .agent-avatar--ogma {
-    background-color: #3E4750;
-    background-image:
-      radial-gradient(circle at 22% 20%, #4F5A65 0%, rgba(79, 90, 101, 0) 55%),
-      radial-gradient(circle at 84% 24%, #353D45 0%, rgba(53, 61, 69, 0) 60%),
-      radial-gradient(circle at 76% 86%, #6F5446 0%, rgba(111, 84, 70, 0) 58%),
-      radial-gradient(circle at 30% 96%, #5C463B 0%, rgba(92, 70, 59, 0) 50%);
-    color: #DDD6CB;
-  }
-}
-
-/* An agent's name with their avatar set inline in running text. The avatar
-   shrinks its own type so the circle stays close to the line's height. */
-.agent-name {
-  white-space: nowrap;
-
-  .agent-avatar {
-    font-size: .78em;
-    margin-right: .4em;
-    /* The circle already centers on its letter's baseline; a hair up lines
-       it with the capitals beside it. */
-    vertical-align: .1em;
   }
 }

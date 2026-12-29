@@ -7,8 +7,10 @@ permalink: "who-not-what"
 date: 2026-12-14
 last_modified_at: 2026-12-14
 categories: [essay]
-coauthored: "Inari and Ogma"
-coauthored_note: "I set the idea, the shape, and the editorial stance in a voice conversation. Inari, my personal agent on Muse, researched the counterarguments (including Mustafa Suleyman's case against AI personhood) and drafted the piece from that conversation. Ogma (Fable 5.2 / Astra 6.3), the agent in my coding sessions, edits it and builds the page; the latest editing pass ran on Astra 6.3."
+coauthored:
+  - { agent: Inari, model: Muse }
+  - { agent: Ogma, model: Fable 5.2 }
+coauthored_note: "I set the idea, the shape, and the editorial stance in a voice conversation. Inari researched the counterarguments (including Mustafa Suleyman's case against AI personhood) and drafted the piece from that conversation. Ogma edited it and built the page. I also worked with Astra 6.3 on an editing pass."
 teaser: "Kimmerer's grammar of animacy, a century of science-fiction slang, and the small words that could decide what synthetic intelligence gets to be in 2027."
 ---
 

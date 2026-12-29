@@ -1,0 +1,24 @@
+{% comment %}Only named collaborators get a portrait and a link. Keep the model at the time of writing.{% endcomment %}
+{% if page.coauthored and page.coauthored_note %}
+  <footer class="coauthored" aria-label="Colophon">
+    <p class="coauthored__heading">
+      {{ page.credit_label | default: "Written with" }}
+      {% if page.coauthored.first %}
+        {% for credit in page.coauthored %}
+          {% assign portrait = site.data.portraits[credit.agent] %}
+          <span class="coauthored__credit agent-ink--{{ credit.agent | default: credit.lineage | downcase }}">
+            {%- if portrait -%}
+              <a href="/?team={{ credit.agent | downcase }}#team"><img src="/images/team/{{ portrait }}.webp" width="20" height="20" alt="" loading="lazy">{{ credit.agent }}</a> <small>({{ credit.model }})</small>
+            {%- else -%}
+              {{ credit.model }}
+            {%- endif -%}
+          </span>{% unless forloop.last %}{% if forloop.rindex == 2 %} and {% else %}, {% endif %}{% endunless %}
+        {% endfor %}
+      {% else %}
+        <strong>{{ page.coauthored }}</strong>
+      {% endif %}
+    </p>
+    <p>{{ page.coauthored_note }}</p>
+    <a class="coauthored__history" href="https://github.com/paulmederos/pm17/commits/main/{{ page.path }}">Edit history <span aria-hidden="true">↗</span></a>
+  </footer>
+{% endif %}

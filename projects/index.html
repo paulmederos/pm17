@@ -16,8 +16,8 @@ og_image_alt: "A grid of squares, one per project since 2004, colored alive, dea
   #tab a:visited { color: var(--ink); }
   body.dark #tab a, body.dark #tab a:visited { color: var(--ink); }
   .Projects { padding: 0 0 80px; min-height: 100vh; }
-  @media only screen and (min-width: 64em) { .Projects { padding: 120px 0 100px; } }
-  @media only screen and (max-width: 63.99em) { .Projects { padding-top: 72px; } }
+  @media only screen and (min-width: 64em) { .Projects { padding: 80px 0 100px; } }
+  @media only screen and (max-width: 63.99em) { .Projects { padding-top: 0; } }
   #tab { background: transparent; }
 
 
@@ -35,7 +35,7 @@ og_image_alt: "A grid of squares, one per project since 2004, colored alive, dea
     margin: 0;
     background: var(--paper);
     color: var(--copy);
-    font: 350 17px/1.58 "Inter var", Inter, "SF Pro Text", Helvetica, sans-serif;
+    font: 400 var(--compact)/1.58 var(--sans);
     -webkit-text-size-adjust: 100%;
     overflow-wrap: anywhere;
   }
@@ -43,14 +43,13 @@ og_image_alt: "A grid of squares, one per project since 2004, colored alive, dea
   body.dark #tab { color-scheme: dark; }
   #tab h1, #tab h2, #tab h3, #tab p, #tab ol, #tab dl, #tab dd { margin: 0; }
   #tab h1, #tab h2, #tab h3 { color: var(--ink); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; }
-  #tab h1 { font-size: 32px; }
+  #tab h1 { font-size: var(--title); font-weight: 600; letter-spacing: -.035em; }
   #tab h2 { font-size: 24px; }
   #tab h3 { font-size: 21px; }
   #tab a { color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: #837e73; }
   #tab a:hover, #tab a:focus-visible { text-decoration-color: currentColor; }
   #tab :focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
-  #tab .meta, #tab .started, #tab .credit, #tab .links {
-    font: 400 14px/1.55 Recursive, ui-monospace, "SF Mono", Menlo, monospace;
+  #tab .started, #tab .year-labels, #tab .key b {
     font-variation-settings: "MONO" 1, "CASL" .4, "slnt" 0;
     color: var(--meta);
   }
@@ -149,7 +148,22 @@ og_image_alt: "A grid of squares, one per project since 2004, colored alive, dea
   @media print {
     #tab .project-table { font-size: 10pt; }
   }
-  </style>
+  #tab .intro { font: 400 var(--read)/1.65 var(--sans); }
+  #tab .key, #tab .links, #tab .list-note, #tab .credit { font: 400 var(--note)/1.5 var(--sans); }
+  #tab .list-note { margin-bottom: 14px; }
+  #tab .started, #tab .year-labels, #tab .key b { font: 400 var(--note)/1.5 var(--mono); }
+  #tab .project-table thead th {
+    padding-right: 6px;
+    font: 500 var(--label)/1.5 var(--mono);
+    font-variation-settings: "MONO" 1;
+    text-transform: uppercase;
+    letter-spacing: .055em;
+    color: var(--caption);
+  }
+  #tab .tag { font-size: var(--note); }
+  #tab .project-table .name-cell { font-weight: 500; }
+  @media (max-width: 767px) { #tab .year-labels { font-size: var(--label); } }
+</style>
 <section class="Projects">
   <div class="container-fluid">
     <div class="row">

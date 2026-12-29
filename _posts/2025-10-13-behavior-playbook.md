@@ -6,7 +6,9 @@ subtitle: "A product playbook for health & wellness software that actually chang
 date: 2025-10-13
 categories: journal
 teaser: "How I turn awareness into compounding health: prompts that respect autonomy, tiny steps that fit today, and a bias toward fundamentals (movement, nutrition, and sleep.)"
-
+coauthored:
+  - { model: ChatGPT, lineage: Celestia }
+coauthored_note: "I used ChatGPT to help turn my notes on designing for behavior change into this playbook."
 ---
 
 These are my notes-to-self re. a product playbook for health & wellness software that actually changes behavior.

@@ -80,7 +80,12 @@ import * as T from "three";
     cast.children[selected].focus({preventScroll:true})
   }
   cast.onfocusin=e=>{if(e.target.matches(':focus-visible'))pause(true)}
-  go(0)
+  // Let readers arriving from a byline stay with that teammate until Play.
+  const requested=new URLSearchParams(location.search).get('team')
+  const initial=people.findIndex(([name])=>name.toLowerCase()===requested)
+  if(initial>=0)pause(true)
+  position=Math.max(0,initial)
+  go(position)
   function daylight(){
 
     const dark=body.classList.contains('dark')

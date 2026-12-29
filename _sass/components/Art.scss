@@ -145,7 +145,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: $font_meta;
+  font-family: $font_copy;
   font-size: $font_size_xs;
   color: $color_sand;
   margin-bottom: 0.75rem;
@@ -173,7 +173,7 @@
 }
 
 .ArtItem__tag {
-  font-family: $font_meta;
+  font-family: $font_copy;
   font-size: $font_size_xxs;
   padding: 0.25rem 0.5rem;
   background: rgba($color_bark, 0.08);

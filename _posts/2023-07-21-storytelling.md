@@ -7,7 +7,6 @@ categories: journal, wip
 teaser: "How to use storytelling structure at work, home, and generally in life, to connect more deeply with others."
 ---
 
-# Uing storytelling structure in daily life 
 
 ## Nancy Duarte's approach
 - [Overview video here](https://www.ted.com/talks/nancy_duarte_the_secret_structure_of_great_talks), and [her interview on Lenny's podcast](https://podcasts.apple.com/us/podcast/storytelling-with-nancy-duarte-how-to-craft-compelling/id1627920305?i=1000615287230).

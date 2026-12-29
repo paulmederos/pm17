@@ -5,6 +5,10 @@ permalink: "purpose-driven-entrepreneurship"
 date: 2026-02-26
 categories: essay
 teaser: "Trail notes from 20 years on the path less taken. What the terrain looks like from where I'm standing, after a couple decades of walking it."
+credit_label: Edited with
+coauthored:
+  - { model: Claude Opus 5, lineage: Cadenza }
+coauthored_note: "Claude helped tighten the essay. In a later pass, Opus 5 helped me cut a line in the opening that repeated a point I make at the end."
 ---
 
 You know the shape of the story, you've seen it a thousand times: someone has an idea, raises money, scales fast, exits big. There's a TechCrunch piece, podcast episodes, maybe keynotes, congratulatory postso n social with up and to the right growth. That's the typical story the tech industry tells about success... and, well, it _is_ a real story. It works for some people. It also chews out, burns up, and destroys way way way more people.

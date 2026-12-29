@@ -2,18 +2,18 @@
   <div class="container-fluid">
     <div class="row middle-xs">
       <div class="col-xs-6 start-xs">
-        <button class="IconButton --menu" onclick="toggleMenu();"></button>
+        <button class="IconButton --menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu();"></button>
       </div>
       <div class="col-xs-6 end-xs">
-        <button class="IconButton --theme" onclick="toggleDarkMode();"></button>
+        <button class="IconButton --theme" aria-label="Toggle theme" onclick="toggleDarkMode();"></button>
       </div>
     </div>
   </div>
 </div>
 
-<nav class="Menu">
+<nav class="Menu" id="mobile-menu" aria-label="Mobile">
   <div class="container-fluid">
-    <button class="IconButton --close" onclick="toggleMenu();"></button>
+    <button class="IconButton --close" aria-label="Close menu" onclick="toggleMenu();"></button>
     {% include menu.html %}
   </div>
 </nav>

@@ -12,6 +12,7 @@ permalink: /library
         {% include side_navigation.html %}
       </div>
       <div class="col-xs-12 col-md-10">
+        <h1 class="shelf-title">Library</h1>
         <div class="Library__grid">
           {% for book in site.data.library %}
             <article class="BookCard" data-book-id="{{ book.id }}">

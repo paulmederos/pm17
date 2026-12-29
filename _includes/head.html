@@ -63,8 +63,18 @@
     }
 
     function toggleMenu() {
-      document.body.classList.toggle('menu-opened');
+      var opened = document.body.classList.toggle('menu-opened');
+      var trigger = document.querySelector('.MobileNavigation .--menu');
+      trigger.setAttribute('aria-expanded', String(opened));
+      (opened ? document.querySelector('.Menu .--close') : trigger).focus({preventScroll:true});
     }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && document.body.classList.contains('menu-opened')) toggleMenu();
+    });
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('.Menu a') && document.body.classList.contains('menu-opened')) toggleMenu();
+    });
   </script>
   {% if page.layout == 'context-essay' %}
 <link rel="stylesheet" href="/css/context-essay.css?v={{ site.time | date: '%s' }}">
@@ -103,4 +113,5 @@
 {% if page.og_image_alt %}<meta property="og:image:alt" content="{{ page.og_image_alt | escape }}">{% endif %}
 <meta name="twitter:card" content="summary_large_image">
   {% endif %}
+  <link rel="stylesheet" href="/css/typography.css?v={{ site.time | date: '%s' }}">
 </head>

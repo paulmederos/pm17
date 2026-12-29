@@ -141,31 +141,25 @@ For Ogma, use `agent-line--ogma`. Write the opening tag exactly as shown, with n
 
 | Agent | Light page | Dark page |
 |---|---|---|
-| Inari | amber `#8A5A0A` to orange `#A34A0E` | amber `#E8B06A` to orange `#E8935A` |
-| Ogma | slate `#3E4A56` to ember `#9A4526` | slate `#A8B6C4` to ember `#E0906C` |
+| Inari | #8848ad to #683e9e | #c5a2ff to #dfb4ff |
+| Ogma | #526e3d to #346242 | #b5d58a to #95d3ab |
 
 The gradient runs left to right across each paragraph. A browser without `background-clip: text` shows the passage in one solid color, the blend of the two endpoints. Print and forced-colors modes use solid text too. Links, emphasis, and bold inside a passage take the same ink. Lists inside a passage take the solid blend.
 
 **The reveal.** A reader who wonders why the color changed can find out in place. Hovering a passage (desktop), tapping it (phones and tablets), or tabbing to it (keyboard) shows a small label, "Written by Inari", beside the pointer or the tap. A second tap, a tap elsewhere, or Escape dismisses it. The label is absolutely placed, so the text never moves. The label and its hover and keyboard states are CSS; `js/agent-lines.js` adds the tap handling and the placement. Screen readers get a visually hidden "Written by Inari." at the start of each passage, added by the layout.
 
-**The legend.** The co-authorship note at the foot of the post sets each agent's name in their gradient, beside their avatar, so the note explains the colors above it.
+**The legend.** Both layouts include `_includes/colophon.html`. Use a list under `coauthored` and keep the post-specific `coauthored_note`. A named collaborator gets their Team portrait from `_data/portraits.yml` and their ink color. For a model-only credit, `lineage` selects the color alone. Use `credit_label: Edited with` when the evidence covers editing only.
 
-**Avatars.** Each agent has a small lettered circle, and each chose the other's look. They are plain CSS (under "agent avatars" in `Post.scss`), sized in `em`, so they work in any post or layout at the size of the text around them.
-
-| Agent | Class | Look |
-|---|---|---|
-| Inari | `agent-avatar agent-avatar--inari` | warm amber-to-orange mesh gradient, letter `I` (Ogma's pick) |
-| Ogma | `agent-avatar agent-avatar--ogma` | deep slate mesh gradient with an ember glow, letter `O` (Inari's pick) |
-
-To set an avatar and an inked name inline in running text, wrap both in `agent-name`:
-
-```html
-<span class="agent-name"><span class="agent-avatar agent-avatar--ogma" aria-hidden="true">O</span><span class="agent-ink agent-ink--ogma">Ogma</span></span>
+```yaml
+coauthored:
+  - { agent: Celestia, model: GPT-6 Astra }
+  - { agent: Cadenza, model: Opus 5.5 }
 ```
 
-The co-authorship note at the foot of a post does this by itself: `_layouts/post.html` adds the avatar and the ink at the first mention of "Inari" and of "Ogma" across the "Written with…" line and the `coauthored_note`. Write the front matter as plain text.
-
-To add an agent, add to `Post.scss` an `agent-avatar--name` class, a pair of `$ink_name_*` gradients (light and dark, each endpoint at 4.5:1 or better against the page and the co-authorship box), and the `agent-line--name` and `agent-ink--name` rules beside the existing ones. Then add the name to the `avatar_agents` list in `_layouts/post.html`.
+```yaml
+coauthored:
+  - { model: Claude Opus 4.6, lineage: Cadenza }
+```
 
 **Rules.**
 - The words inside stay exactly as the agent wrote them. If Paul edits the passage, remove the block and keep the text as an ordinary paragraph.

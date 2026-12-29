@@ -5,6 +5,9 @@ permalink: "games-as-emotional-simulators"
 date: 2026-01-12
 categories: journal
 teaser: "Brian Eno considers art a safe space to feel dangerous feelings; I agree, and believe that video games might be the most powerful version of this we've ever built. Perfect for trying different versions of yourself out."
+coauthored:
+  - { model: ChatGPT, lineage: Celestia }
+coauthored_note: "I used ChatGPT to help write this piece about an idea I took from Brian Eno’s What Art Does."
 ---
 
 Over the holidays, my aunt Kim and uncle Geoff gifted me Brian Eno's new book, **What Art Does** (co-authored with artist Bette Adriaanse.) They're both musicians, so *of course* they'd share this.

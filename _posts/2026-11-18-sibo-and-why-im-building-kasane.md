@@ -7,7 +7,8 @@ permalink: "sibo"
 date: 2026-11-18
 last_modified_at: 2026-11-18
 categories: [journal, wip]
-coauthored: "Claude Fable 5.2"
+coauthored:
+  - { model: Claude Fable 5.2, lineage: Ogma }
 coauthored_note: "I dictated the story and the direction as voice notes. Claude drafted from those, my 2020 food journal, and our Kasane strategy notes, and checked the research at its sources."
 teaser: "My gut, fifteen years around food, what I heard at Eudēmonia, and why a family health journal makes sense right now."
 ---

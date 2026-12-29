@@ -7,12 +7,12 @@ categories: journal
 teaser: "My guide to the basics of woodworking, covering tools, safety, materials, and tips picked up from artisan woodworkers in the shop."
 ---
 
-### Carpentry vs Woodworking
+## Carpentry vs Woodworking
 - Woodworking: functional and decorative items out of wood: furniture, cabinets, keepsakes and mementos.
 - Carpentry: cutting, shaping, and installing building materials during construction, doing tasks like framing, flooring, and trim work.
 - Plenty of overlap between the two, but carpentry is usually focused on construction, and woodworking is more focused on craftsmanship.
 
-### Tools and safety
+## Tools and safety
   - **Basics**: a measuring tape, square ruler, pencil
   - **PPE (Personal Protective Equipment)**- glasses, mask, hearing protection, closed shoes, no loose clothing/sleeves, no loose hair, no dangling jewelry.
   - **Miter saw** - for straight cuts. can adjust angle of cut. compound = blade itself can angle, too. pull it out, push it down, get close to wood, then initiate. keep held down as you cut. cut all the way through, then let blade stop before lifting. beware of knots/sap, some woods harder to cut or cause wood to collapse inward and hit blade.
@@ -31,7 +31,7 @@ Sawdust. Always be cleaning. Use a mask. Have ventilation. Have shop vac where y
 
 When jointing/planing, score the wood with pencil to see if you need more passes. When done, mark the smooth surface with X so you know it’s been worked. If you know you have a 90deg angle because you’ve worked a surface and edge, mark the 90deg on corner with square.
 
-### Lumber
+## Lumber
 Type of wood has a huge impact on the woodworking process. Usually measured in board feet: length x width x height / 144 = 1 board foot. When budgeting wood, allocate ~25% as waste. Douglas Fir 2x4s are a good place to start since it's softer/easier to work with.
   - Pine: a softwood that is relatively inexpensive and easy to work with. It is commonly used for construction and framing, as well as for making furniture and other decorative items.
   - Oak: a hardwood known for strength and durability. Often used for flooring, cabinetry, and furniture making. Oak is also a popular choice for millwork and decorative molding.
@@ -48,7 +48,7 @@ Local shops in SF Bay area:
   - Home Depot / Lowes good for cheaper pieces, smaller amounts
 
 
-### Joining wood together: metal, glue, clamps, joints
+## Joining wood together: metal, glue, clamps, joints
 Lots of ways to keep wood together 
   - Metal nails/screws are inelegant but get the job done, usually used primarily for construction. 
   - Joints are intricate but tough to pull off. 
@@ -60,10 +60,10 @@ Gluing basics, how-to, and tips
   - If you mess up, or a piece comes off, you can always sand the glue off. 
 
 
-### Finishing, stains, sealing, painting
+## Finishing, stains, sealing, painting
 - Woodworkers try to avoid finishers, rather let the natural beauty and properties of the wood speak for themselves.
 
-### Where to learn + do woodworking
+## Where to learn + do woodworking
 - Woodworking for Mere Mortals is a great YouTube channel to start with
 - Find a local woodshop. Many counties have affordable (~$100 per) classes you can take. You get an expert, guidance, and all the tools you need.
 - Find a local maker space. Instead of buying all the tools for home, you can find a workshop that's got it all where you can be a member.

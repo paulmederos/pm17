@@ -29,8 +29,9 @@ body.dark {
     &:hover { border-color: #55524C; }
   }
 
-  .case-study-tag { color: $color_love; }
-  .wip-tag        { color: $color_sunlight; }
+  .case-card__date, .essay time { color: #bcb6ab; }
+  .case-study-tag { color: #ffbcb1; background: #452924; }
+  .wip-tag { color: #efd090; background: #40331f; }
 
   .wip {
     background-color: transparentize($color_sunlight, .7);
