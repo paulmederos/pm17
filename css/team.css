@@ -1,0 +1,57 @@
+#team {--ink:#302c26;--muted:#756d60;--rule:#d9d4c8;--paper:#fffcf3;--wash:#f2ede0}
+.dark #team {--ink:#fff9e8;--muted:#c9c3b6;--rule:#49463f;--paper:#151515;--wash:#292823}
+#team {padding-top:5rem;min-height:110vh;padding-bottom:15rem;overflow:clip;--tone:var(--accent)}
+.dark #team,body.after-sunset #team {--tone:var(--glow)}
+#team button {background:none;margin:0;padding:0;border:none;cursor:pointer;color:inherit}
+#team button:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.team-heading {justify-content:space-between;border-color:var(--rule)}
+#team-title {margin:0}
+#team #play {color:var(--tone);width:40px;height:40px;justify-content:center;border-radius:50%;transition:color .45s}
+#play:hover {background:var(--wash)}
+#team .team-intro {margin:18px 0 28px;font-size:1.8rem}
+.theater {display:grid;grid-template-columns:43% minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:3rem;max-width:61.2rem;position:relative;isolation:isolate}
+.stage {position:relative;aspect-ratio:1.2;width:100%;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none}
+.stage:active {cursor:grabbing}
+.stage canvas {position:absolute;width:100%;height:100%;inset:0}
+.stage .sky {position:absolute;pointer-events:none;inset:-53% -190% -28% -218%;z-index:-1;background-position:center;background-size:cover;opacity:0;mask-image:radial-gradient(ellipse 42% 47% at 46% 52%,#000 6%,transparent 100%);transition:opacity 1s ease}
+#team[data-mood=haze] .sky.on {opacity:.185}
+.dark #team[data-mood=haze] .sky.on {opacity:.42}
+#team[data-mood=dusk] .sky {inset:-62% -106vw -28% -100vw;background-size:100vw 100%;background-repeat:repeat-x;mask-image:linear-gradient(transparent 3%,#000 47%,transparent 97%)}
+#team[data-mood=dusk] .sky.on {opacity:calc(.49 * var(--fade))}
+#story {display:grid;grid-column:2;grid-row:1/3;padding-top:19px;position:relative}
+#story article {grid-area:1/1;visibility:hidden}
+#story article.active {visibility:visible}
+#team #story h3 {margin:0 0 4px;font-size:2.8rem;line-height:1.17;font-weight:500;letter-spacing:-.03em;color:var(--ink)}
+#story .role {font-size:1.6rem;color:var(--muted)}
+#story p {margin:9px 0 11px;font-size:1.8rem;line-height:1.55;text-wrap:pretty}
+#story small {font:13px/1.5 ui-monospace,monospace;color:var(--muted)}
+#cast {grid-row:2;grid-column:1;position:relative;align-self:start;margin-top:-8px}
+#cast:before {content:"";position:absolute;left:calc(12.5% - 2.5px + var(--selected)*25%);bottom:1px;width:5px;height:5px;border-radius:50%;background:var(--tone);transition:left .5s cubic-bezier(.23,1.36,.43,1),background .4s}
+#team #cast button {color:var(--muted);font:450 14px/1.4 "Inter var",Helvetica,sans-serif;width:25%;padding:12px 0}
+#team #cast button:is(:hover,[aria-pressed=true]) {color:var(--tone)}
+body.at-dusk {background:var(--evening);transition:none}
+body.at-dusk .Home__Writing :is(a,p,time),body.at-dusk #team :is(h2,.team-intro,#story p) {color:var(--reading);transition:none}
+body.after-sunset #team {--ink:#fffaf3;--muted:#e0ddea;--rule:#49485a;--paper:#100f19;--wash:#272636}
+#team[data-mood=dusk] #story:before {content:"";position:absolute;inset:-25% -36%;background:radial-gradient(ellipse closest-side,var(--evening) 25%,transparent);z-index:-1;opacity:var(--fade)}
+.stage img {position:absolute;pointer-events:none;left:50%;top:50%;border-radius:50%;object-fit:cover;box-sizing:border-box}
+[data-surface=wisps] .stage img {mask-image:radial-gradient(#000 48%,transparent 71%)}
+@media(max-width:700px){
+ #team {padding-top:7rem}
+ .theater {grid-template-columns:100%}
+ .stage {max-width:280px;justify-self:center;margin-top:-15px}
+ #story {grid-column:1;grid-row:3;padding-top:18px;text-align:center}
+ #story p {font-size:1.7rem}
+ #cast {margin-top:-14px}
+ #team[data-mood=dusk] .sky {inset:-35% -100vw -14%}
+}
+@media(prefers-reduced-motion:reduce){#team * ,#team *:before {transition:none!important}}
+@media(max-width:440px){
+  #team[data-mood=haze] .sky {inset:-35% -124% -20%}
+}
+.stage .portrait {position:absolute;pointer-events:none;top:50%;left:50%;aspect-ratio:1}
+.stage .portrait img {inset:0;width:100%;height:100%}
+.stage .portrait:before,.stage .portrait:after {content:"";position:absolute;inset:-2%;border:1px solid currentColor;box-shadow:0 0 8px currentColor,inset 0 0 8px currentColor;border-radius:49% 56% 47% 57%;opacity:.54;animation:drift 9s linear infinite}
+.stage .portrait:after {animation:drift 7s linear reverse infinite;border-radius:56% 43% 59% 48%;opacity:.35}
+@keyframes drift {to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion: reduce){.stage .portrait:before,.stage .portrait:after{animation:none}}
+.team-heading,#cast,#play {display:flex;align-items:center}
